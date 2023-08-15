@@ -1,6 +1,7 @@
 package room
 
 import (
+	"crypto/hmac"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
@@ -10,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 	"sync"
 
 	"github.com/Aneesh495/bidcrease/internal/auction"
@@ -262,15 +264,44 @@ func (s *Store) find(id string) (*liveRoom, error) {
 	return r, nil
 }
 
+func joinSignature(d diskRoom, raw string) string {
+	mac := hmac.New(sha256.New, []byte(d.InviteHash))
+	mac.Write([]byte(d.ID + ":" + raw))
+	return hex.EncodeToString(mac.Sum(nil))
+}
+
 func (s *Store) Authorize(id, invite string) (string, error) {
 	r, err := s.find(id)
 	if err != nil {
 		return "", err
 	}
-	if digest(invite) != r.disk.InviteHash {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if !hmac.Equal([]byte(digest(invite)), []byte(r.disk.InviteHash)) {
 		return "", ErrForbidden
 	}
-	return secret(24)
+	raw, err := secret(24)
+	if err != nil {
+		return "", err
+	}
+	return raw + "." + joinSignature(r.disk, raw), nil
+}
+
+func (s *Store) Authenticated(id, credential string) bool {
+	if len(credential) != 48 && len(credential) != 113 {
+		return false
+	}
+	r, err := s.find(id)
+	if err != nil {
+		return false
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if hmac.Equal([]byte(digest(credential)), []byte(r.disk.HostHash)) {
+		return true
+	}
+	raw, signature, ok := strings.Cut(credential, ".")
+	return ok && len(raw) == 48 && hmac.Equal([]byte(signature), []byte(joinSignature(r.disk, raw)))
 }
 
 func (s *Store) View(id, actor string, invited bool) (View, error) {

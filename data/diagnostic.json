@@ -1,0 +1,18 @@
+{
+  "id": "diagnostic-room",
+  "revision": "v1",
+  "scope": "diagnostic",
+  "rules": {"currency":"USD","bands":[{"from":0,"step":1000},{"from":15000,"step":2000}],"maxSteps":1,"rtm":"response","maxRecalls":1,"canHold":true},
+  "teams": [
+    {"id":"bench-a","name":"Bench A","code":"A","purse":80000,"maxSquad":4,"maxOverseas":1,"rtmLeft":1,"roster":[]},
+    {"id":"bench-b","name":"Bench B","code":"B","purse":75000,"maxSquad":4,"maxOverseas":2,"rtmLeft":1,"roster":[]},
+    {"id":"bench-c","name":"Bench C","code":"C","purse":70000,"maxSquad":4,"maxOverseas":1,"rtmLeft":0,"roster":[]}
+  ],
+  "players": [
+    {"id":"lot-one","name":"Player 01","role":"Batter","set":"Openers","overseas":false,"reserve":12000,"rtmTeam":"bench-a","signal":65},
+    {"id":"lot-two","name":"Player 02","role":"Batter","set":"Openers","overseas":true,"reserve":11000,"signal":60},
+    {"id":"lot-three","name":"Player 03","role":"Wicketkeeper","set":"Keepers","overseas":false,"reserve":13000,"rtmTeam":"bench-b","signal":70},
+    {"id":"lot-four","name":"Player 04","role":"Bowler","set":"Bowlers","overseas":true,"reserve":14000,"signal":54},
+    {"id":"lot-five","name":"Player 05","role":"Bowler","set":"Bowlers","overseas":false,"reserve":10000,"signal":45}
+  ]
+}
