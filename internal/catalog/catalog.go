@@ -37,22 +37,27 @@ type Ledger struct {
 
 type Contract struct {
 	Name     string `json:"name"`
-	Overseas bool   `json:"overseas"`
+	Overseas *bool  `json:"overseas,omitempty"`
 	Traded   bool   `json:"traded,omitempty"`
+	Capped   *bool  `json:"capped,omitempty"`
+	Fee      *int64 `json:"fee,omitempty"`
+	Source   string `json:"source"`
 }
 
 type Team struct {
-	ID            string     `json:"id"`
-	Name          string     `json:"name"`
-	Code          string     `json:"code"`
-	Aliases       []string   `json:"aliases,omitempty"`
-	Source        string     `json:"source"`
-	Effective     string     `json:"effective,omitempty"`
-	Purse         *int64     `json:"purse,omitempty"`
-	RosterSlots   *int       `json:"rosterSlots,omitempty"`
-	OverseasSlots *int       `json:"overseasSlots,omitempty"`
-	Ledger        []Ledger   `json:"ledger,omitempty"`
-	Contracts     []Contract `json:"contracts,omitempty"`
+	AuctionParticipation string     `json:"auctionParticipation,omitempty"`
+	ParticipationSource  string     `json:"participationSource,omitempty"`
+	ID                   string     `json:"id"`
+	Name                 string     `json:"name"`
+	Code                 string     `json:"code"`
+	Aliases              []string   `json:"aliases,omitempty"`
+	Source               string     `json:"source"`
+	Effective            string     `json:"effective,omitempty"`
+	Purse                *int64     `json:"purse,omitempty"`
+	RosterSlots          *int       `json:"rosterSlots,omitempty"`
+	OverseasSlots        *int       `json:"overseasSlots,omitempty"`
+	Ledger               []Ledger   `json:"ledger,omitempty"`
+	Contracts            []Contract `json:"contracts,omitempty"`
 }
 
 type Result struct {
@@ -207,6 +212,14 @@ func (e Event) validate(sources map[string]bool) error {
 			(e.IdentityVerified && !attached[t.Source]) || (t.Source != "" && !attached[t.Source]) ||
 			(t.Effective != "" && (!date(t.Effective) || (e.Date != "" && t.Effective > e.Date))) {
 			return fmt.Errorf("invalid or duplicate franchise %q", t.ID)
+		}
+		if t.AuctionParticipation != "" && (t.AuctionParticipation != "withdrawn" || !attached[t.ParticipationSource]) {
+			return fmt.Errorf("invalid participation status for %q", t.ID)
+		}
+		for _, contract := range t.Contracts {
+			if contract.Name == "" || !attached[contract.Source] || (contract.Fee != nil && (*contract.Fee < 0 || *contract.Fee > MaxMoney)) {
+				return fmt.Errorf("invalid sourced contract in %q", t.ID)
+			}
 		}
 		teams[t.ID], codes[t.Code] = true, true
 		if err := e.checkLedger(t, attached); err != nil {
