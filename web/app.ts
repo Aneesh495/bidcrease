@@ -1,8 +1,8 @@
 type Kind = "mega" | "mini" | "inaugural" | "special" | "unverified";
 type Source = { id: string; title: string; url: string; published?: string; observed: string; sha256?: string };
 type Ledger = { reason: string; amount: number; source: string };
-type Contract = { name: string; overseas?: boolean; traded?: boolean };
-type Team = { id: string; name: string; code: string; source?: string; effective?: string; aliases?: string[]; purse?: number; rosterSlots?: number; overseasSlots?: number; ledger?: Ledger[]; contracts?: Contract[] };
+type Contract = { source?: string; fee?: number; capped?: boolean; name: string; overseas?: boolean; traded?: boolean };
+type Team = { auctionParticipation?: string; participationSource?: string; id: string; name: string; code: string; source?: string; effective?: string; aliases?: string[]; purse?: number; rosterSlots?: number; overseasSlots?: number; ledger?: Ledger[]; contracts?: Contract[] };
 type Sale = { player: string; team: string; amount: number; source: string };
 type Edition = {
   id: string; season: number; date?: string; endDate?: string; venue?: string;
@@ -156,6 +156,7 @@ function table(headers: string[], numeric: number[]): { frame: HTMLElement; body
 
 function teamFacts(e: Edition, t: Team): HTMLElement {
   const result = el("div","team-box",el("h3","","Pre-auction record"));
+  if (t.auctionParticipation==="withdrawn") result.append(el("p","","Withdrew from this auction. ",source(t.participationSource)));
   if (t.effective) result.append(el("p","","Identity effective ",date(t.effective)));
   if (t.aliases?.length) result.append(el("p","","Earlier source labels · ",t.aliases.join(", ")));
   if (t.ledger?.length) {
@@ -166,9 +167,10 @@ function teamFacts(e: Edition, t: Team): HTMLElement {
   if (t.contracts?.length) {
     result.append(el("h3","","Published squad"));
     const list = el("ul");
-    for (const c of t.contracts) list.append(el("li","",c.name,c.overseas ? " · Overseas" : "",c.traded ? " · Trade" : ""));
+    for (const c of t.contracts) list.append(el("li","",c.name,c.overseas ? " · Overseas" : "",c.traded ? " · Trade" : "",c.fee===undefined?"":" · Fee "+money(c.fee,e.currency),c.capped===false?" · Uncapped":""));
     result.append(list);
   } else result.append(el("p","","Published contract list unavailable in this record."));
+  if (t.contracts?.[0]?.source) result.append(el("p","","Contract source · ",source(t.contracts[0].source)));
   if (t.source) result.append(el("p","","Identity source · ",source(t.source)));
   return result;
 }
