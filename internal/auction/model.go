@@ -3,6 +3,7 @@ package auction
 import (
 	"errors"
 	"fmt"
+	"math"
 	"regexp"
 )
 
@@ -51,6 +52,12 @@ type Award struct {
 	Role     string `json:"role"`
 }
 
+type Bidder struct {
+	Seed    int64      `json:"seed"`
+	Weights [7]float64 `json:"weights"`
+	Cutoff  float64    `json:"cutoff"`
+}
+
 type Pack struct {
 	ID       string   `json:"id"`
 	Revision string   `json:"revision"`
@@ -58,6 +65,7 @@ type Pack struct {
 	Rules    Rules    `json:"rules"`
 	Teams    []Team   `json:"teams"`
 	Players  []Player `json:"players"`
+	Bidder   *Bidder  `json:"bidder,omitempty"`
 }
 
 var token = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,63}$`)
@@ -85,6 +93,16 @@ func (p Pack) Validate() error {
 	}
 	if err := p.Rules.Validate(); err != nil {
 		return err
+	}
+	if p.Bidder != nil {
+		if !(p.Bidder.Cutoff > 0 && p.Bidder.Cutoff < 1) {
+			return errors.New("invalid bidder cutoff")
+		}
+		for _, w := range p.Bidder.Weights {
+			if math.IsNaN(w) || math.IsInf(w, 0) || math.Abs(w) > 100 {
+				return errors.New("invalid bidder model")
+			}
+		}
 	}
 	teams, codes, players := map[string]bool{}, map[string]bool{}, map[string]bool{}
 	for _, t := range p.Teams {

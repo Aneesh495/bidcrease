@@ -28,18 +28,18 @@ build:
 test:
 	$(GO) test ./...
 	$(TSC) -p tsconfig.json --noEmit
-	$(PYTHON) tools/verify.py data
+	$(PYTHON) tools/verify.py data data
 
 data: season-audit
 
 season-audit:
-	$(PYTHON) tools/verify.py data --matrix
+	$(PYTHON) tools/verify.py data data --matrix
 
 season:
-	$(PYTHON) tools/verify.py data --season "$(EVENT)"
+	$(PYTHON) tools/verify.py data data --season "$(EVENT)"
 
 room demo: build
-	"$(OUT)/bidcrease" -addr "$(ADDR)" -diagnostic data/diagnostic.json
+	"$(OUT)/bidcrease" -addr "$(ADDR)" -diagnostic data/diagnostic.json -bidder data/diagnostic-model.json
 
 replay:
 	@test -n "$(ROOM_FILE)" || { printf '%s\n' 'Set ROOM_FILE to an exported diagnostic room journal'; exit 2; }

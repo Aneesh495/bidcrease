@@ -24,6 +24,7 @@ func run() error {
 	web := flag.String("web", "web", "compiled web assets directory")
 	runtime := flag.String("rooms", "runtime", "persistent room directory")
 	diagnostic := flag.String("diagnostic", "", "opt-in synthetic auction pack path")
+	bidder := flag.String("bidder", "", "trained model for the diagnostic pack")
 	flag.Parse()
 	archive, err := catalog.Load(*data)
 	if err != nil {
@@ -38,6 +39,22 @@ func run() error {
 		pack, err := loadPack(*diagnostic)
 		if err != nil {
 			return err
+		}
+		if *bidder != "" {
+			f, err := os.Open(*bidder)
+			if err != nil {
+				return err
+			}
+			var model auction.Bidder
+			err = catalog.Decode(f, &model)
+			f.Close()
+			if err != nil {
+				return err
+			}
+			pack.Bidder = &model
+			if err = pack.Validate(); err != nil {
+				return err
+			}
 		}
 		api.Diagnostic = &pack
 	}

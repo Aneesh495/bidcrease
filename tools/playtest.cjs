@@ -106,7 +106,7 @@ async function run() {
   if (!executable) throw new Error("Supply the compiled Bidcrease binary.");
   await fs.mkdir(out, { recursive:true });
   const roomDir = await fs.mkdtemp(path.resolve(out,"rooms-"));
-  const server=spawn(executable,["-addr","127.0.0.1:"+port,"-rooms",roomDir,"-diagnostic","data/diagnostic.json"],{stdio:["ignore","pipe","pipe"]});
+  const server=spawn(executable,["-addr","127.0.0.1:"+port,"-rooms",roomDir,"-diagnostic","data/diagnostic.json","-bidder","data/diagnostic-model.json"],{stdio:["ignore","pipe","pipe"]});
   server.stdout.on("data",b=>processLog+=String(b));
   server.stderr.on("data",b=>processLog+=String(b));
   let browser;
