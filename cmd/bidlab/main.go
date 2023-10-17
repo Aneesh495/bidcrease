@@ -29,16 +29,17 @@ type Model struct {
 	Loss       []float64      `json:"loss"`
 }
 type Result struct {
-	Group    int64  `json:"group"`
-	Method   string `json:"method"`
-	Seat     string `json:"seat"`
-	Commands int    `json:"commands"`
-	Sold     int    `json:"sold"`
-	Unsold   int    `json:"unsold"`
-	Utility  int    `json:"utility"`
-	Purse    int64  `json:"purse"`
-	Complete bool   `json:"complete"`
-	Error    string `json:"error,omitempty"`
+	Group    int64          `json:"group"`
+	Method   string         `json:"method"`
+	Seat     string         `json:"seat"`
+	Commands int            `json:"commands"`
+	Sold     int            `json:"sold"`
+	Unsold   int            `json:"unsold"`
+	Utility  int            `json:"utility"`
+	Purse    int64          `json:"purse"`
+	Complete bool           `json:"complete"`
+	Final    []auction.Team `json:"finalTeams,omitempty"`
+	Error    string         `json:"error,omitempty"`
 }
 
 func scenario(seed int64) (auction.Pack, map[string]int) {
@@ -231,6 +232,7 @@ func execute(seed int64, method string, model *Model) Result {
 	result.Purse = t.Purse
 	result.Unsold = len(pack.Players) - result.Sold
 	result.Complete = state.Phase == "complete"
+	result.Final = state.Teams
 	return result
 }
 
@@ -286,11 +288,25 @@ func run(mode, output string) error {
 		return err
 	}
 	defer f.Close()
+	groups, err := os.OpenFile(filepath.Join(output, "diagnostic-groups.jsonl"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+	if err != nil {
+		return err
+	}
+	defer groups.Close()
+	groupWriter := json.NewEncoder(groups)
 	w := bufio.NewWriter(f)
 	enc := json.NewEncoder(w)
 	total, failed := 0, 0
 	diff := map[string]int{}
 	for seed := int64(30000); seed < 30400; seed++ {
+		pack, truth := scenario(seed)
+		if err := groupWriter.Encode(struct {
+			Group int64          `json:"group"`
+			Pack  auction.Pack   `json:"pack"`
+			Truth map[string]int `json:"revealedScoring"`
+		}{seed, pack, truth}); err != nil {
+			return err
+		}
 		baseline := execute(seed, "heuristic", nil)
 		rows := []Result{baseline, execute(seed, "exact", nil)}
 		for i := range models {
@@ -308,6 +324,9 @@ func run(mode, output string) error {
 		}
 	}
 	if err := w.Flush(); err != nil {
+		return err
+	}
+	if err := groups.Sync(); err != nil {
 		return err
 	}
 	if err := f.Sync(); err != nil {
