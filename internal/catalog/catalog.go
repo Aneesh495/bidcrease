@@ -67,7 +67,21 @@ type Result struct {
 	Source string `json:"source"`
 }
 
+type ListedPlayer struct {
+	ID       string `json:"id"`
+	Number   int    `json:"number"`
+	Set      string `json:"set,omitempty"`
+	Name     string `json:"name"`
+	Country  string `json:"country"`
+	Role     string `json:"role"`
+	Category string `json:"category,omitempty"`
+	Reserve  int64  `json:"reserve"`
+	Source   string `json:"source"`
+}
+
 type Event struct {
+	Shortlist []ListedPlayer `json:"shortlist,omitempty"`
+
 	ID               string   `json:"id"`
 	Season           int      `json:"season"`
 	Date             string   `json:"date,omitempty"`
@@ -225,6 +239,17 @@ func (e Event) validate(sources map[string]bool) error {
 		if err := e.checkLedger(t, attached); err != nil {
 			return fmt.Errorf("%s: %w", t.Code, err)
 		}
+	}
+	lots := make(map[string]bool, len(e.Shortlist))
+	for i, p := range e.Shortlist {
+		if !idPattern.MatchString(p.ID) || lots[p.ID] || p.Number != i+1 || p.Name == "" || p.Country == "" ||
+			p.Role == "" || p.Reserve <= 0 || p.Reserve > MaxMoney || !attached[p.Source] {
+			return fmt.Errorf("invalid published shortlist row %d", i+1)
+		}
+		lots[p.ID] = true
+	}
+	if len(e.Shortlist) > 0 && (len(e.Shortlist) != e.PoolSize || e.Currency == "") {
+		return errors.New("published pool mismatch")
 	}
 	for _, result := range e.Results {
 		if !teams[result.Team] || result.Player == "" || result.Amount <= 0 || result.Amount > MaxMoney || !attached[result.Source] || e.Currency == "" {
