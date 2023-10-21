@@ -4,7 +4,9 @@ type Ledger = { reason: string; amount: number; source: string };
 type Contract = { source?: string; fee?: number; capped?: boolean; name: string; overseas?: boolean; traded?: boolean };
 type Team = { auctionParticipation?: string; participationSource?: string; id: string; name: string; code: string; source?: string; effective?: string; aliases?: string[]; purse?: number; rosterSlots?: number; overseasSlots?: number; ledger?: Ledger[]; contracts?: Contract[] };
 type Sale = { player: string; team: string; amount: number; source: string };
+type ListedPlayer = { id:string; number:number; name:string; role:string; reserve:number; country:string; set?:string; category?:string };
 type Edition = {
+  shortlist?: ListedPlayer[];
   id: string; season: number; date?: string; endDate?: string; venue?: string;
   auction_type: Kind; is_mega_auction: boolean | null; classification?: string;
   status: string; currency?: string; revision: string; expectedSeats: number;
@@ -221,6 +223,26 @@ function results(e: Edition): HTMLElement {
   return el("div","",el("div","entry-tools",label,input),e.resultCoverage ? el("p","note",e.resultCoverage) : null,frame);
 }
 
+function shortlist(e: Edition): HTMLElement {
+  if (!e.shortlist?.length) {
+    return el("p","empty",e.poolSize ? e.poolSize+" listed players in the official announcement. Individual records are unavailable here." : "Verified shortlist records are unavailable.");
+  }
+  const {frame,body}=table(["List no.","Player","Country","Role","Set","Reserve"],[5]);
+  const input=el("input");input.type="search";input.id="pool-filter";input.placeholder="Search players, roles or sets";
+  const label=attr(el("label","","Filter shortlist"),"for",input.id);
+  function refresh() {
+    const value=input.value.trim().toLowerCase();
+    const listed=(e.shortlist ?? []).filter(p=>[p.name,p.country,p.role,p.set].join(" ").toLowerCase().includes(value));
+    body.replaceChildren();
+    for (const p of listed) body.append(el("tr","",el("td","",p.number),el("td","",p.name),el("td","",p.country),el("td","",p.role),
+      el("td","",p.set??"—"),el("td","amount",money(p.reserve,e.currency))));
+    if (!listed.length) body.append(el("tr","",attr(el("td","empty","No matching players."),"colspan","6")));
+  }
+  input.addEventListener("input",refresh);refresh();
+  return el("div","",el("p","note","Published list order. Calling order may differ."),
+    el("div","entry-tools",label,input),frame);
+}
+
 function sourcesPanel(e: Edition): HTMLElement {
   const list=el("ul","source-list");
   for (const id of e.sourceIds) {
@@ -246,11 +268,11 @@ function details(e: Edition): HTMLElement {
     el("p","archive-note",e.status==="scheduled"?"This auction is scheduled. Results and strict bidding are unavailable.":"Strict bidding is unavailable. Review the edition’s sources and coverage gaps."));
   if (archiveError) header.append(attr(el("p","room-status",archiveError),"role","alert"));
   const tabs=attr(el("div","tabs"),"aria-label","Edition record");
-  for (const [id,title] of [["franchises","Franchises"],["results","Historical results"],["sources","Sources & coverage"]] as const) {
+  for (const [id,title] of [["franchises","Franchises"],["pool","Player pool"],["results","Historical results"],["sources","Sources & coverage"]] as const) {
     const b=button(title,()=>{tab=id;renderArchive();document.querySelector<HTMLButtonElement>('.tab[aria-pressed="true"]')?.focus();},"tab");
     tabs.append(attr(b,"aria-pressed",id===tab));
   }
-  const contents=tab==="franchises" ? franchises(e) : tab==="results" ? results(e) : sourcesPanel(e);
+  const contents=tab==="franchises" ? franchises(e) : tab==="results" ? results(e) : tab==="pool" ? shortlist(e) : sourcesPanel(e);
   return el("section","detail",header,tabs,el("div","detail-body",contents));
 }
 

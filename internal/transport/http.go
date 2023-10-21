@@ -24,6 +24,7 @@ type API struct {
 type createRoom struct {
 	Event      string `json:"event"`
 	Diagnostic bool   `json:"diagnostic"`
+	Strict     bool   `json:"strict"`
 }
 type admit struct {
 	Invite string `json:"invite"`
@@ -121,6 +122,10 @@ func decode(w http.ResponseWriter, r *http.Request, value any) bool {
 func (a API) create(w http.ResponseWriter, r *http.Request) {
 	var input createRoom
 	if !decode(w, r, &input) {
+		return
+	}
+	if input.Strict {
+		fail(w, room.ErrIncomplete)
 		return
 	}
 	var event *catalog.Event
