@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=LR, label="Authority and bots", labelloc=t, fontname="Helvetica", bgcolor="#f5f7f4", pad=0.23];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#567860", fillcolor="#edf3ea"];
+  edge [color="#526d58", fontname="Helvetica", fontsize=9];
+  n0 [label="Host credential"];
+  n1 [label="Signed invite credential"];
+  n2 [label="Seat registry"];
+  n3 [label="Diagnostic bot scheduler"];
+  n4 [label="Accepted journal"];
+  n5 [label="Study seats"];
+  n0 -> n4 [label="host command"];
+  n0 -> n2 [label="claim"];
+  n1 -> n2 [label="claim"];
+  n2 -> n4 [label="owner command"];
+  n3 -> n2 [label="open seat check"];
+  n3 -> n4 [label="bot command"];
+  n2 -> n5 [label="study uses claims only"];
+}

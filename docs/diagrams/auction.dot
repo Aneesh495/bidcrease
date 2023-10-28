@@ -1,0 +1,19 @@
+digraph G {
+  graph [rankdir=LR, label="Diagnostic auction lifecycle", labelloc=t, fontname="Helvetica", bgcolor="#f5f7f4", pad=0.23];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#567860", fillcolor="#edf3ea"];
+  edge [color="#526d58", fontname="Helvetica", fontsize=9];
+  n0 [label="Lobby"];
+  n1 [label="Open lot"];
+  n2 [label="Right to match"];
+  n3 [label="Winner response"];
+  n4 [label="Review"];
+  n5 [label="Complete"];
+  n0 -> n1 [label="start"];
+  n1 -> n2 [label="eligible hammer"];
+  n2 -> n3 [label="response edition"];
+  n3 -> n2 [label="final price"];
+  n2 -> n1 [label="decide / next"];
+  n1 -> n4 [label="pool exhausted"];
+  n4 -> n1 [label="recall"];
+  n4 -> n5 [label="finish"];
+}

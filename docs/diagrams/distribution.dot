@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=LR, label="Distribution and readiness", labelloc=t, fontname="Helvetica", bgcolor="#f5f7f4", pad=0.23];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#567860", fillcolor="#edf3ea"];
+  edge [color="#526d58", fontname="Helvetica", fontsize=9];
+  n0 [label="Clean source"];
+  n1 [label="Go and TypeScript build"];
+  n2 [label="Tests and diagnostics"];
+  n3 [label="Preview package"];
+  n4 [label="Strict admission gate"];
+  n5 [label="Historical release"];
+  n0 -> n1 [label="reproduce"];
+  n1 -> n2 [label="checks"];
+  n2 -> n3 [label="preview"];
+  n2 -> n4 [label="strict sources required"];
+  n4 -> n5 [label="only when passed"];
+}

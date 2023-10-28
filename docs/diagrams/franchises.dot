@@ -1,0 +1,17 @@
+digraph G {
+  graph [rankdir=LR, label="Historical identity", labelloc=t, fontname="Helvetica", bgcolor="#f5f7f4", pad=0.23];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#567860", fillcolor="#edf3ea"];
+  edge [color="#526d58", fontname="Helvetica", fontsize=9];
+  n0 [label="Stable Punjab ID"];
+  n1 [label="Kings XI Punjab"];
+  n2 [label="11 Feb 2021 shortlist"];
+  n3 [label="17 Feb rename"];
+  n4 [label="18 Feb auction"];
+  n5 [label="Punjab Kings"];
+  n0 -> n1 [label="previous identity"];
+  n1 -> n2 [label="printed KXIP"];
+  n2 -> n3 [label="time"];
+  n3 -> n4 [label="time"];
+  n4 -> n5 [label="display"];
+  n5 -> n0 [label="same entity"];
+}

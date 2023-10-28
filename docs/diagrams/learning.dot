@@ -1,0 +1,17 @@
+digraph G {
+  graph [rankdir=LR, label="Diagnostic learned bidder", labelloc=t, fontname="Helvetica", bgcolor="#f5f7f4", pad=0.23];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#567860", fillcolor="#edf3ea"];
+  edge [color="#526d58", fontname="Helvetica", fontsize=9];
+  n0 [label="Synthetic training groups"];
+  n1 [label="Exact optimizer"];
+  n2 [label="Fit seven parameters"];
+  n3 [label="Held-out auction groups"];
+  n4 [label="Arena rosters"];
+  n5 [label="Independent scorer"];
+  n0 -> n1 [label="public features"];
+  n1 -> n2 [label="labels"];
+  n2 -> n4 [label="frozen weights"];
+  n3 -> n4 [label="matched resources"];
+  n3 -> n5 [label="latent outcomes"];
+  n4 -> n5 [label="raw purchase facts"];
+}
