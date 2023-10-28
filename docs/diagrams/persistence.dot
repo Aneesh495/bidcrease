@@ -1,0 +1,18 @@
+digraph G {
+  graph [rankdir=LR, label="Persistent room recovery", labelloc=t, fontname="Helvetica", bgcolor="#f5f7f4", pad=0.23];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#567860", fillcolor="#edf3ea"];
+  edge [color="#526d58", fontname="Helvetica", fontsize=9];
+  n0 [label="Candidate journal"];
+  n1 [label="Replayed state"];
+  n2 [label="Private temporary file"];
+  n3 [label="File sync and atomic rename"];
+  n4 [label="Authoritative journal"];
+  n5 [label="Restart verification"];
+  n6 [label="HTTP response"];
+  n0 -> n1 [label="validate"];
+  n1 -> n2 [label="serialize"];
+  n2 -> n3 [label="durability"];
+  n3 -> n4 [label="replace"];
+  n4 -> n5 [label="hash and replay"];
+  n4 -> n6 [label="acknowledge"];
+}
