@@ -86,10 +86,10 @@ MODERN = "CSK DC-modern KKR PBKS MI RCB RR SRH"
 IDENTITY_SOURCES = {
     2011: "2011-record", 2012: "2012-rules", 2013: "2013-record",
     2014: "2014-retain", 2015: "2015-report", 2016: "2016-notice", 2017: "2017-notice",
-    2019: "2019-notice", 2020: "2020-retain",
+    2018: "2018-results", 2019: "2019-notice", 2020: "2020-retain",
     2021: "2021-list", 2022: "archive-2022",
 }
-VERIFIED = {2012, 2014, 2017, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027}
+VERIFIED = {2012, 2014, 2017, 2018, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027}
 CLASSIFICATION = {
     2008: ("inaugural", "2017-notice"),
     2011: ("mega", "2011-retain"),
@@ -115,12 +115,12 @@ DETAIL = {
     2015: ("2015-02-16", "", "Bengaluru", "INR", ["2015-notice","2015-report"]),
     2016: ("2016-02-06", "", "Bengaluru", "INR", ["2016-notice"]),
     2017: ("2017-02-20", "", "Bengaluru", "INR", ["2017-notice"]),
-    2018: ("2018-01-27", "2018-01-28", "Bengaluru", "INR", ["2018-rules","2018-notice"]),
+    2018: ("2018-01-27", "2018-01-28", "Bengaluru", "INR", ["2018-rules","2018-notice","2018-results"]),
     2019: ("2018-12-18", "", "Jaipur", "INR", ["2019-notice"]),
     2020: ("2019-12-19", "", "Kolkata", "INR", ["2020-notice","2020-retain"]),
     2021: ("2021-02-18", "", "Chennai", "INR", ["2021-list","2021-rename","2021-retain"]),
-    2022: ("2022-02-12", "2022-02-13", "Bengaluru", "INR", ["2022-list","2022-retain","2022-entrants","2022-register"]),
-    2023: ("2022-12-23", "", "Kochi", "INR", []),
+    2022: ("2022-02-12", "2022-02-13", "Bengaluru", "INR", ["2022-list","2022-retain","2022-entrants","2022-register","gujarat-brand"]),
+    2023: ("2022-12-23", "", "Kochi", "INR", ["2023-retain"]),
     2024: ("2023-12-19", "", "Dubai", "INR", ["2024-retain"]),
     2025: ("2024-11-24", "2024-11-25", "Jeddah", "INR", ["2025-retain","2025-rules","2025-dates","2025-pool"]),
     2026: ("2025-12-16", "", "Abu Dhabi", "INR", ["2026-retain","2026-list","2026-pool"]),
@@ -130,6 +130,7 @@ PUBLICATION_DATES = {
     "2012-rules":"2011-12-11", "2012-list":"2012-01-30", "2012-results":"2012-02-29",
     "2021-retain":"2021-01-20", "2021-list":"2021-02-11", "2021-rename":"2021-02-17", "2022-list":"2022-02-01",
     "2022-entrants":"2021-10-25", "2022-retain":"2021-11-30", "2022-register":"2022-01-22",
+    "2023-retain":"2022-11-15", "2024-retain":"2023-11-27", "gujarat-brand":"2022-02-09",
     "2025-retain":"2024-11-01", "2025-dates":"2024-11-15", "2026-retain":"2025-11-15",
     "2027-retain":"2026-11-18", "2027-register":"2026-11-25",
 }
@@ -170,7 +171,7 @@ def team_records(year, source):
         if code == "RCB-modern":
             record.update(aliases=["Royal Challengers Bangalore"], effective="2024-03-19")
         if code == "GT" and year == 2022:
-            record["aliases"] = ["Team Ahmedabad"]
+            record.update(aliases=["Team Ahmedabad"],effective="2022-02-09",source="gujarat-brand")
         teams.append(record)
     return teams
 
@@ -192,7 +193,7 @@ def apply_table(evt, raw, source):
     year = evt["season"]
     if year == 2021:
         teams["KXIP"] = teams["PBKS"]
-    caps = {2020:85, 2021:85, 2024:100, 2025:120, 2026:125, 2027:130}
+    caps = {2020:85, 2021:85, 2023:95, 2024:100, 2025:120, 2026:125, 2027:130}
     seen = set()
     for row in table(raw):
         if not row or row[0] not in teams or len(row) not in (7, 9):
@@ -240,7 +241,7 @@ def retained(evt, raw, source):
             name = name.replace("(T)","").replace("*","").strip(" .")
             if name:
                 row = dict(name=name,source=source)
-                if evt["season"] in (2026, 2027):
+                if evt["season"] in (2023, 2026, 2027):
                     row["overseas"] = overseas
                 if traded:
                     row["traded"] = True
@@ -341,10 +342,10 @@ def normalize(folder, observed):
                    classification=classification,status="scheduled" if year==2027 else "blocked" if year in VERIFIED else "unverified",
                    revision="2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
                    sourceIds=list(dict.fromkeys(source_ids)),gaps=gaps)
-        if year in (2020,2021,2024,2025,2026,2027):
+        if year in (2020,2021,2023,2024,2025,2026,2027):
             key=f"{year}-retain" if year!=2021 else "2021-list"
             apply_table(event,page(key),key)
-        if year in (2021,2025,2026,2027):
+        if year in (2020,2021,2023,2024,2025,2026,2027):
             key=f"{year}-retain"
             retained(event,page(key),key)
         if year==2014:
