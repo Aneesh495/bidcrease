@@ -1,7 +1,7 @@
 SHELL := /bin/sh
 GO ?= go
 PYTHON ?= python3
-TSC ?= tsc
+TSC ?= $(if $(wildcard node_modules/.bin/tsc),node_modules/.bin/tsc,tsc)
 ADDR ?= 127.0.0.1:8080
 EVENT ?= 2026
 OUT ?= .build
@@ -29,6 +29,7 @@ test:
 	$(GO) test ./...
 	$(TSC) -p tsconfig.json --noEmit
 	$(PYTHON) tools/verify.py data data
+	$(PYTHON) tools/verify.py controls data/catalog.json > /dev/null
 
 data: season-audit
 
