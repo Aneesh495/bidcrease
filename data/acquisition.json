@@ -1,0 +1,474 @@
+{
+  "archive-2008": {
+    "url": "https://www.iplt20.com/auction/2008",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2008"
+  },
+  "archive-2009": {
+    "url": "https://www.iplt20.com/auction/2009",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2009"
+  },
+  "archive-2010": {
+    "url": "https://www.iplt20.com/auction/2010",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2010"
+  },
+  "archive-2011": {
+    "url": "https://www.iplt20.com/auction/2011",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2011"
+  },
+  "archive-2012": {
+    "url": "https://www.iplt20.com/auction/2012",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2012"
+  },
+  "archive-2013": {
+    "url": "https://www.iplt20.com/auction/2013",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2013"
+  },
+  "archive-2014": {
+    "url": "https://www.iplt20.com/auction/2014",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2014"
+  },
+  "archive-2015": {
+    "url": "https://www.iplt20.com/auction/2015",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2015"
+  },
+  "archive-2016": {
+    "url": "https://www.iplt20.com/auction/2016",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2016"
+  },
+  "archive-2017": {
+    "url": "https://www.iplt20.com/auction/2017",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2017"
+  },
+  "archive-2018": {
+    "url": "https://www.iplt20.com/auction/2018",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2018"
+  },
+  "archive-2019": {
+    "url": "https://www.iplt20.com/auction/2019",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2019"
+  },
+  "archive-2020": {
+    "url": "https://www.iplt20.com/auction/2020",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2020"
+  },
+  "archive-2021": {
+    "url": "https://www.iplt20.com/auction/2021",
+    "final": "https://www.iplt20.com/auction/2021",
+    "sha256": "9cf69d72d3c31e1f826595d37e503ed01492ede7294cf7d09f9a1e39141fa011",
+    "bytes": 1766319
+  },
+  "archive-2022": {
+    "url": "https://www.iplt20.com/auction/2022",
+    "final": "https://www.iplt20.com/auction/2022",
+    "sha256": "3f7136a3195a4e5a3d5ad4e71b903b52d008ddecfc08a6359933cd399a3a1867",
+    "bytes": 1846692
+  },
+  "archive-2023": {
+    "url": "https://www.iplt20.com/auction/2023",
+    "final": "https://www.iplt20.com/auction/2023",
+    "sha256": "c2c74b0529ab02772d62ca94a2a0ba4ba44cc5edf3156224bd0f30f57ed29833",
+    "bytes": 293098
+  },
+  "archive-2024": {
+    "url": "https://www.iplt20.com/auction/2024",
+    "final": "https://www.iplt20.com/auction/2024",
+    "sha256": "0593e111129328a3349973b70bdae92503bac631fc6bf7c236ccce13806667ad",
+    "bytes": 291143
+  },
+  "archive-2025": {
+    "url": "https://www.iplt20.com/auction/2025",
+    "final": "https://www.iplt20.com/auction/2025",
+    "sha256": "a62d3a28bb003636ab0efcbefb51d85fbfc476b127a498a6ef0e29c7c754cfba",
+    "bytes": 621671
+  },
+  "archive-2026": {
+    "url": "https://www.iplt20.com/auction/2026",
+    "final": "https://www.iplt20.com/auction/2026",
+    "sha256": "fe0c989f26af7c88da9e1a8d35b6021014a7f6904e3c6dde960dee2b79e6acc2",
+    "bytes": 357813
+  },
+  "archive-2027": {
+    "url": "https://www.iplt20.com/auction/2027",
+    "final": "https://www.iplt20.com/auction/2027",
+    "sha256": "b72ab64af3b9adb56b85b589471c558f03e973bc9852d2171c199f8b3f29d9b7",
+    "bytes": 1679120
+  },
+  "results-2008": {
+    "url": "https://www.iplt20.com/auction/2008/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2008/sold"
+  },
+  "results-2009": {
+    "url": "https://www.iplt20.com/auction/2009/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2009/sold"
+  },
+  "results-2010": {
+    "url": "https://www.iplt20.com/auction/2010/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2010/sold"
+  },
+  "results-2011": {
+    "url": "https://www.iplt20.com/auction/2011/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2011/sold"
+  },
+  "results-2012": {
+    "url": "https://www.iplt20.com/auction/2012/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2012/sold"
+  },
+  "results-2013": {
+    "url": "https://www.iplt20.com/auction/2013/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2013/sold"
+  },
+  "results-2014": {
+    "url": "https://www.iplt20.com/auction/2014/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2014/sold"
+  },
+  "results-2015": {
+    "url": "https://www.iplt20.com/auction/2015/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2015/sold"
+  },
+  "results-2016": {
+    "url": "https://www.iplt20.com/auction/2016/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2016/sold"
+  },
+  "results-2017": {
+    "url": "https://www.iplt20.com/auction/2017/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2017/sold"
+  },
+  "results-2018": {
+    "url": "https://www.iplt20.com/auction/2018/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2018/sold"
+  },
+  "results-2019": {
+    "url": "https://www.iplt20.com/auction/2019/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2019/sold"
+  },
+  "results-2020": {
+    "url": "https://www.iplt20.com/auction/2020/sold",
+    "error": "curl: (56) The requested URL returned error: 404",
+    "final": "https://www.iplt20.com/auction/2020/sold"
+  },
+  "results-2021": {
+    "url": "https://www.iplt20.com/auction/2021/sold",
+    "final": "https://www.iplt20.com/auction/2021/sold",
+    "sha256": "5d4c311c8a80cb25ab537f1c4ae5cdafef314f05d98abeffc7d9fae79938005a",
+    "bytes": 1766983
+  },
+  "results-2022": {
+    "url": "https://www.iplt20.com/auction/2022/sold",
+    "final": "https://www.iplt20.com/auction/2022/sold",
+    "sha256": "0a23738cbcff0740ef13b5eea60ad42fc8aeb38dc4915a0a3edaba67e71cec76",
+    "bytes": 1847227
+  },
+  "results-2023": {
+    "url": "https://www.iplt20.com/auction/2023/sold",
+    "final": "https://www.iplt20.com/auction/2023/sold",
+    "sha256": "d45dadd442d1b183ede969e87002c450d29fed754263547dafdff1c4482f1862",
+    "bytes": 293719
+  },
+  "results-2024": {
+    "url": "https://www.iplt20.com/auction/2024/sold",
+    "final": "https://www.iplt20.com/auction/2024/sold",
+    "sha256": "5884f14baa1651b7439640bfa1b05f27a8de5842a911cb386a12b062d34365ec",
+    "bytes": 291678
+  },
+  "results-2025": {
+    "url": "https://www.iplt20.com/auction/2025/sold",
+    "final": "https://www.iplt20.com/auction/2025/sold",
+    "sha256": "0e09f420b6539c60fb907bd08a8d8b5ac1b44301c7cfa3d64b564a5da64afa5c",
+    "bytes": 348142
+  },
+  "results-2026": {
+    "url": "https://www.iplt20.com/auction/2026/sold",
+    "final": "https://www.iplt20.com/auction/2026/sold",
+    "sha256": "8da4be4bb32533e7ef4f5a6fcdd2b1d34e9049a968ca20d2e282c4db33d4dd2a",
+    "bytes": 294219
+  },
+  "2011-record": {
+    "url": "https://www.bcci.tv/news/article/ipl-player-auction-2011-the-complete-picture",
+    "final": "https://www.bcci.tv/news/article/ipl-player-auction-2011-the-complete-picture",
+    "sha256": "069a284c81e994e23417d07553d89cdf004a8bd4c6c60673a86e6c1277a390e3",
+    "bytes": 216846
+  },
+  "2012-rules": {
+    "url": "https://www.bcci.tv/news/article/ipl-returns-to-home-away-format",
+    "final": "https://www.bcci.tv/news/article/ipl-returns-to-home-away-format",
+    "sha256": "155dbd73e8a93d8c92d0aac9a0ba4149527436c7f0d9de24d5e880dd6f77a89f",
+    "bytes": 184054
+  },
+  "2012-list": {
+    "url": "https://www.bcci.tv/news/article/ipl-player-auction-list-released",
+    "final": "https://www.bcci.tv/news/article/ipl-player-auction-list-released",
+    "sha256": "3da1a383ae74932e7452e52a8057164131e6ad94696b20756ee579bc3be78f53",
+    "bytes": 509567
+  },
+  "2012-results": {
+    "url": "https://www.iplt20.com/news/article/ipl-player-auction-2012-round-up",
+    "final": "https://www.iplt20.com/news/article/ipl-player-auction-2012-round-up",
+    "sha256": "e7bed14f8d6662bf8704226f2097d713abc4128ad9eb0aa90faec650690ccf17",
+    "bytes": 291468
+  },
+  "2012-sahara": {
+    "url": "https://www.bcci.tv/news/article/bcci-to-contact-sahara-on-withdrawal",
+    "final": "https://www.bcci.tv/news/article/bcci-to-contact-sahara-on-withdrawal",
+    "sha256": "25b28274135836df82e707066e6bc6d24645dfb1dbcf506824be7843d9bad1bd",
+    "bytes": 183538
+  },
+  "2013-record": {
+    "url": "https://www.iplt20.com/news/article/2013-ipl-player-auction-at-a-glance",
+    "final": "https://www.iplt20.com/news/article/2013-ipl-player-auction-at-a-glance",
+    "sha256": "f104c0356719f18e5c0f322773833766b6c771b05dcf6cd41e8d2d79a08731ee",
+    "bytes": 222774
+  },
+  "2014-rules": {
+    "url": "https://www.iplt20.com/news/article/pepsi-ipl-2014-player-regulations",
+    "final": "https://www.iplt20.com/news/article/pepsi-ipl-2014-player-regulations",
+    "sha256": "336135f1fbeadf946a3322caf5b909ebc14950bb37b4eaf6b478031f7592637a",
+    "bytes": 246863
+  },
+  "2018-rules": {
+    "url": "https://www.iplt20.com/news/article/ipl-player-policies-declared-for-2018-season",
+    "final": "https://www.iplt20.com/news/article/ipl-player-policies-declared-for-2018-season",
+    "sha256": "a6fc821494b7a04e368377297be7ce7e7bf6a361a7b8e20e0ced79f904698a72",
+    "bytes": 244930
+  },
+  "2021-list": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-2021-player-auction-list-announced",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-2021-player-auction-list-announced",
+    "sha256": "b7f0d27fbc611e90f6b0800a4969fe61d3b0b5ebed85d8744c00e85e5ce7ac85",
+    "bytes": 257211
+  },
+  "2022-list": {
+    "url": "https://www.iplt20.com/news/article/ipl-2022-player-auction-list-announced",
+    "final": "https://www.iplt20.com/news/article/ipl-2022-player-auction-list-announced",
+    "sha256": "dc4c1d588cad0f37a97eda5766fe810aad06bccd018d2dac452532cadf5ee336",
+    "bytes": 257025
+  },
+  "2022-retain": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-2022-player-retention",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-2022-player-retention",
+    "sha256": "dc56ff457d180a558080edaad291db8e9f881df0ecf0dd7c699d63595a1b37b6",
+    "bytes": 294326
+  },
+  "2022-entrants": {
+    "url": "https://www.bcci.tv/news/article/bcci-announces-the-successful-bidders-for-two-new-indian-premier-league-franchises",
+    "final": "https://www.bcci.tv/news/article/bcci-announces-the-successful-bidders-for-two-new-indian-premier-league-franchises",
+    "sha256": "dca90c1d8a8c036fc6bc9f2ac260f44f9b489b25eef5d1d4d7458006330c7eff",
+    "bytes": 192792
+  },
+  "2025-rules": {
+    "url": "https://www.iplt20.com/news/article/ipl-governing-council-announces-tata-ipl-player-regulations-2025-27",
+    "final": "https://www.iplt20.com/news/article/ipl-governing-council-announces-tata-ipl-player-regulations-2025-27",
+    "sha256": "6a478ce419ef8b7f179c9d717b62057cfa6fc7a49666a03479447b6e700e9f2b",
+    "bytes": 227515
+  },
+  "2025-retain": {
+    "url": "https://www.iplt20.com/news/article/tata-ipl-2025-player-retentions-list-announced",
+    "final": "https://www.iplt20.com/news/article/tata-ipl-2025-player-retentions-list-announced",
+    "sha256": "f8794ab405a6999033ef69b02a23cc06f8e6ff381c8a8ee5386b08f3f8140940",
+    "bytes": 269153
+  },
+  "2026-retain": {
+    "url": "https://www.iplt20.com/news/article/tata-ipl-2026-player-retentions-announced",
+    "final": "https://www.iplt20.com/news/article/tata-ipl-2026-player-retentions-announced",
+    "sha256": "c60d9704f50fd8758e15891dde5c8f042283ecd4563013e045b7ee62ddbafba5",
+    "bytes": 270073
+  },
+  "2027-retain": {
+    "url": "https://www.iplt20.com/news/article/tata-ipl-2027-player-retentions-announced",
+    "final": "https://www.iplt20.com/news/article/tata-ipl-2027-player-retentions-announced",
+    "sha256": "0fa5968508fecd2b5e51e71ee6fd0c6455322898880d111157b452448a00aa1c",
+    "bytes": 262290
+  },
+  "2027-register": {
+    "url": "https://www.iplt20.com/news/article/1-220-players-feature-on-auction-register-for-tata-ipl-2027-player-auction",
+    "final": "https://www.iplt20.com/news/article/1-220-players-feature-on-auction-register-for-tata-ipl-2027-player-auction",
+    "sha256": "e9485f21f1ffce019009170afe8931d15f535d7c8b1f836f0e1464c58e1f3876",
+    "bytes": 274611
+  },
+  "2021-rename": {
+    "url": "https://www.punjabkingsipl.in/news/kings-xi-punjab-is-now-punjab-kings",
+    "final": "https://www.punjabkingsipl.in/news/kings-xi-punjab-is-now-punjab-kings",
+    "sha256": "1e29a0350748c8efb34db214a5eca431534c5cfca5956d2fbeb1b56638aca87e",
+    "bytes": 415185
+  },
+  "inaugural-report": {
+    "url": "https://documents.bcci.tv/bcci/documents/1638359342_BCCI_Annual_Report_2009-10.pdf",
+    "error": "curl: (56) The requested URL returned error: 403"
+  },
+  "2011-retain": {
+    "url": "https://www.bcci.tv/news/article/12-cricketers-retained-by-franchises",
+    "final": "https://www.bcci.tv/news/article/12-cricketers-retained-by-franchises",
+    "bytes": 195742,
+    "sha256": "ed37c0a33f97242b0e53eeaf301b849d74ad1a45ee832761fea862d9ad140854"
+  },
+  "2012-report": {
+    "url": "https://documents.bcci.tv/bcci/documents/1638361467_BCCI%20Annual%20Report%202011-12.pdf",
+    "error": "curl: (56) The requested URL returned error: 403"
+  },
+  "2013-report": {
+    "url": "https://documents.bcci.tv/bcci/documents/1638361672_BCCI%20Annual%20Report%202012-13.pdf",
+    "error": "curl: (56) The requested URL returned error: 403"
+  },
+  "2015-report": {
+    "url": "https://documents.bcci.tv/bcci/documents/1638362170_BCCI%20Annual%20Report%202014-15.pdf",
+    "error": "curl: (56) The requested URL returned error: 403"
+  },
+  "2015-notice": {
+    "url": "https://www.iplt20.com/news/article/pepsi-ipl-player-auction-2015-on-feb-16",
+    "final": "https://www.iplt20.com/news/article/pepsi-ipl-player-auction-2015-on-feb-16",
+    "bytes": 224263,
+    "sha256": "c46c535553471e62680fffc41de2df617fa23050ef4ef6fb4db53c43d2cba3d7"
+  },
+  "2016-notice": {
+    "url": "https://www.iplt20.com/news/article/a-total-of-94-players-sold-at-the-vivo-ipl-player-auction",
+    "final": "https://www.iplt20.com/news/article/a-total-of-94-players-sold-at-the-vivo-ipl-player-auction",
+    "bytes": 230722,
+    "sha256": "b2f478c119efaaddd8edcd21f9d6cf99fcad130e5ee795ee7bbc4619dbdaad46"
+  },
+  "2017-notice": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-player-auction-to-be-held-on-february-20",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-player-auction-to-be-held-on-february-20",
+    "bytes": 247022,
+    "sha256": "56a39f5779069d62c02d88433370a055a03eb3ec8881c4c91ec78a954c1d8817"
+  },
+  "2018-notice": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-2018-player-auction-list-announced",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-2018-player-auction-list-announced",
+    "bytes": 2026938,
+    "sha256": "928e4f172ca9582e55dd88dd4b945fb7be5860527672cff6dac8b8f52fe4321c"
+  },
+  "2019-notice": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-2019-player-auction-list-announced",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-2019-player-auction-list-announced",
+    "bytes": 239719,
+    "sha256": "75a86819d9e43d30ab13cb06eba7b89f9d905366ea55b84abcc7734f020f7f30"
+  },
+  "2020-notice": {
+    "url": "https://www.iplt20.com/news/article/971-players-register-for-vivo-ipl-2020-player-auction",
+    "final": "https://www.iplt20.com/news/article/971-players-register-for-vivo-ipl-2020-player-auction",
+    "bytes": 232223,
+    "sha256": "887d3374ae1065ee0836972578218852d90e1efe9b258c80ed6d765e45a16b4e"
+  },
+  "2020-retain": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-2020-player-contract-extensions-announced",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-2020-player-contract-extensions-announced",
+    "bytes": 249445,
+    "sha256": "65fed7bbd0a3911a030eba6fae51f0edddf8567d9fc72800b87f3ffd3b026ff6"
+  },
+  "2021-retain": {
+    "url": "https://www.iplt20.com/news/article/ipl-2021-player-retentions-list",
+    "final": "https://www.iplt20.com/news/article/ipl-2021-player-retentions-list",
+    "bytes": 262612,
+    "sha256": "31aa4a8e11203b6ee9f259c5ab2ca6a7d4dd5f8700594e18ef82009515384d1e"
+  },
+  "2022-register": {
+    "url": "https://www.iplt20.com/news/article/1214-players-register-for-ipl-2022-player-auction",
+    "final": "https://www.iplt20.com/news/article/1214-players-register-for-ipl-2022-player-auction",
+    "bytes": 264147,
+    "sha256": "02fe5e8998a4a50977e34d24fbbbf8dd6b9b8a2ac852bdc00b3712df4963bef1"
+  },
+  "2025-dates": {
+    "url": "https://www.iplt20.com/news/article/tata-ipl-2025-player-auction-list-announced",
+    "final": "https://www.iplt20.com/news/article/tata-ipl-2025-player-auction-list-announced",
+    "bytes": 241065,
+    "sha256": "f84fd3dc25658efab4767bebf44ab1d17889cfbbeaab0035c7f390f4b8812401"
+  },
+  "2026-list": {
+    "url": "https://www.iplt20.com/news/article/tata-ipl-2026-player-auction-list-announced",
+    "final": "https://www.iplt20.com/news/article/tata-ipl-2026-player-auction-list-announced",
+    "bytes": 241205,
+    "sha256": "65a4cd1dfc5d7a8dd83296c8458bdf477e2477927941c6a4ab14864f40578aee"
+  },
+  "2026-pool": {
+    "url": "https://documents.iplt20.com/bcci/documents/1765197869375_TATA-IPL-2026-Auction-List-8.12.25.pdf",
+    "error": "curl: (56) The requested URL returned error: 403"
+  },
+  "2024-retain": {
+    "url": "https://www.iplt20.com/news/article/hardik-pandya-and-cameron-green-traded-to-mi-and-rcb",
+    "final": "https://www.iplt20.com/news/article/hardik-pandya-and-cameron-green-traded-to-mi-and-rcb",
+    "bytes": 269970,
+    "sha256": "33dd4d0150c19586955b03e0225e62855c9587df934524e4fd5d885cc27b97b3"
+  },
+  "2025-pool": {
+    "url": "https://documents.iplt20.com/bcci/documents/1732248356511_TATA%20IPL%202025-%20Auction%20List%20with%20RTM%20-19.11.24.pdf",
+    "error": "curl: (56) The requested URL returned error: 403"
+  },
+  "2014-retain": {
+    "url": "https://www.iplt20.com/news/article/pepsi-ipl-2014-player-retention-list",
+    "final": "https://www.iplt20.com/news/article/pepsi-ipl-2014-player-retention-list",
+    "bytes": 262056,
+    "sha256": "cc8b522795724846542abcd1ac86a299902191631fdff229cc319a25d7545e88"
+  },
+  "2014-results": {
+    "url": "https://www.iplt20.com/news/article/2014-pepsi-ipl-player-auction-concludes",
+    "final": "https://www.iplt20.com/news/article/2014-pepsi-ipl-player-auction-concludes",
+    "bytes": 221699,
+    "sha256": "cbf6dea5fe7632b4a93f288ea031534fb00e07a70168ddec325a35869f61ab3d"
+  },
+  "2012-agreement": {
+    "url": "https://www.bcci.tv/news/article/bcci-sahara-reach-agreement",
+    "final": "https://www.bcci.tv/news/article/bcci-sahara-reach-agreement",
+    "bytes": 186810,
+    "sha256": "2426f7a3c2aaf297f471833da2d7011f1ec6ebbe15c6a466d8e5f8aec29e6709"
+  },
+  "opening-auctions": {
+    "url": "https://www.mumbaiindians.com/amp/news/the-bidding-wars-mi-at-ipl-auctions-part-1-2008-2012",
+    "final": "https://www.mumbaiindians.com/amp/news/the-bidding-wars-mi-at-ipl-auctions-part-1-2008-2012",
+    "bytes": 27582,
+    "sha256": "e199838b5aeaa61278433f6d756eb24c1e8e08a2b9a44ebeb52c59beb35d4aa4"
+  },
+  "delhi-rename": {
+    "url": "https://www.delhicapitals.in/news/an-awe-inspiring-journey-for-delhi-capitals-in-vivo-ipl-2019",
+    "final": "https://www.delhicapitals.in/news/an-awe-inspiring-journey-for-delhi-capitals-in-vivo-ipl-2019",
+    "bytes": 458312,
+    "sha256": "52358d87aaebcf38857264dc4787771f8266be68fabb59702ba75239be286be5"
+  },
+  "bengaluru-rename": {
+    "url": "https://www.royalchallengers.com/rcb-cricket-news/news/rcb-renamed-as-royal-challengers-bengaluru-at-rcb-unbox-2024",
+    "final": "https://www.royalchallengers.com/rcb-cricket-news/news/rcb-renamed-as-royal-challengers-bengaluru-at-rcb-unbox-2024",
+    "bytes": 65261,
+    "sha256": "007da59507d5f7b5b966092170a53ea033b7944451cdbfd76183266498359a6d"
+  },
+  "2023-retain": {
+    "url": "https://www.iplt20.com/news/article/tata-ipl-2023-player-retentions-list",
+    "final": "https://www.iplt20.com/news/article/tata-ipl-2023-player-retentions-list",
+    "bytes": 273639,
+    "sha256": "ce36f6325d840661d2219031e74341721c6b82efd750c22f2bfa86a916eadc4e"
+  },
+  "gujarat-brand": {
+    "url": "https://www.gujarattitansipl.com/news/ahmedabad-ipl-franchise-named-the-gujarat-titans",
+    "final": "https://www.gujarattitansipl.com/news/ahmedabad-ipl-franchise-named-the-gujarat-titans",
+    "bytes": 571219,
+    "sha256": "559ee29709c60acf30fb5e20d9315132df5e61c4e97d8b9754be5b756116505f"
+  },
+  "2018-results": {
+    "url": "https://www.iplt20.com/news/article/eight-franchises-buy-169-players-at-vivo-ipl-2018-player-auction",
+    "final": "https://www.iplt20.com/news/article/eight-franchises-buy-169-players-at-vivo-ipl-2018-player-auction",
+    "bytes": 249208,
+    "sha256": "7ce37db462bc39748cfe27ea69b6bfc95bd0c0291d632e13b99cb299e7f985c4"
+  }
+}
