@@ -1,6 +1,6 @@
 # Data and source protocol
 
-[Acquisition receipts](../data/acquisition.json) record requested and effective official URLs, byte counts, failures and successful SHA-256 values. [The catalog](../data/catalog.json) contains normalized factual fields. The importer accepts a directory holding the unofficially cached bytes and their matching acquisition manifest.
+[Acquisition receipts](../data/acquisition.json) record requested and effective official URLs, byte counts, failures and successful SHA-256 values. [The catalog](../data/catalog.json) contains normalized factual fields. The importer accepts a directory holding the frozen source bytes and their matching acquisition manifest.
 
 ```sh
 python3 tools/import_catalog.py /path/to/frozen-records /tmp/bidcrease-catalog.json --observed 2026-12-02
