@@ -346,11 +346,14 @@ def package(output):
     commit=subprocess.check_output(["git","rev-parse","--short=12","HEAD"],text=True).strip()
     output.mkdir(parents=True,exist_ok=True)
     files=[output/"bidcrease",Path("web/index.html"),Path("web/app.js"),Path("web/styles.css"),
-           Path("web/ground.jpg"),Path("web/icon.svg"),Path("data/catalog.json"),Path("data/diagnostic.json"),Path("README.md")]
+           Path("web/ground.jpg"),Path("web/icon.svg"),Path("data/catalog.json"),Path("data/diagnostic.json"),Path("data/diagnostic-model.json"),Path("README.md")]
     target=output/f"bidcrease-preview-{commit}-{platform.system().lower()}-{platform.machine()}.zip"
     with zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED,compresslevel=7) as bundle:
         for p in files:
             bundle.write(p,p.name if p==output/"bidcrease" else p)
+    with zipfile.ZipFile(target) as bundle:
+        require(bundle.testzip() is None,"preview package failed checksum verification")
+        require("bidcrease" in bundle.namelist() and "data/diagnostic-model.json" in bundle.namelist(),"preview package omits runtime input")
     print(target,digest(target))
 
 
