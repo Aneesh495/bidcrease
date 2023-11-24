@@ -1,6 +1,7 @@
 """Normalize reviewed factual fields from frozen IPL pages into the public archive."""
 import argparse
 from decimal import Decimal
+from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
 import json
@@ -283,7 +284,11 @@ def retain_2014(evt, raw):
 def normalize(folder, observed):
     manifest=json.loads((folder/"manifest.json").read_text())
     def page(key):
-        return (folder/(key+".html")).read_text()
+        body=(folder/(key+".html")).read_bytes()
+        receipt=manifest[key]
+        if len(body)!=receipt.get("bytes") or sha256(body).hexdigest()!=receipt.get("sha256"):
+            raise ValueError(f"frozen source bytes differ from receipt: {key}")
+        return body.decode()
 
     sources={}
     for key,row in manifest.items():
