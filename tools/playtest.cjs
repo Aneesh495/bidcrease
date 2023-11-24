@@ -48,7 +48,7 @@ async function study(browser, year, first, second, count) {
     if (year === 2012) {
       await visible(host.locator(".seats").getByText("Withdrawn", { exact: true }));
       assert.equal(await guest.locator(".seats").getByText("Open", { exact: true }).count(), 6);
-      await host.screenshot({ path: path.join(out, "study-2012.png"), fullPage:true });
+      await host.screenshot({ path: path.join(out, "study-2012.png"), fullPage:true, mask:[invite], maskColor:"#19241b" });
     }
     const roomID = host.url().split("/").at(-1);
     await log("study_room", { year, seats: count, first, second, rejoined: true, roomID });
@@ -97,7 +97,7 @@ async function engine(browser) {
     await host.getByRole("button", { name: "Finish auction" }).click();
     await visible(host.getByRole("heading", { name: "Final rosters" }));
     const roomID = host.url().split("/").at(-1);
-    await host.screenshot({ path:path.join(out,"diagnostic-final.png"), fullPage:true });
+    await host.screenshot({ path:path.join(out,"diagnostic-final.png"), fullPage:true, mask:[invite],maskColor:"#19241b" });
     await log("completed_diagnostic", { lots:5, roomID });
   } finally { await one.close(); await two.close(); }
 }
@@ -135,6 +135,11 @@ async function run() {
     await page.getByRole("button",{name:"Historical results",exact:true}).click();
     await page.getByRole("searchbox",{name:"Filter results"}).fill("Rishabh Pant");
     await visible(page.getByRole("cell",{name:"₹27 cr",exact:true}));
+    assert.equal(await page.locator("tbody tr").count(),1);
+    await page.goto(origin+"/?season=2012");
+    await page.getByRole("button",{name:"Player pool",exact:true}).click();
+    await page.getByRole("searchbox",{name:"Filter shortlist"}).fill("Jadeja");
+    await visible(page.getByRole("cell",{name:"$100,000",exact:true}));
     assert.equal(await page.locator("tbody tr").count(),1);
     await page.setViewportSize({width:390,height:844});
     await page.goto(origin+"/?season=2026");
