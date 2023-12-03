@@ -2,7 +2,7 @@
 
 Bidcrease is an IPL player auction archive with invite-based study rooms and an original diagnostic auction engine. It covers 20 seasons, from the inaugural 2008 edition through the scheduled 2027 auction. The archive includes 697 official sale records, searchable published shortlists, and source-linked franchise and purse records.
 
-[Archive screenshot](evidence/preview/archive.png) · [Year-by-year audit](docs/COVERAGE.md) · [Build status](docs/BUILD_STATUS.md)
+[Preview release](https://github.com/Aneesh495/bidcrease/releases/tag/v0.1.0-preview.1) · [Archive screenshot](evidence/preview/archive.png) · [Year-by-year audit](docs/COVERAGE.md) · [Build status](docs/BUILD_STATUS.md)
 
 ## Run locally
 
