@@ -470,5 +470,123 @@
     "final": "https://www.iplt20.com/news/article/eight-franchises-buy-169-players-at-vivo-ipl-2018-player-auction",
     "bytes": 249208,
     "sha256": "7ce37db462bc39748cfe27ea69b6bfc95bd0c0291d632e13b99cb299e7f985c4"
+  },
+  "2013-retain": {
+    "url": "https://www.iplt20.com/news/article/ipl-franchises-announce-initial-squads",
+    "final": "https://www.iplt20.com/news/article/ipl-franchises-announce-initial-squads",
+    "bytes": 567967,
+    "sha256": "aceb322cb000ef1594d8e3b96bae932b41612d8c7527bc48ded80c5f2fb0e071"
+  },
+  "2014-pool": {
+    "url": "https://www.iplt20.com/news/article/list-of-players-featuring-in-2014-pepsi-ipl-player-auction",
+    "final": "https://www.iplt20.com/news/article/list-of-players-featuring-in-2014-pepsi-ipl-player-auction",
+    "bytes": 2024176,
+    "sha256": "12d2494c5535bb514ce40e91ab296b43de7c2cc10b8b0405b8e8d10b6c42fc2c"
+  },
+  "2017-pool": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-player-auction-2017",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-player-auction-2017",
+    "bytes": 1317808,
+    "sha256": "620c5f51c5484f6db4968d98d6e67378a42949fe705fee67f1605da23c6039a6"
+  },
+  "2018-retain": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-2018-player-retention-announced",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-2018-player-retention-announced",
+    "bytes": 264538,
+    "sha256": "a809c6459bf6bf7ecaf77bb9915c80c59ce73a2d8474f7550c360629306a81ae"
+  },
+  "2019-retain": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-2019-player-contract-extensions-announced",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-2019-player-contract-extensions-announced",
+    "bytes": 503036,
+    "sha256": "ed8f397ab2a804a574af35cc3eb46160d69a15e4228750212f72bf112df6698f"
+  },
+  "2019-pool": {
+    "url": "https://www.iplt20.com/news/article/complete-list-of-vivo-ipl-2019-player-auction",
+    "final": "https://www.iplt20.com/news/article/complete-list-of-vivo-ipl-2019-player-auction",
+    "bytes": 1000745,
+    "sha256": "2b3b61dded2ce323979683203d62f2af356aa3315eb577d1c0e04174527904f0"
+  },
+  "2020-list": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-2020-player-auction-list-announced",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-2020-player-auction-list-announced",
+    "bytes": 239037,
+    "sha256": "1b8244e7ee9add9f2c7c9b030c982b338f43f7ae9db0de335591ea9413db8c48"
+  },
+  "2022-poolpdf": {
+    "url": "https://documents.iplt20.com/documents/IPL/document/2022/02/IPL2022PlayerAuction_List_Sets.pdf",
+    "error": "curl: (56) The requested URL returned error: 403"
+  },
+  "2020-poolpdf": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/3DpxUH9BeGteeAIYNBTthE/32521549284a3d3f877b5a8c10dcb58e/VIVO-IPL-2020-Player-Auction-List-and-Sets-11-12-2019.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/3DpxUH9BeGteeAIYNBTthE/32521549284a3d3f877b5a8c10dcb58e/VIVO-IPL-2020-Player-Auction-List-and-Sets-11-12-2019.pdf",
+    "bytes": 799938,
+    "sha256": "379009b9901ce158df7a0b4682c352c989bbf3498c817f37c0c7e307cbe04604"
+  },
+  "2020-squadpdf": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/JJrJQoPorvVTnoegmQrrL/9f504a445d870a3dbf9215fd9dbf8165/IPL_2020_-_Playing_Squad.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/JJrJQoPorvVTnoegmQrrL/9f504a445d870a3dbf9215fd9dbf8165/IPL_2020_-_Playing_Squad.pdf",
+    "bytes": 197038,
+    "sha256": "630fcfe0cd050c213f23d7ab45a5a3dead9d3a90febb01541528c6301bd9d632"
+  },
+  "2020-releasedpdf": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/5I4kVDrlAW2C6cxxHZi7IV/4ab5c44b97ef92f515e209cba9a1c68d/VIVO_IPL_2020_Players_Released.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/5I4kVDrlAW2C6cxxHZi7IV/4ab5c44b97ef92f515e209cba9a1c68d/VIVO_IPL_2020_Players_Released.pdf",
+    "bytes": 385364,
+    "sha256": "79f0865ccc67a89369d2064c439c0a77f9764192dfcf6b33e14455d748289e8b"
+  },
+  "2021-poolpdf": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/3tHHAvCyjV0LHf4ywUCMJL/17e9f79968f333cebca7e66af5761330/VIVO-IPL-2021-Player-Auction-List.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/3tHHAvCyjV0LHf4ywUCMJL/17e9f79968f333cebca7e66af5761330/VIVO-IPL-2021-Player-Auction-List.pdf",
+    "bytes": 114472,
+    "sha256": "fc4ab8e0b4851d73e1334e51a3164b82d294da00464f8feb2d2e028eeb365bf7"
+  },
+  "2011-totals": {
+    "url": "https://www.bcci.tv/news/article/ipl-player-auction-racks-up-record-numbers",
+    "final": "https://www.bcci.tv/news/article/ipl-player-auction-racks-up-record-numbers",
+    "bytes": 212079,
+    "sha256": "4f612971b6129734352b6ec59a3cff83b597262ea3dd5968249d87861fc7fa0f"
+  },
+  "2011-startcap": {
+    "url": "https://www.bcci.tv/news/article/day-1-sees-franchises-spend-usd-528-m",
+    "final": "https://www.bcci.tv/news/article/day-1-sees-franchises-spend-usd-528-m",
+    "bytes": 186367,
+    "sha256": "02d1a62b589a5698d247e1f0c025b45a136ebeca276a9a36854023a0f4c64dbd"
+  },
+  "2024-poolpdf": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/4uWL0ZpUcDe51UAfaVq45m/44a89146cc35057b6e4cd1349761a012/IPL_2024_Auction_List_Nov_12.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/4uWL0ZpUcDe51UAfaVq45m/44a89146cc35057b6e4cd1349761a012/IPL_2024_Auction_List_Nov_12.pdf",
+    "bytes": 171502,
+    "sha256": "90d325e274d49a32149d5384bd6725c1c017fcd1dffc0da1354a8da1124f0d09"
+  },
+  "2022-pool-cdn": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/5a9Jjr2pOxoxPeqFeF4wZJ/d87c274a1e1e0b7b2c1f691bd1720342/IPL2022PlayerAuction_List_Sets.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/5a9Jjr2pOxoxPeqFeF4wZJ/d87c274a1e1e0b7b2c1f691bd1720342/IPL2022PlayerAuction_List_Sets.pdf",
+    "bytes": 281539,
+    "sha256": "bba4755154394f592137e5b695f2bb70514da2cc27c95bb47e4c5d40467ca0d8"
+  },
+  "2025-pool-cdn": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/6E2lO7kLr5D84oVOWK5ObY/528abc7f4c308e5454e22988a2081107/IPL_2025_Auction_List_Nov_19.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/6E2lO7kLr5D84oVOWK5ObY/528abc7f4c308e5454e22988a2081107/IPL_2025_Auction_List_Nov_19.pdf",
+    "bytes": 264534,
+    "sha256": "c769271dba5f8af8992c9bce7c772b39753bbbe111f512983bb2f8e72dc8d6d5"
+  },
+  "2026-pool-cdn": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/6I7aEzrceYYpeUVi2qZm3/ce1814c9d6d5b2a8e112f45202804884/TATA-IPL-2026-Auction-List-8.12.25.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/6I7aEzrceYYpeUVi2qZm3/ce1814c9d6d5b2a8e112f45202804884/TATA-IPL-2026-Auction-List-8.12.25.pdf",
+    "bytes": 213161,
+    "sha256": "bd1fbe5bbcff61dcfae5c7e30b12881f8b3bb90ac6603ca83046123910ece7c7"
+  },
+  "2021-squadpdf": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/debU9Q7bhm4SiWLS9FGvS/d9b3084d7c2e6e0bc6eb476f6f882a5f/IPL-2021-Playing-Squad.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/debU9Q7bhm4SiWLS9FGvS/d9b3084d7c2e6e0bc6eb476f6f882a5f/IPL-2021-Playing-Squad.pdf",
+    "bytes": 492183,
+    "sha256": "d8d916f4f101817c5ba0b56410687f29f0841bd1c094cfdb534e0b8810971f4d"
+  },
+  "2021-releasedpdf": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/7EsIEYfXpa4N9mJCJJutgY/a08b572690a31c00c88d5796d742ff8a/IPL-2021-Players-Released.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/7EsIEYfXpa4N9mJCJJutgY/a08b572690a31c00c88d5796d742ff8a/IPL-2021-Players-Released.pdf",
+    "bytes": 467212,
+    "sha256": "6e63f9b8bb0885e8e983abd98d66c281f25da0e237b0e7a3a7fa719fc27f9a64"
   }
 }

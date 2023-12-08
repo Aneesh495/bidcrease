@@ -2,7 +2,7 @@ type Kind = "mega" | "mini" | "inaugural" | "special" | "unverified";
 type Source = { id: string; title: string; url: string; published?: string; observed: string; sha256?: string };
 type Ledger = { reason: string; amount: number; source: string };
 type Contract = { source?: string; fee?: number; capped?: boolean; name: string; overseas?: boolean; traded?: boolean };
-type Team = { auctionParticipation?: string; participationSource?: string; id: string; name: string; code: string; source?: string; effective?: string; aliases?: string[]; purse?: number; rosterSlots?: number; overseasSlots?: number; ledger?: Ledger[]; contracts?: Contract[] };
+type Team = { auctionParticipation?: string; participationSource?: string; id: string; name: string; code: string; source?: string; effective?: string; aliases?: string[]; purse?: number; rosterSlots?: number; overseasSlots?: number; rtmSlots?: number; rtmSource?: string; rtmExcludesCappedIndian?: boolean; ledger?: Ledger[]; contracts?: Contract[] };
 type Sale = { player: string; team: string; amount: number; source: string };
 type ListedPlayer = { id:string; number:number; name:string; role:string; reserve:number; country:string; set?:string; category?:string };
 type Edition = {
@@ -166,6 +166,7 @@ function teamFacts(e: Edition, t: Team): HTMLElement {
     t.ledger.forEach(l => ul.append(el("li","",l.reason," · ",money(l.amount,e.currency)," · ",source(l.source))));
     result.append(ul);
   } else result.append(el("p","","Verified purse breakdown unavailable."));
+  if (t.rtmSlots !== undefined) result.append(el("p","","Published RTM allowance · ",t.rtmSlots,t.rtmExcludesCappedIndian ? " · Capped Indian players excluded" : ""," · ",source(t.rtmSource)));
   if (t.contracts?.length) {
     result.append(el("h3","","Published squad"));
     const list = el("ul");
