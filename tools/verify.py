@@ -50,6 +50,12 @@ TEAMS_2012 = {
     "PWI": "Pune Warriors India", "RCB": "Royal Challengers Bangalore", "RR": "Rajasthan Royals",
 }
 PURSE_ANCHORS = {
+    2013: {"CSK": 3_131_087, "DD": 1_415_978, "KKR": 2_183_696, "KXIP": 6_872_826,
+           "MI": 2_341_739, "PWI": 3_304_130, "RCB": 2_526_522, "RR": 7_701_304, "SRH": 7_003_696},
+    2018: {"CSK": 470_000_000, "DD": 470_000_000, "KKR": 590_000_000, "KXIP": 675_000_000,
+           "MI": 470_000_000, "RCB": 490_000_000, "RR": 675_000_000, "SRH": 590_000_000},
+    2019: {"CSK": 84_000_000, "DC": 255_000_000, "KKR": 152_000_000, "KXIP": 362_000_000,
+           "MI": 111_500_000, "RCB": 181_500_000, "RR": 209_500_000, "SRH": 97_000_000},
     2014: {"CSK": 210_000_000, "DD": 600_000_000, "KXIP": 435_000_000, "KKR": 380_000_000,
            "MI": 210_000_000, "RCB": 305_000_000, "RR": 225_000_000, "SRH": 380_000_000},
     2021: {"CSK": 199_000_000, "DC": 134_000_000, "KKR": 107_500_000, "MI": 153_500_000,
@@ -112,6 +118,25 @@ def audit(path):
             require((e["date"],e["endDate"])==("2024-11-24","2024-11-25"),"2025 dates differ from media notice")
         if year==2027:
             require(e["status"]=="scheduled" and not e.get("results"),"scheduled auction has results")
+            mumbai=teams["MI"]
+            require(mumbai["purse"]==302_500_000 and mumbai["ledger"][1]["source"]=="2027-register",
+                    "2027 Mumbai purse differs from the November 25 notice")
+        if year in (2014,2018,2025):
+            require(all("rtmSlots" in t and t["rtmSource"] in refs for t in teams.values()),f"{year} missing published RTM")
+        if year==2014:
+            require(teams["CSK"]["rtmSlots"]==1 and teams["CSK"]["rtmExcludesCappedIndian"] is True,
+                    "2014 Chennai RTM restriction differs from footnote")
+        if year==2018:
+            pant=next(p for p in teams["DD"]["contracts"] if p["name"]=="Rishabh Pant")
+            require(pant["fee"]==80_000_000 and any(l["reason"]=="Rishabh Pant retention debit" and l["amount"]==-150_000_000
+                for l in teams["DD"]["ledger"]), "2018 Pant fee and deduction were conflated")
+        pool_anchors={2014:(517,"Mahela Jayawardena",20_000_000),2017:(351,"Faiz Fazal",3_000_000),
+                      2019:(351,"Martin Guptill",10_000_000)}
+        if year in pool_anchors:
+            count,name,reserve=pool_anchors[year]
+            rows=e.get("shortlist",[])
+            require(len(rows)==count and rows[0]["name"]==name and rows[0]["reserve"]==reserve,
+                    f"{year} published shortlist differs")
         if year in PURSE_ANCHORS:
             require({code: t["purse"] for code,t in teams.items()} == PURSE_ANCHORS[year], f"{year} published purse differs")
         for team in e["teams"]:

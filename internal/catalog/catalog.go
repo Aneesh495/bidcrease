@@ -45,19 +45,22 @@ type Contract struct {
 }
 
 type Team struct {
-	AuctionParticipation string     `json:"auctionParticipation,omitempty"`
-	ParticipationSource  string     `json:"participationSource,omitempty"`
-	ID                   string     `json:"id"`
-	Name                 string     `json:"name"`
-	Code                 string     `json:"code"`
-	Aliases              []string   `json:"aliases,omitempty"`
-	Source               string     `json:"source"`
-	Effective            string     `json:"effective,omitempty"`
-	Purse                *int64     `json:"purse,omitempty"`
-	RosterSlots          *int       `json:"rosterSlots,omitempty"`
-	OverseasSlots        *int       `json:"overseasSlots,omitempty"`
-	Ledger               []Ledger   `json:"ledger,omitempty"`
-	Contracts            []Contract `json:"contracts,omitempty"`
+	AuctionParticipation    string     `json:"auctionParticipation,omitempty"`
+	ParticipationSource     string     `json:"participationSource,omitempty"`
+	ID                      string     `json:"id"`
+	Name                    string     `json:"name"`
+	Code                    string     `json:"code"`
+	Aliases                 []string   `json:"aliases,omitempty"`
+	Source                  string     `json:"source"`
+	Effective               string     `json:"effective,omitempty"`
+	Purse                   *int64     `json:"purse,omitempty"`
+	RosterSlots             *int       `json:"rosterSlots,omitempty"`
+	OverseasSlots           *int       `json:"overseasSlots,omitempty"`
+	RTMSlots                *int       `json:"rtmSlots,omitempty"`
+	RTMSource               string     `json:"rtmSource,omitempty"`
+	RTMExcludesCappedIndian bool       `json:"rtmExcludesCappedIndian,omitempty"`
+	Ledger                  []Ledger   `json:"ledger,omitempty"`
+	Contracts               []Contract `json:"contracts,omitempty"`
 }
 
 type Result struct {
@@ -229,6 +232,9 @@ func (e Event) validate(sources map[string]bool) error {
 		}
 		if t.AuctionParticipation != "" && (t.AuctionParticipation != "withdrawn" || !attached[t.ParticipationSource]) {
 			return fmt.Errorf("invalid participation status for %q", t.ID)
+		}
+		if (t.RTMSlots != nil && (*t.RTMSlots < 0 || *t.RTMSlots > 6 || !attached[t.RTMSource])) || (t.RTMExcludesCappedIndian && t.RTMSlots == nil) {
+			return fmt.Errorf("invalid sourced RTM allowance in %q", t.ID)
 		}
 		for _, contract := range t.Contracts {
 			if contract.Name == "" || !attached[contract.Source] || (contract.Fee != nil && (*contract.Fee < 0 || *contract.Fee > MaxMoney)) {
