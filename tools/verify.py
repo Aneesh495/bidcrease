@@ -130,13 +130,36 @@ def audit(path):
             pant=next(p for p in teams["DD"]["contracts"] if p["name"]=="Rishabh Pant")
             require(pant["fee"]==80_000_000 and any(l["reason"]=="Rishabh Pant retention debit" and l["amount"]==-150_000_000
                 for l in teams["DD"]["ledger"]), "2018 Pant fee and deduction were conflated")
-        pool_anchors={2014:(517,"Mahela Jayawardena",20_000_000),2017:(351,"Faiz Fazal",3_000_000),
-                      2019:(351,"Martin Guptill",10_000_000)}
+        pool_anchors={
+            2012:(144,"James Anderson",300_000),2014:(517,"Mahela Jayawardena",20_000_000),
+            2017:(351,"Faiz Fazal",3_000_000),2018:(578,"Ravichandran Ashwin",20_000_000),
+            2019:(351,"Martin Guptill",10_000_000),2020:(332,"Aaron Finch",10_000_000),
+            2021:(292,"Aaron Finch",10_000_000),2022:(590,"R. Ashwin",20_000_000),
+            2024:(333,"Harry Brook",20_000_000),2025:(577,"Jos Buttler",20_000_000),
+            2026:(369,"Devon Conway",20_000_000),
+        }
         if year in pool_anchors:
             count,name,reserve=pool_anchors[year]
             rows=e.get("shortlist",[])
             require(len(rows)==count and rows[0]["name"]==name and rows[0]["reserve"]==reserve,
                     f"{year} published shortlist differs")
+            require({r["number"] for r in rows}==set(range(1,count+1)) and
+                    all(r["source"] in refs and r["reserve"]>0 for r in rows),
+                    f"{year} invalid shortlist serial or provenance")
+        if year==2025:
+            require([r["number"] for r in rows[32:36]]==[33,575,34,35],"2025 physical shortlist order was lost")
+            require(rows[2]["name"]=="Rishabh Pant" and rows[2]["rtmCode"]=="DC","2025 published Pant RTM source differs")
+        if year==2020:
+            require(sum(len(t["contracts"]) for t in teams.values())==127 and
+                    sum(p["overseas"] for t in teams.values() for p in t["contracts"])==35,
+                    "2020 November squad totals differ")
+            for t in teams.values():
+                require(sum(p["fee"] for p in t["contracts"])+t["purse"]==850_000_000 and
+                        len(t["contracts"])+t["rosterSlots"]==25,
+                        f"2020 {t['code']} fee or slot reconciliation differs")
+        if year==2021:
+            require(len(teams["CSK"]["contracts"])==18 and teams["CSK"]["rosterSlots"]==6,
+                    "2021 January contracts and February slots were conflated")
         if year in PURSE_ANCHORS:
             require({code: t["purse"] for code,t in teams.items()} == PURSE_ANCHORS[year], f"{year} published purse differs")
         for team in e["teams"]:

@@ -78,6 +78,7 @@ type ListedPlayer struct {
 	Country  string `json:"country"`
 	Role     string `json:"role"`
 	Category string `json:"category,omitempty"`
+	RTMCode  string `json:"rtmCode,omitempty"`
 	Reserve  int64  `json:"reserve"`
 	Source   string `json:"source"`
 }
@@ -247,12 +248,13 @@ func (e Event) validate(sources map[string]bool) error {
 		}
 	}
 	lots := make(map[string]bool, len(e.Shortlist))
+	serials := make(map[int]bool, len(e.Shortlist))
 	for i, p := range e.Shortlist {
-		if !idPattern.MatchString(p.ID) || lots[p.ID] || p.Number != i+1 || p.Name == "" || p.Country == "" ||
-			p.Role == "" || p.Reserve <= 0 || p.Reserve > MaxMoney || !attached[p.Source] {
+		if !idPattern.MatchString(p.ID) || lots[p.ID] || serials[p.Number] || p.Number < 1 || p.Number > len(e.Shortlist) || p.Name == "" || p.Country == "" ||
+			p.Role == "" || (p.RTMCode != "" && !codes[p.RTMCode]) || p.Reserve <= 0 || p.Reserve > MaxMoney || !attached[p.Source] {
 			return fmt.Errorf("invalid published shortlist row %d", i+1)
 		}
-		lots[p.ID] = true
+		lots[p.ID], serials[p.Number] = true, true
 	}
 	if len(e.Shortlist) > 0 && (len(e.Shortlist) != e.PoolSize || e.Currency == "") {
 		return errors.New("published pool mismatch")

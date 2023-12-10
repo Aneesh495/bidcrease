@@ -4,7 +4,7 @@ type Ledger = { reason: string; amount: number; source: string };
 type Contract = { source?: string; fee?: number; capped?: boolean; name: string; overseas?: boolean; traded?: boolean };
 type Team = { auctionParticipation?: string; participationSource?: string; id: string; name: string; code: string; source?: string; effective?: string; aliases?: string[]; purse?: number; rosterSlots?: number; overseasSlots?: number; rtmSlots?: number; rtmSource?: string; rtmExcludesCappedIndian?: boolean; ledger?: Ledger[]; contracts?: Contract[] };
 type Sale = { player: string; team: string; amount: number; source: string };
-type ListedPlayer = { id:string; number:number; name:string; role:string; reserve:number; country:string; set?:string; category?:string };
+type ListedPlayer = { id:string; number:number; name:string; role:string; reserve:number; country:string; set?:string; category?:string; rtmCode?:string };
 type Edition = {
   shortlist?: ListedPlayer[];
   id: string; season: number; date?: string; endDate?: string; venue?: string;
@@ -235,7 +235,7 @@ function shortlist(e: Edition): HTMLElement {
     const value=input.value.trim().toLowerCase();
     const listed=(e.shortlist ?? []).filter(p=>[p.name,p.country,p.role,p.set].join(" ").toLowerCase().includes(value));
     body.replaceChildren();
-    for (const p of listed) body.append(el("tr","",el("td","",p.number),el("td","",p.name),el("td","",p.country),el("td","",p.role),
+    for (const p of listed) body.append(el("tr","",el("td","",p.number),el("td","",p.name,p.rtmCode ? el("small","player-meta","RTM · "+p.rtmCode) : null),el("td","",p.country),el("td","",p.role),
       el("td","",p.set??"—"),el("td","amount",money(p.reserve,e.currency))));
     if (!listed.length) body.append(el("tr","",attr(el("td","empty","No matching players."),"colspan","6")));
   }
