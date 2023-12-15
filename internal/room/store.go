@@ -1,6 +1,7 @@
 package room
 
 import (
+	"bytes"
 	"crypto/hmac"
 	"crypto/rand"
 	"crypto/sha256"
@@ -41,14 +42,15 @@ type Entry struct {
 }
 
 type diskRoom struct {
-	Schema     int            `json:"schema"`
-	ID         string         `json:"id"`
-	HostHash   string         `json:"hostHash"`
-	InviteHash string         `json:"inviteHash"`
-	Pin        string         `json:"pin"`
-	Event      *catalog.Event `json:"event,omitempty"`
-	Pack       *auction.Pack  `json:"pack,omitempty"`
-	Entries    []Entry        `json:"entries"`
+	Schema     int              `json:"schema"`
+	ID         string           `json:"id"`
+	HostHash   string           `json:"hostHash"`
+	InviteHash string           `json:"inviteHash"`
+	Pin        string           `json:"pin"`
+	Event      *catalog.Event   `json:"event,omitempty"`
+	Sources    []catalog.Source `json:"sources,omitempty"`
+	Pack       *auction.Pack    `json:"pack,omitempty"`
+	Entries    []Entry          `json:"entries"`
 }
 
 type liveRoom struct {
@@ -65,19 +67,20 @@ type Seat struct {
 	Role string `json:"role"`
 }
 type View struct {
-	ID        string          `json:"id"`
-	Version   int             `json:"version"`
-	Pin       string          `json:"pin"`
-	Event     *catalog.Event  `json:"event,omitempty"`
-	Currency  string          `json:"currency,omitempty"`
-	Seats     []Seat          `json:"seats"`
-	State     *auction.State  `json:"state,omitempty"`
-	Player    *auction.Player `json:"player,omitempty"`
-	NextPrice int64           `json:"nextPrice,omitempty"`
-	RTM       string          `json:"rtm,omitempty"`
-	You       string          `json:"you,omitempty"`
-	Host      bool            `json:"host"`
-	CanClaim  bool            `json:"canClaim"`
+	ID        string           `json:"id"`
+	Version   int              `json:"version"`
+	Pin       string           `json:"pin"`
+	Event     *catalog.Event   `json:"event,omitempty"`
+	Sources   []catalog.Source `json:"sources,omitempty"`
+	Currency  string           `json:"currency,omitempty"`
+	Seats     []Seat           `json:"seats"`
+	State     *auction.State   `json:"state,omitempty"`
+	Player    *auction.Player  `json:"player,omitempty"`
+	NextPrice int64            `json:"nextPrice,omitempty"`
+	RTM       string           `json:"rtm,omitempty"`
+	You       string           `json:"you,omitempty"`
+	Host      bool             `json:"host"`
+	CanClaim  bool             `json:"canClaim"`
 }
 
 type Update struct {
@@ -145,7 +148,7 @@ func digest(value string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-func (s *Store) Create(event *catalog.Event, pack *auction.Pack) (View, string, string, error) {
+func (s *Store) Create(event *catalog.Event, pack *auction.Pack, sources []catalog.Source) (View, string, string, error) {
 	id, err := secret(6)
 	if err != nil {
 		return View{}, "", "", err
@@ -158,7 +161,19 @@ func (s *Store) Create(event *catalog.Event, pack *auction.Pack) (View, string, 
 	if err != nil {
 		return View{}, "", "", err
 	}
-	d := diskRoom{Schema: 1, ID: id, HostHash: digest(host), InviteHash: digest(invite), Event: event, Pack: pack}
+	draft := diskRoom{Schema: 1, ID: id, HostHash: digest(host), InviteHash: digest(invite), Event: event, Pack: pack, Sources: sources}
+	if event != nil {
+		draft.Schema = 2
+	}
+	// Detach the pinned record and its nested values from the caller's catalog.
+	raw, err := json.Marshal(draft)
+	if err != nil {
+		return View{}, "", "", err
+	}
+	var d diskRoom
+	if err := catalog.Decode(bytes.NewReader(raw), &d); err != nil {
+		return View{}, "", "", err
+	}
 	d.Pin = d.sourcePin()
 	r, err := restore(d)
 	if err != nil {
@@ -177,6 +192,12 @@ func (s *Store) Create(event *catalog.Event, pack *auction.Pack) (View, string, 
 }
 
 func (d diskRoom) sourcePin() string {
+	if d.Schema == 2 {
+		return catalog.Hash(struct {
+			Event   *catalog.Event   `json:"event"`
+			Sources []catalog.Source `json:"sources"`
+		}{Event: d.Event, Sources: d.Sources})
+	}
 	if d.Event != nil {
 		return catalog.Hash(*d.Event)
 	}
@@ -191,8 +212,23 @@ func validDigest(s string) bool {
 	return err == nil && len(b) == sha256.Size
 }
 
+func (d diskRoom) validSources() bool {
+	if d.Schema == 1 {
+		return len(d.Sources) == 0
+	}
+	if d.Schema != 2 || d.Event == nil || len(d.Sources) == 0 || len(d.Sources) != len(d.Event.SourceIDs) {
+		return false
+	}
+	for i, source := range d.Sources {
+		if source.ID != d.Event.SourceIDs[i] {
+			return false
+		}
+	}
+	return true
+}
+
 func restore(d diskRoom) (*liveRoom, error) {
-	if d.Schema != 1 || !roomID.MatchString(d.ID) || !validDigest(d.HostHash) || !validDigest(d.InviteHash) ||
+	if !d.validSources() || !roomID.MatchString(d.ID) || !validDigest(d.HostHash) || !validDigest(d.InviteHash) ||
 		(d.Event == nil) == (d.Pack == nil) || d.Pin != d.sourcePin() || len(d.Entries) > maxEntries {
 		return nil, errors.New("invalid room header or snapshot hash")
 	}
@@ -345,7 +381,7 @@ func (r *liveRoom) seats() []Seat {
 }
 
 func (r *liveRoom) view(actor string, invited bool) View {
-	v := View{ID: r.disk.ID, Version: len(r.disk.Entries), Pin: r.disk.Pin, Event: r.disk.Event, Seats: r.seats(), Host: actor == r.disk.HostHash, CanClaim: invited, State: r.state}
+	v := View{ID: r.disk.ID, Version: len(r.disk.Entries), Pin: r.disk.Pin, Event: r.disk.Event, Sources: r.disk.Sources, Seats: r.seats(), Host: actor == r.disk.HostHash, CanClaim: invited, State: r.state}
 	for _, seat := range v.Seats {
 		if r.owners[seat.ID] == actor {
 			v.You = seat.ID

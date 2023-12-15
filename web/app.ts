@@ -20,7 +20,7 @@ type Award = { player: string; price: number; role: string; overseas: boolean };
 type AuctionTeam = { id: string; name: string; code: string; purse: number; roster: Award[] };
 type Action = { kind: string; player: string; team?: string; price?: number };
 type AuctionState = { phase: string; held: boolean; highTeam?: string; highPrice?: number; offer?: number; passed?: string[]; teams: AuctionTeam[]; history?: Action[] };
-type Room = { id: string; version: number; pin: string; currency?: string; event?: Edition; seats: Seat[]; state?: AuctionState; player?: Player; nextPrice?: number; you?: string; host: boolean; canClaim: boolean };
+type Room = { id: string; version: number; pin: string; currency?: string; event?: Edition; sources?: Source[]; seats: Seat[]; state?: AuctionState; player?: Player; nextPrice?: number; you?: string; host: boolean; canClaim: boolean };
 type Admission = { room: Room; credential: string; invite?: string };
 type Command = { kind: string; team?: string; price?: number; steps?: number };
 
@@ -83,8 +83,8 @@ function money(value?: number, currency?: string): string {
 
 function badge(text: string, kind = ""): HTMLElement { return el("span", "badge "+kind, text); }
 
-function source(id?: string): HTMLElement | null {
-  const s = catalog.sources.find(value => value.id === id);
+function source(id?: string, receipts = catalog.sources): HTMLElement | null {
+  const s = receipts.find(value => value.id === id);
   if (!s) return null;
   const a = link(s.title, s.url);
   a.rel = "noreferrer";
@@ -156,29 +156,29 @@ function table(headers: string[], numeric: number[]): { frame: HTMLElement; body
   return {frame:el("div","table-scroll",el("table","",el("thead","",header),body)),body};
 }
 
-function teamFacts(e: Edition, t: Team): HTMLElement {
+function teamFacts(e: Edition, t: Team, receipts: Source[]): HTMLElement {
   const result = el("div","team-box",el("h3","","Pre-auction record"));
-  if (t.auctionParticipation==="withdrawn") result.append(el("p","","Withdrew from this auction. ",source(t.participationSource)));
+  if (t.auctionParticipation==="withdrawn") result.append(el("p","","Withdrew from this auction. ",source(t.participationSource,receipts)));
   if (t.effective) result.append(el("p","","Identity effective ",date(t.effective)));
   if (t.aliases?.length) result.append(el("p","","Earlier source labels · ",t.aliases.join(", ")));
   if (t.ledger?.length) {
     const ul = el("ul");
-    t.ledger.forEach(l => ul.append(el("li","",l.reason," · ",money(l.amount,e.currency)," · ",source(l.source))));
+    t.ledger.forEach(l => ul.append(el("li","",l.reason," · ",money(l.amount,e.currency)," · ",source(l.source,receipts))));
     result.append(ul);
   } else result.append(el("p","","Verified purse breakdown unavailable."));
-  if (t.rtmSlots !== undefined) result.append(el("p","","Published RTM allowance · ",t.rtmSlots,t.rtmExcludesCappedIndian ? " · Capped Indian players excluded" : ""," · ",source(t.rtmSource)));
+  if (t.rtmSlots !== undefined) result.append(el("p","","Published RTM allowance · ",t.rtmSlots,t.rtmExcludesCappedIndian ? " · Capped Indian players excluded" : ""," · ",source(t.rtmSource,receipts)));
   if (t.contracts?.length) {
     result.append(el("h3","","Published squad"));
     const list = el("ul");
     for (const c of t.contracts) list.append(el("li","",c.name,c.overseas ? " · Overseas" : "",c.traded ? " · Trade" : "",c.fee===undefined?"":" · Fee "+money(c.fee,e.currency),c.capped===false?" · Uncapped":""));
     result.append(list);
   } else result.append(el("p","","Published contract list unavailable in this record."));
-  if (t.contracts?.[0]?.source) result.append(el("p","","Contract source · ",source(t.contracts[0].source)));
-  if (t.source) result.append(el("p","","Identity source · ",source(t.source)));
+  if (t.contracts?.[0]?.source) result.append(el("p","","Contract source · ",source(t.contracts[0].source,receipts)));
+  if (t.source) result.append(el("p","","Identity source · ",source(t.source,receipts)));
   return result;
 }
 
-function franchises(e: Edition, rerender = renderArchive): HTMLElement {
+function franchises(e: Edition, rerender = renderArchive, receipts = catalog.sources): HTMLElement {
   const {frame,body} = table(["Franchise","Starting purse","Slots","Overseas slots"],[1,2,3]);
   for (const t of e.teams) {
     const toggle = button("", () => {
@@ -192,7 +192,7 @@ function franchises(e: Edition, rerender = renderArchive): HTMLElement {
     body.append(el("tr","",el("td","",toggle),el("td","amount",money(t.purse,e.currency)),
       el("td","amount",t.rosterSlots ?? "—"),el("td","amount",t.overseasSlots ?? "—")));
     if (expanded===t.id) {
-      const cell = el("td","",teamFacts(e,t));
+      const cell = el("td","",teamFacts(e,t,receipts));
       cell.colSpan = 4;
       body.append(el("tr","",cell));
     }
@@ -416,7 +416,9 @@ function renderRoom(): void {
   if (r.event) {
     const text=el("section","panel",el("h3","","Edition records"));
     text.append(el("p","note room-help","Strict bidding is unavailable for this edition. Select a franchise to inspect this pinned snapshot."),
-      franchises(r.event,renderRoom),el("p","note","Snapshot "+r.pin.slice(0,16)));
+      franchises(r.event,renderRoom,r.sources ?? []));
+    if (!r.sources?.length) text.append(el("p","note","This room predates pinned source receipts."));
+    text.append(el("p","note","Snapshot "+r.pin.slice(0,16)));
     left.append(text);
   } else left.append(engineState(r));
   section.append(el("div","room-grid",left,seatsPanel(r)));

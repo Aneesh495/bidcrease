@@ -16,8 +16,8 @@ func TestStudyAccessAndStrictRejection(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	a := API{Rooms: store, Catalog: &catalog.Catalog{Events: []catalog.Event{{
-		ID: "ipl-2012", Season: 2012, Status: "blocked", Revision: "edition-revision", IdentityVerified: true,
+	a := API{Rooms: store, Catalog: &catalog.Catalog{Sources: []catalog.Source{{ID: "bcci-notice", Title: "Official notice", URL: "https://www.bcci.tv/"}}, Events: []catalog.Event{{
+		ID: "ipl-2012", Season: 2012, Status: "blocked", Revision: "edition-revision", IdentityVerified: true, SourceIDs: []string{"bcci-notice"},
 		Teams: []catalog.Team{{ID: "chennai", Name: "Chennai Super Kings", Code: "CSK"}},
 	}}}}
 	handler := a.Handler()
@@ -58,6 +58,9 @@ func TestStudyAccessAndStrictRejection(t *testing.T) {
 	var c created
 	if err := json.NewDecoder(resp.Body).Decode(&c); err != nil {
 		t.Fatal(err)
+	}
+	if len(c.Room.Sources) != 1 || c.Room.Sources[0].ID != "bcci-notice" {
+		t.Fatal("study room missed pinned receipts")
 	}
 	path := "/api/rooms/" + c.Room.ID
 	if got := call("GET", path, "", c.Invite, ""); got.Code != http.StatusForbidden {

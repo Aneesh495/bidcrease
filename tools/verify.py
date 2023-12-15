@@ -179,7 +179,48 @@ def audit(path):
 
 
 def state_hash(value):
-    return sha256(json.dumps(value,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+    compact = json.dumps(value,ensure_ascii=False,separators=(",",":"))
+    for char in ("<",">","&","\u2028","\u2029"):
+        compact = compact.replace(char,f"\\u{ord(char):04x}")
+    return sha256(compact.encode()).hexdigest()
+
+
+def archive_event(value):
+    """Match omitted zero values in the Go serialization of a public record."""
+    if isinstance(value,dict):
+        return {k:archive_event(v) for k,v in value.items() if v not in ("",[])}
+    if isinstance(value,list):
+        return [archive_event(item) for item in value]
+    return value
+
+
+def study_journal(raw, trusted):
+    event=raw["event"]
+    receipts=raw.get("sources",[])
+    schema=raw["schema"]
+    require(schema in (1,2),"unsupported study journal version")
+    if schema==1:
+        require(not receipts,"legacy study journal has unexpected source receipts")
+        material=event
+    else:
+        expected=[next(s for s in trusted["sources"] if s["id"]==source_id) for source_id in event["sourceIds"]]
+        require(receipts and receipts==expected,"pinned study receipts differ from the trusted catalog")
+        material={"event":event,"sources":receipts}
+    require(raw["pin"]==state_hash(material),"study snapshot hash differs")
+    canonical=next((e for e in trusted["events"] if e["id"]==event["id"] and e["revision"]==event["revision"]),None)
+    require(canonical is not None and archive_event(canonical)==archive_event(event),
+            "study event differs from the trusted catalog revision")
+    eligible={t["id"]:t["code"] for t in event["teams"] if t.get("auctionParticipation")!="withdrawn"}
+    claims={}
+    actors=set()
+    for number,entry in enumerate(raw.get("entries",[]),1):
+        actor,team=entry["actor"],entry.get("claim")
+        require(entry["number"]==number and "command" not in entry and actor!="bot" and actor not in actors,
+                "study journal must contain ordered human claims")
+        require(team in eligible and eligible[team] not in claims,"study claim is duplicate or ineligible")
+        claims[eligible[team]]=actor
+        actors.add(actor)
+    return {"edition":event["season"],"pin":raw["pin"],"claims":claims}
 
 
 class IndependentRoom:
@@ -409,6 +450,8 @@ def main():
     parser=ArgumentParser(description=__doc__)
     subs=parser.add_subparsers(dest="mode",required=True)
     a=subs.add_parser("data"); a.add_argument("dir",type=Path); a.add_argument("--matrix",action="store_true"); a.add_argument("--season",type=int); a.add_argument("--manifest",action="store_true")
+    study=subs.add_parser("study"); study.add_argument("file",type=Path)
+    study.add_argument("--catalog",type=Path,default=Path("data/catalog.json"))
     r=subs.add_parser("replay"); r.add_argument("file",type=Path)
     c=subs.add_parser("controls"); c.add_argument("file",type=Path); c.add_argument("--output",type=Path)
     a=subs.add_parser("acceptance"); a.add_argument("--run-id"); a.add_argument("--profile")
@@ -430,6 +473,9 @@ def main():
                 print(f"{e['season']:<8}{e['auction_type']:<11}{e['status']:<16}{e['expectedSeats']:<7}{len(e.get('results',[]))}")
         else:
             print(f"Audited {len(events)} editions and {sum(len(e.get('results',[])) for e in events)} published sales")
+    elif args.mode=="study":
+        audit(args.catalog)
+        print(json.dumps(study_journal(read(args.file),read(args.catalog)),ensure_ascii=False))
     elif args.mode=="replay":
         print(json.dumps(replay(args.file),ensure_ascii=False))
     elif args.mode=="controls":
