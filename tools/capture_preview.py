@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from verify import audit, controls, digest, read, replay, state_hash, write
+from verify import audit, controls, digest, read, replay, state_hash, study_journal, write
 
 
 def journal_for(folder, room_id):
@@ -57,30 +57,41 @@ def semantic_replay(journal):
 
 def capture(browser,arena,out):
     out.mkdir(parents=True,exist_ok=False)
-    verified=audit(Path("data/catalog.json"))
+    audit(Path("data/catalog.json"))
+    trusted=read(Path("data/catalog.json"))
     observations=read(browser/"browser-observations.json")
     if [r["year"] for r in observations if r["kind"]=="edition_render"] != list(range(2008,2028)):
         raise ValueError("browser coverage differs")
     evidence=[]
     control=[]
+    study_controls=[]
     for observation in observations:
         if "roomID" not in observation:
             continue
         raw=anonymize(read(journal_for(browser,observation["roomID"])))
         if observation["kind"]=="study_room":
             year=observation["year"]
-            edition=next(e for e in verified if e["season"]==year)
-            if raw["pin"]!=state_hash(raw["event"]):
-                raise ValueError("study snapshot hash differs")
-            expected={e["id"]:e["code"] for e in edition["teams"]}
-            if not set(expected)=={t["id"] for t in raw["event"]["teams"]} or len(expected)!=observation["seats"]:
-                raise ValueError("study seats differ from archived franchise set")
-            claims={expected[e["claim"]]:e["actor"] for e in raw["entries"]}
+            result=study_journal(raw,trusted)
+            claims=result["claims"]
+            if raw["schema"]!=2 or raw["event"]["expectedSeats"]!=observation["seats"]:
+                raise ValueError("browser study room missed pinned source receipts or franchise count")
             if claims!={observation["first"]:"host",observation["second"]:"manager-1"}:
                 raise ValueError("study claims differ from browser observations")
             name=f"study-{year}.json"
             write(out/name,raw)
-            evidence.append(dict(edition=year,room=name,pin=raw["pin"],claims=claims))
+            evidence.append(dict(room=name,**result))
+            if year == 2012:
+                changed=copy.deepcopy(raw)
+                changed["sources"][0]["url"]="https://www.iplt20.com/"
+                changed["pin"]=state_hash({"event":changed["event"],"sources":changed["sources"]})
+                with tempfile.TemporaryDirectory() as tmp:
+                    case=Path(tmp)/"room.json"
+                    write(case,changed)
+                    proc=subprocess.run([sys.executable,"tools/verify.py","study",str(case)],text=True,capture_output=True)
+                    if proc.returncode!=1 or "pinned study receipts differ" not in proc.stderr:
+                        raise ValueError("rehashed room accepted mixed source provenance")
+                    study_controls.append(dict(case="changed pinned source",exit=proc.returncode,
+                                               sha256=digest(case),error=proc.stderr.strip()))
         else:
             path=out/"diagnostic-room.json"
             write(path,raw)
@@ -98,6 +109,7 @@ def capture(browser,arena,out):
     cmd=[sys.executable,"tools/verify_arena.py",str(arena)]
     raw_scores=subprocess.check_output(cmd,text=True)
     (out/"arena-summary.json").write_text(raw_scores)
+    control.extend(study_controls)
     control.extend(controls(Path("data/catalog.json")))
     write(out/"replay-summary.json",evidence)
     write(out/"semantic-controls.json",control)
