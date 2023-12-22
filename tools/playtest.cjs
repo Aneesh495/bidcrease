@@ -136,6 +136,17 @@ async function run() {
     await page.getByRole("searchbox",{name:"Filter results"}).fill("Rishabh Pant");
     await visible(page.getByRole("cell",{name:"₹27 cr",exact:true}));
     assert.equal(await page.locator("tbody tr").count(),1);
+    await page.getByRole("button",{name:"Player pool",exact:true}).click();
+    await page.getByRole("searchbox",{name:"Filter shortlist"}).fill("Rishabh Pant");
+    await visible(page.getByText("RTM · DC",{exact:true}));
+    await visible(page.getByRole("cell",{name:"₹2 cr",exact:true}));
+    assert.equal(await page.locator("tbody tr").count(),1);
+    await page.goto(origin+"/?season=2027");
+    await visible(page.getByRole("row").filter({hasText:"Mumbai Indians"}).getByRole("cell",{name:"₹30.25 cr",exact:true}));
+    await page.goto(origin+"/?season=2015");
+    await page.getByRole("button",{name:"MI Mumbai Indians",exact:true}).click();
+    await visible(page.getByText("Published releases",{exact:true}));
+    await visible(page.getByText("Zaheer Khan",{exact:true}));
     await page.goto(origin+"/?season=2012");
     await page.getByRole("button",{name:"Player pool",exact:true}).click();
     await page.getByRole("searchbox",{name:"Filter shortlist"}).fill("Jadeja");
