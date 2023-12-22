@@ -2,7 +2,7 @@ type Kind = "mega" | "mini" | "inaugural" | "special" | "unverified";
 type Source = { id: string; title: string; url: string; published?: string; observed: string; sha256?: string };
 type Ledger = { reason: string; amount: number; source: string };
 type Contract = { source?: string; fee?: number; capped?: boolean; name: string; overseas?: boolean; traded?: boolean };
-type Team = { auctionParticipation?: string; participationSource?: string; id: string; name: string; code: string; source?: string; effective?: string; aliases?: string[]; purse?: number; rosterSlots?: number; overseasSlots?: number; rtmSlots?: number; rtmSource?: string; rtmExcludesCappedIndian?: boolean; ledger?: Ledger[]; contracts?: Contract[] };
+type Team = { auctionParticipation?: string; participationSource?: string; id: string; name: string; code: string; source?: string; effective?: string; aliases?: string[]; purse?: number; rosterSlots?: number; overseasSlots?: number; rtmSlots?: number; rtmSource?: string; rtmExcludesCappedIndian?: boolean; ledger?: Ledger[]; contracts?: Contract[]; released?: Contract[] };
 type Sale = { player: string; team: string; amount: number; source: string };
 type ListedPlayer = { id:string; number:number; name:string; role:string; reserve:number; country:string; set?:string; category?:string; rtmCode?:string };
 type Edition = {
@@ -174,6 +174,11 @@ function teamFacts(e: Edition, t: Team, receipts: Source[]): HTMLElement {
     result.append(list);
   } else result.append(el("p","","Published contract list unavailable in this record."));
   if (t.contracts?.[0]?.source) result.append(el("p","","Contract source · ",source(t.contracts[0].source,receipts)));
+  if (t.released?.length) {
+    const released=el("ul");
+    for (const c of t.released) released.append(el("li","",c.name));
+    result.append(el("h3","","Published releases"),released);
+  }
   if (t.source) result.append(el("p","","Identity source · ",source(t.source,receipts)));
   return result;
 }

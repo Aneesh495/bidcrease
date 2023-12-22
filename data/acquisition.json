@@ -588,5 +588,29 @@
     "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/7EsIEYfXpa4N9mJCJJutgY/a08b572690a31c00c88d5796d742ff8a/IPL-2021-Players-Released.pdf",
     "bytes": 467212,
     "sha256": "6e63f9b8bb0885e8e983abd98d66c281f25da0e237b0e7a3a7fa719fc27f9a64"
+  },
+  "2023-list": {
+    "url": "https://www.iplt20.com/news/article/tata-ipl-2023-player-auction-list-announced",
+    "final": "https://www.iplt20.com/news/article/tata-ipl-2023-player-auction-list-announced",
+    "bytes": 255264,
+    "sha256": "0dd0ae6642dfb49218ead76005ab69013d5e8680b64052709215f1d161c3caad"
+  },
+  "2016-retain": {
+    "url": "https://www.iplt20.com/news/article/vivo-ipl-2016-player-retention-list",
+    "final": "https://www.iplt20.com/news/article/vivo-ipl-2016-player-retention-list",
+    "bytes": 345195,
+    "sha256": "70e850b89f771c52935b9b77b94c4f81f9ab8457b15c98471ee211bbb94648ce"
+  },
+  "2015-retain": {
+    "url": "https://www.iplt20.com/news/article/123-players-retained-5-traded-across-teams-for-pepsi-ipl-2015-season",
+    "final": "https://www.iplt20.com/news/article/123-players-retained-5-traded-across-teams-for-pepsi-ipl-2015-season",
+    "bytes": 237929,
+    "sha256": "8464f7a95bd129219b7483996f758a795ada830c40985ef91f6466cf7fda4855"
+  },
+  "2023-poolpdf": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/i84JgHWTXB1sBKJnnYTJQ/ae2c10e65b6b601f4f065e0aed45deec/TATA_IPL_2023_Player_Auction_List.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/i84JgHWTXB1sBKJnnYTJQ/ae2c10e65b6b601f4f065e0aed45deec/TATA_IPL_2023_Player_Auction_List.pdf",
+    "bytes": 215128,
+    "sha256": "81e6458f6758da3e34b203418a56864e1bd3d5b276755a0fa6071af38e0c1d05"
   }
 }

@@ -9109,71 +9109,832 @@
       "endDate": "",
       "venue": "Bengaluru",
       "currency": "INR",
-      "auction_type": "unverified",
-      "is_mega_auction": null,
-      "classification": "",
-      "status": "unverified",
-      "revision": "2026-12-02-r1",
-      "identityVerified": false,
+      "auction_type": "mini",
+      "is_mega_auction": false,
+      "classification": "Classification based on continuation of existing squad contracts and the published auction structure.",
+      "status": "blocked",
+      "revision": "2026-12-02-r2",
+      "identityVerified": true,
       "teams": [
         {
           "id": "chennai",
           "name": "Chennai Super Kings",
           "code": "CSK",
-          "source": "2015-report"
+          "source": "2015-retain",
+          "contracts": [
+            {
+              "name": "MS Dhoni",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ashish Nehra",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Baba Aparajith",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Brendon McCullum",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Dwayne Bravo",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Dwayne Smith",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Faf du Plessis",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ishwar Chandra Pandey",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Matt Henry",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Mithun Manhas",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Mohit Sharma",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Pawan Negi",
+              "source": "2015-retain"
+            },
+            {
+              "name": "R Ashwin",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ravindra Jadeja",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Samuel Badree",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Suresh Raina",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ronit More",
+              "source": "2015-retain"
+            }
+          ],
+          "released": [
+            {
+              "name": "Ben Hilfenhaus",
+              "source": "2015-retain"
+            },
+            {
+              "name": "John Hastings",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Vijay Shankar",
+              "source": "2015-retain"
+            },
+            {
+              "name": "David Hussey",
+              "source": "2015-retain"
+            }
+          ]
         },
         {
           "id": "delhi",
           "name": "Delhi Daredevils",
           "code": "DD",
-          "source": "2015-report"
+          "source": "2015-retain",
+          "contracts": [
+            {
+              "name": "Jean-Paul Duminy",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Kedar Jadhav",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Manoj Tiwary",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Mohammad Shami",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Nathan Coulter-Nile",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Quinton De Kock",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Saurabh Tiwary",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Shahbaz Nadeem",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Mayank Agarwal",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Imran Tahir",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Jayant Yadav",
+              "source": "2015-retain"
+            }
+          ],
+          "released": [
+            {
+              "name": "Dinesh Karthik",
+              "source": "2015-retain"
+            },
+            {
+              "name": "HS Sharath",
+              "source": "2015-retain"
+            },
+            {
+              "name": "James Neesham",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Jaydev Unadkat",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Kevin Pietersen",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Laxmi Ratan Shukla",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Milind Kumar",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Murali Vijay",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Rahul Sharma",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Rahul Shukla",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ross Taylor",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Siddarth Kaul",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Wayne Parnell",
+              "source": "2015-retain"
+            }
+          ]
         },
         {
           "id": "kolkata",
           "name": "Kolkata Knight Riders",
           "code": "KKR",
-          "source": "2015-report"
+          "source": "2015-retain",
+          "contracts": [
+            {
+              "name": "Gautam Gambhir",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Andre Russell",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Chris Lynn",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Kuldeep Yadav",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Manish Pandey",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Suryakumar Yadav",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Morne Morkel",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Patrick Cummins",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Piyush Chawla",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Robin Uthappa",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ryan ten Doeschate",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Shakib Al Hasan",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Sunil Narine",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Umesh Yadav",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Veer Pratap Singh",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Yusuf Pathan",
+              "source": "2015-retain"
+            }
+          ],
+          "released": [
+            {
+              "name": "Debabrata Das",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Sayan Sekhar Mandal",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Jacques Kallis",
+              "source": "2015-retain"
+            }
+          ]
         },
         {
           "id": "punjab",
           "name": "Kings XI Punjab",
           "code": "KXIP",
-          "source": "2015-report"
+          "source": "2015-retain",
+          "contracts": [
+            {
+              "name": "Axar Patel",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Anureet Singh",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Beuran Hendricks",
+              "source": "2015-retain"
+            },
+            {
+              "name": "David Miller",
+              "source": "2015-retain"
+            },
+            {
+              "name": "George Bailey",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Glenn Maxwell",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Gurkeerat Singh Mann",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Karanveer Singh",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Manan Vora",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Mandeep Singh",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Mitchell Johnson",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Parvinder Awana",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Rishi Dhawan",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Sandeep Sharma",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Shardul Thakur",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Shaun Marsh",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Shivam Sharma",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Thisara Perera",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Virender Sehwag",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Wriddhiman Saha",
+              "source": "2015-retain"
+            }
+          ],
+          "released": [
+            {
+              "name": "Cheteshwar Pujara",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Lakshmipathy Balaji",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Murali Kartik",
+              "source": "2015-retain"
+            }
+          ]
         },
         {
           "id": "mumbai",
           "name": "Mumbai Indians",
           "code": "MI",
-          "source": "2015-report"
+          "source": "2015-retain",
+          "contracts": [
+            {
+              "name": "Rohit Sharma",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Aditya Tare",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ambati Rayudu",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Corey Anderson",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Harbhajan Singh",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Jasprit Bumrah",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Josh Hazlewood",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Keiron Pollard",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Lasith Malinga",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Marchant de Lange",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Pawan Suyal",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Shreyas Gopal",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Lendl Simmons",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Unmukt Chand",
+              "source": "2015-retain"
+            },
+            {
+              "name": "R Vinay Kumar",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Parthiv Patel",
+              "source": "2015-retain"
+            }
+          ],
+          "released": [
+            {
+              "name": "Michael Hussey",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Praveen Kumar",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ben Dunk",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Pragyan Ojha",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Jalaj Saxena",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Krismar Santokie",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Sushant Marathe",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Apoorv Wankhade",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Zaheer Khan",
+              "source": "2015-retain"
+            },
+            {
+              "name": "C.M. Gautam",
+              "source": "2015-retain"
+            }
+          ]
         },
         {
           "id": "bengaluru",
           "name": "Royal Challengers Bangalore",
           "code": "RCB",
-          "source": "2015-report"
+          "source": "2015-retain",
+          "contracts": [
+            {
+              "name": "Virat Kohli",
+              "source": "2015-retain"
+            },
+            {
+              "name": "AB deVillers",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Chris Gayle",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Mitchell Starc",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Nic Maddinson",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Varun Aaron",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Yuzvendra Singh Chahal",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Rilee Rossouw",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Vijay Zol",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Yogesh Takawale",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Abu Nechim Ahmed",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Harshal Patel",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ashoke Dinda",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Sandeep Warrier",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Manvinder Bisla",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Iqbal Abdullah",
+              "source": "2015-retain"
+            }
+          ],
+          "released": [
+            {
+              "name": "Albie Morkel",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Muttiah Muralitharan",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ravi Rampaul",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Sachin Rana",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Shadab Jakati",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Tanmay Mishra",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Yuvraj Singh",
+              "source": "2015-retain"
+            }
+          ]
         },
         {
           "id": "rajasthan",
           "name": "Rajasthan Royals",
           "code": "RR",
-          "source": "2015-report"
+          "source": "2015-retain",
+          "contracts": [
+            {
+              "name": "Shane Watson",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Abhishek Nayar",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ajinkya Rahane",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ankit Nagendra Sharma",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ben Cutting",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Deepak Hooda",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Dhawal Kulkarni",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Dishant Yagnik",
+              "source": "2015-retain"
+            },
+            {
+              "name": "James Faulkner",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Kane Richardson",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Karun Nair",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Pravin Tambe",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Rahul Tewatia",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Rajat Bhatia",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Sanju Samson",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Steven Smith",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Stuart Binny",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Tim Southee",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Vikramjeet Malik",
+              "source": "2015-retain"
+            }
+          ],
+          "released": [
+            {
+              "name": "Amit Mishra",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ankush Bains",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Brad Hodge",
+              "source": "2015-retain"
+            }
+          ]
         },
         {
           "id": "sunrisers",
           "name": "Sunrisers Hyderabad",
           "code": "SRH",
-          "source": "2015-report"
+          "source": "2015-retain",
+          "contracts": [
+            {
+              "name": "Shikhar Dhawan",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ashish Reddy",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Bhuvneshwar Kumar",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Chama Milind",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Dale Steyn",
+              "source": "2015-retain"
+            },
+            {
+              "name": "David Warner",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ishant Sharma",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Karn Sharma",
+              "source": "2015-retain"
+            },
+            {
+              "name": "KL Rahul",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Moises Henriques",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Naman Ojha",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Parveez Rasool",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Ricky Bhui",
+              "source": "2015-retain"
+            }
+          ],
+          "released": [
+            {
+              "name": "Aaron Finch",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Amit Mishra",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Amit Paunikar",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Brendan Taylor",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Darren Sammy",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Irfan Pathan",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Jason Holder",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Manprit Juneja",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Prasanth Parameswaran",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Srikkanth Anirudha",
+              "source": "2015-retain"
+            },
+            {
+              "name": "Venugopal Rao",
+              "source": "2015-retain"
+            }
+          ]
         }
       ],
       "expectedSeats": 8,
       "sourceIds": [
         "2015-notice",
-        "2015-report"
+        "2015-report",
+        "2015-retain"
       ],
       "gaps": [
         "The governing bid increments and complete auctioneer procedures have not been verified.",
-        "Some event-time franchise names and codes still require primary-source cross-checks.",
-        "The complete immutable pre-auction contract ledger has not been independently reconciled."
+        "The complete immutable pre-auction contract ledger has not been independently reconciled.",
+        "The December club lists include 128 names. The notice reports 123 retentions and five trades."
       ]
     },
     {
@@ -9183,70 +9944,698 @@
       "endDate": "",
       "venue": "Bengaluru",
       "currency": "INR",
-      "auction_type": "unverified",
-      "is_mega_auction": null,
-      "classification": "",
+      "auction_type": "mini",
+      "is_mega_auction": false,
+      "classification": "Classification based on continuation of existing squad contracts and the published auction structure.",
       "status": "unverified",
-      "revision": "2026-12-02-r1",
+      "revision": "2026-12-02-r2",
       "identityVerified": false,
       "teams": [
         {
           "id": "delhi",
           "name": "Delhi Daredevils",
           "code": "DD",
-          "source": "2016-notice"
+          "source": "2016-notice",
+          "purse": 371500000,
+          "ledger": [
+            {
+              "amount": 660000000,
+              "source": "2016-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -288500000,
+              "source": "2016-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "contracts": [
+            {
+              "name": "Amit Mishra",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Jayant Yadav",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Mayank Agarwal",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Mohammad Shami",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Saurabh Tiwary",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Shahbaz Nadeem",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Shreyas Iyer",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Zaheer Khan",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Albie Morkel",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Imran Tahir",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Jean-Paul Duminy",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Nathan Coulter-Nile",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Quinton de Kock",
+              "overseas": true,
+              "source": "2016-retain"
+            }
+          ]
         },
         {
           "id": "gujarat-lions",
           "name": "Gujarat Lions",
           "code": "GL",
-          "source": "2016-notice"
+          "source": "2016-notice",
+          "purse": 270000000,
+          "ledger": [
+            {
+              "amount": 660000000,
+              "source": "2016-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -390000000,
+              "source": "2016-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "contracts": [
+            {
+              "name": "Ravindra Jadeja",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Suresh Raina",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Brendon McCullum",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Dwayne Bravo",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "James Faulkner",
+              "overseas": true,
+              "source": "2016-retain"
+            }
+          ],
+          "aliases": [
+            "Team Rajkot"
+          ]
         },
         {
           "id": "kolkata",
           "name": "Kolkata Knight Riders",
           "code": "KKR",
-          "source": "2016-notice"
+          "source": "2016-notice",
+          "purse": 179500000,
+          "ledger": [
+            {
+              "amount": 660000000,
+              "source": "2016-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -480500000,
+              "source": "2016-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "contracts": [
+            {
+              "name": "Gautam Gambhir",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Kuldeep Singh Yadav",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Manish Pandey",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Piyush Chawla",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Robin Uthappa",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Sheldon Jackson",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Suryakumar Yadav",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Umesh Yadav",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Yusuf Pathan",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Andre Russell",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Brad Hogg",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Chris Lynn",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Morne Morkel",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Shakib Al Hasan",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Sunil Narine",
+              "overseas": true,
+              "source": "2016-retain"
+            }
+          ]
         },
         {
           "id": "punjab",
           "name": "Kings XI Punjab",
           "code": "KXIP",
-          "source": "2016-notice"
+          "source": "2016-notice",
+          "purse": 230000000,
+          "ledger": [
+            {
+              "amount": 660000000,
+              "source": "2016-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -430000000,
+              "source": "2016-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "contracts": [
+            {
+              "name": "Akshar Rajesh Patel",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Anureet Singh",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Gurkeerat Singh Mann",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Manan Vohra",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Murali Vijay",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Nikhil Shankar Naik",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Rishi Dhawan",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Sandeep Sharma",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Shardul Narendra Thakur",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Wriddhiman Saha",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "David Miller",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Glenn Maxwell",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Mitchell Johnson",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Shaun Marsh",
+              "overseas": true,
+              "source": "2016-retain"
+            }
+          ]
         },
         {
           "id": "mumbai",
           "name": "Mumbai Indians",
           "code": "MI",
-          "source": "2016-notice"
+          "source": "2016-notice",
+          "purse": 144050000,
+          "ledger": [
+            {
+              "amount": 660000000,
+              "source": "2016-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -515950000,
+              "source": "2016-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "contracts": [
+            {
+              "name": "Akshay Wakhare",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Ambati Rayudu",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Harbhajan Singh",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Hardik Pandya",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "J Suchitch",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Jasprit Bumrah",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Nitish Rana",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Parthiv Patel",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Ranganath Vinay Kumar",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Rohit Sharma",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Shreyas Gopal",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Siddhesh Dinesh Lad",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Unmukt Chand",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Corey Anderson",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Keiron Pollard",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Lasith Malinga",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Lendl Simmons",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Marchant de Lange",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Mitchell McClenaghan",
+              "overseas": true,
+              "source": "2016-retain"
+            }
+          ]
         },
         {
           "id": "bengaluru",
           "name": "Royal Challengers Bangalore",
           "code": "RCB",
-          "source": "2016-notice"
+          "source": "2016-notice",
+          "purse": 216250000,
+          "ledger": [
+            {
+              "amount": 660000000,
+              "source": "2016-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -443750000,
+              "source": "2016-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "contracts": [
+            {
+              "name": "Abu Nechim Ahmed",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Harshal Patel",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Kedar Jadhav",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Mandeep Hardev Singh",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Sarfaraz Naushad Khan",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Sreenath Arvind",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Varun Aaron",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Virat Kohli",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Yuzvendra Singh Chahal",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "AB de Villers",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Adam Milne",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Chris Gayle",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "David Wiese",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Mitchell Starc",
+              "overseas": true,
+              "source": "2016-retain"
+            }
+          ]
         },
         {
           "id": "sunrisers",
           "name": "Sunrisers Hyderabad",
           "code": "SRH",
-          "source": "2016-notice"
+          "source": "2016-notice",
+          "purse": 301500000,
+          "ledger": [
+            {
+              "amount": 660000000,
+              "source": "2016-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -358500000,
+              "source": "2016-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "contracts": [
+            {
+              "name": "Ashish Reddy",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Bhuvneshwar Kumar",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Bipul Sharma",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Karn Sharma",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "KL Rahul",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Naman Ojha",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Parvez Rasool",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Ricky Bhui",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Shikhar Dhawan",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Siddharth Kaul",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "David Warner",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Eoin Morgan",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Kane Williamson",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Moises Henriques",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Trent Boult",
+              "overseas": true,
+              "source": "2016-retain"
+            }
+          ]
         },
         {
           "id": "rising-pune",
           "name": "Rising Pune Supergiants",
           "code": "RPS",
-          "source": "2016-notice"
+          "source": "2016-notice",
+          "purse": 270000000,
+          "ledger": [
+            {
+              "amount": 660000000,
+              "source": "2016-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -390000000,
+              "source": "2016-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "contracts": [
+            {
+              "name": "Ajinkya Rahane",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "M S Dhoni",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "R Ashwin",
+              "overseas": false,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Faf du Plessis",
+              "overseas": true,
+              "source": "2016-retain"
+            },
+            {
+              "name": "Steven Smith",
+              "overseas": true,
+              "source": "2016-retain"
+            }
+          ],
+          "aliases": [
+            "Team Pune"
+          ]
         }
       ],
       "expectedSeats": 8,
       "sourceIds": [
-        "2016-notice"
+        "2016-notice",
+        "2016-retain"
       ],
       "gaps": [
         "The governing bid increments and complete auctioneer procedures have not been verified.",
         "Some event-time franchise names and codes still require primary-source cross-checks.",
-        "The complete immutable pre-auction contract ledger has not been independently reconciled."
+        "The complete immutable pre-auction contract ledger has not been independently reconciled.",
+        "The December roster names the new entrants Team Pune and Team Rajkot. Those aliases are attached to the auction franchise records."
       ]
     },
     {
@@ -42303,7 +43692,7 @@
       "is_mega_auction": false,
       "classification": "Classification based on continuation of existing squad contracts and the published auction structure.",
       "status": "blocked",
-      "revision": "2026-12-02-r1",
+      "revision": "2026-12-02-r2",
       "identityVerified": true,
       "teams": [
         {
@@ -43370,6 +44759,8 @@
       "expectedSeats": 10,
       "sourceIds": [
         "2023-retain",
+        "2023-list",
+        "2023-poolpdf",
         "delhi-rename",
         "archive-2023",
         "results-2023"
@@ -43860,7 +45251,4465 @@
           "source": "results-2023"
         }
       ],
-      "resultCoverage": "Published sold-player list"
+      "resultCoverage": "Published sold-player list",
+      "shortlist": [
+        {
+          "id": "list-1",
+          "number": 1,
+          "set": "BA1",
+          "name": "Mayank Agarwal",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-2",
+          "number": 2,
+          "set": "BA1",
+          "name": "Harry Brook",
+          "country": "England",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-3",
+          "number": 3,
+          "set": "BA1",
+          "name": "Ajinkya Rahane",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-4",
+          "number": 4,
+          "set": "BA1",
+          "name": "Joe Root",
+          "country": "England",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-5",
+          "number": 5,
+          "set": "BA1",
+          "name": "Rilee Rossouw",
+          "country": "South Africa",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-6",
+          "number": 6,
+          "set": "BA1",
+          "name": "Kane Williamson",
+          "country": "New Zealand",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-7",
+          "number": 7,
+          "set": "AL1",
+          "name": "Sam Curran",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-8",
+          "number": 8,
+          "set": "AL1",
+          "name": "Cameron Green",
+          "country": "Australia",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-9",
+          "number": 9,
+          "set": "AL1",
+          "name": "Shakib Al Hasan",
+          "country": "Bangladesh",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-10",
+          "number": 10,
+          "set": "AL1",
+          "name": "Jason Holder",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-11",
+          "number": 11,
+          "set": "AL1",
+          "name": "Sikandar Raza",
+          "country": "Zimbabwe",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-12",
+          "number": 12,
+          "set": "AL1",
+          "name": "Odean Smith",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-13",
+          "number": 13,
+          "set": "AL1",
+          "name": "Ben Stokes",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-14",
+          "number": 14,
+          "set": "WK1",
+          "name": "Tom Banton",
+          "country": "England",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-15",
+          "number": 15,
+          "set": "WK1",
+          "name": "Litton Das",
+          "country": "Bangladesh",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-16",
+          "number": 16,
+          "set": "WK1",
+          "name": "Heinrich Klaasen",
+          "country": "South Africa",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-17",
+          "number": 17,
+          "set": "WK1",
+          "name": "Kusal Mendis",
+          "country": "Sri Lanka",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-18",
+          "number": 18,
+          "set": "WK1",
+          "name": "Nicholas Pooran",
+          "country": "West Indies",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-19",
+          "number": 19,
+          "set": "WK1",
+          "name": "Phil Salt",
+          "country": "England",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-20",
+          "number": 20,
+          "set": "FA1",
+          "name": "Chris Jordan",
+          "country": "England",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-21",
+          "number": 21,
+          "set": "FA1",
+          "name": "Adam Milne",
+          "country": "New Zealand",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-22",
+          "number": 22,
+          "set": "FA1",
+          "name": "Jhye Richardson",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-23",
+          "number": 23,
+          "set": "FA1",
+          "name": "Ishant Sharma",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-24",
+          "number": 24,
+          "set": "FA1",
+          "name": "Reece Topley",
+          "country": "England",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 7500000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-25",
+          "number": 25,
+          "set": "FA1",
+          "name": "Jaydev Unadkat",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-26",
+          "number": 26,
+          "set": "SP1",
+          "name": "Akeal Hosein",
+          "country": "West Indies",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-27",
+          "number": 27,
+          "set": "SP1",
+          "name": "Mayank Markande",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-28",
+          "number": 28,
+          "set": "SP1",
+          "name": "Mujeeb Rahman",
+          "country": "Afghanistan",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-29",
+          "number": 29,
+          "set": "SP1",
+          "name": "Adil Rashid",
+          "country": "England",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-30",
+          "number": 30,
+          "set": "SP1",
+          "name": "Tabraiz Shamsi",
+          "country": "South Africa",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-31",
+          "number": 31,
+          "set": "SP1",
+          "name": "Adam Zampa",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-32",
+          "number": 32,
+          "set": "UBA1",
+          "name": "Shubham Khajuria",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-33",
+          "number": 33,
+          "set": "UBA1",
+          "name": "Rohan Kunnummal",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-34",
+          "number": 34,
+          "set": "UBA1",
+          "name": "Chethan L.R.",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-35",
+          "number": 35,
+          "set": "UBA1",
+          "name": "Shaik Rasheed",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-36",
+          "number": 36,
+          "set": "UBA1",
+          "name": "Anmolpreet Singh",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-37",
+          "number": 37,
+          "set": "UBA1",
+          "name": "Himmat Singh",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-38",
+          "number": 38,
+          "set": "UAL1",
+          "name": "Corbin Bosch",
+          "country": "South Africa",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-39",
+          "number": 39,
+          "set": "UAL1",
+          "name": "Priyam Garg",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-40",
+          "number": 40,
+          "set": "UAL1",
+          "name": "Saurabh Kumar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-41",
+          "number": 41,
+          "set": "UAL1",
+          "name": "Vivrant Sharma",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-42",
+          "number": 42,
+          "set": "UAL1",
+          "name": "Nishant Sindhu",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-43",
+          "number": 43,
+          "set": "UAL1",
+          "name": "Sanvir Singh",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-44",
+          "number": 44,
+          "set": "UAL1",
+          "name": "Shashank Singh",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-45",
+          "number": 45,
+          "set": "UAL1",
+          "name": "Samarth Vyas",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-46",
+          "number": 46,
+          "set": "UWK1",
+          "name": "K.S. Bharat",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-47",
+          "number": 47,
+          "set": "UWK1",
+          "name": "Mohammed Azharuddeen",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-48",
+          "number": 48,
+          "set": "UWK1",
+          "name": "Dinesh Bana",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-49",
+          "number": 49,
+          "set": "UWK1",
+          "name": "Abhimanyu Easwaran",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-50",
+          "number": 50,
+          "set": "UWK1",
+          "name": "N. Jagadeesan",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-51",
+          "number": 51,
+          "set": "UWK1",
+          "name": "Sumit Kumar",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-52",
+          "number": 52,
+          "set": "UWK1",
+          "name": "Upendra Singh Yadav",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-53",
+          "number": 53,
+          "set": "UFA1",
+          "name": "Vaibhav Arora",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-54",
+          "number": 54,
+          "set": "UFA1",
+          "name": "K.M. Asif",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 3000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-55",
+          "number": 55,
+          "set": "UFA1",
+          "name": "Mukesh Kumar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-56",
+          "number": 56,
+          "set": "UFA1",
+          "name": "Shivam Mavi",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 4000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-57",
+          "number": 57,
+          "set": "UFA1",
+          "name": "Lance Morris",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 3000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-58",
+          "number": 58,
+          "set": "UFA1",
+          "name": "Yash Thakur",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-59",
+          "number": 59,
+          "set": "UFA1",
+          "name": "Mujtaba Yousuf",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-60",
+          "number": 60,
+          "set": "USP1",
+          "name": "Murugan Ashwin",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-61",
+          "number": 61,
+          "set": "USP1",
+          "name": "Chintal Gandhi",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-62",
+          "number": 62,
+          "set": "USP1",
+          "name": "Shreyas Gopal",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-63",
+          "number": 63,
+          "set": "USP1",
+          "name": "S Midhun",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-64",
+          "number": 64,
+          "set": "USP1",
+          "name": "Izharulhuq Naveed",
+          "country": "Afghanistan",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-65",
+          "number": 65,
+          "set": "USP1",
+          "name": "Himanshu Sharma",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-66",
+          "number": 66,
+          "set": "BA2",
+          "name": "Travis Head",
+          "country": "Australia",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-67",
+          "number": 67,
+          "set": "BA2",
+          "name": "Will Jacks",
+          "country": "England",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-68",
+          "number": 68,
+          "set": "BA2",
+          "name": "Dawid Malan",
+          "country": "England",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-69",
+          "number": 69,
+          "set": "BA2",
+          "name": "Manish Pandey",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-70",
+          "number": 70,
+          "set": "BA2",
+          "name": "Sherfane Rutherford",
+          "country": "West Indies",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-71",
+          "number": 71,
+          "set": "BA2",
+          "name": "Mandeep Singh",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-72",
+          "number": 72,
+          "set": "BA2",
+          "name": "Paul Stirling",
+          "country": "Ireland",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-73",
+          "number": 73,
+          "set": "BA2",
+          "name": "Rassie Van Der Dussen",
+          "country": "South Africa",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-74",
+          "number": 74,
+          "set": "AL2",
+          "name": "Daryl Mitchell",
+          "country": "New Zealand",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-75",
+          "number": 75,
+          "set": "AL2",
+          "name": "Mohammad Nabi",
+          "country": "Afghanistan",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-76",
+          "number": 76,
+          "set": "AL2",
+          "name": "Jimmy Neesham",
+          "country": "New Zealand",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-77",
+          "number": 77,
+          "set": "AL2",
+          "name": "Wayne Parnell",
+          "country": "South Africa",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 7500000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-78",
+          "number": 78,
+          "set": "AL2",
+          "name": "Daniel Sams",
+          "country": "Australia",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 7500000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-79",
+          "number": 79,
+          "set": "AL2",
+          "name": "Dasun Shanaka",
+          "country": "Sri Lanka",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-80",
+          "number": 80,
+          "set": "AL2",
+          "name": "Romario Shepherd",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-81",
+          "number": 81,
+          "set": "FA2",
+          "name": "Taskin Ahmed",
+          "country": "Bangladesh",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-82",
+          "number": 82,
+          "set": "FA2",
+          "name": "Dushmanta Chameera",
+          "country": "Sri Lanka",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-83",
+          "number": 83,
+          "set": "FA2",
+          "name": "Kyle Jamieson",
+          "country": "New Zealand",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-84",
+          "number": 84,
+          "set": "FA2",
+          "name": "Riley Meredith",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-85",
+          "number": 85,
+          "set": "FA2",
+          "name": "Blessing Muzarabani",
+          "country": "Zimbabwe",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-86",
+          "number": 86,
+          "set": "FA2",
+          "name": "Sandeep Sharma",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-87",
+          "number": 87,
+          "set": "WK2",
+          "name": "Johnson Charles",
+          "country": "West Indies",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-88",
+          "number": 88,
+          "set": "WK2",
+          "name": "Andre Fletcher",
+          "country": "West Indies",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-89",
+          "number": 89,
+          "set": "WK2",
+          "name": "Shai Hope",
+          "country": "West Indies",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-90",
+          "number": 90,
+          "set": "WK2",
+          "name": "Tom Latham",
+          "country": "New Zealand",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-91",
+          "number": 91,
+          "set": "WK2",
+          "name": "Ben Mcdermott",
+          "country": "Australia",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-92",
+          "number": 92,
+          "set": "WK2",
+          "name": "Joshua Philippe",
+          "country": "Australia",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 7500000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-93",
+          "number": 93,
+          "set": "WK2",
+          "name": "Lorcan Tucker",
+          "country": "Ireland",
+          "role": "WICKETKEEPER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-94",
+          "number": 94,
+          "set": "SP2",
+          "name": "Piyush Chawla",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-95",
+          "number": 95,
+          "set": "SP2",
+          "name": "Amit Mishra",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-96",
+          "number": 96,
+          "set": "SP2",
+          "name": "Shahbaz Nadeem",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-97",
+          "number": 97,
+          "set": "SP2",
+          "name": "Ish Sodhi",
+          "country": "New Zealand",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 7500000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-98",
+          "number": 98,
+          "set": "UBA2",
+          "name": "Sachin Baby",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-99",
+          "number": 99,
+          "set": "UBA2",
+          "name": "Harpreet Bhatia",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-100",
+          "number": 100,
+          "set": "UBA2",
+          "name": "Ashwin Hebbar",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-101",
+          "number": 101,
+          "set": "UBA2",
+          "name": "Pukhraj Mann",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-102",
+          "number": 102,
+          "set": "UBA2",
+          "name": "Akshat Raghuwanshi",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-103",
+          "number": 103,
+          "set": "UBA2",
+          "name": "Himanshu Rana",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-104",
+          "number": 104,
+          "set": "UBA2",
+          "name": "Shoun Roger",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-105",
+          "number": 105,
+          "set": "UBA2",
+          "name": "Virat Singh",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-106",
+          "number": 106,
+          "set": "UBA2",
+          "name": "Will Smeed",
+          "country": "England",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 4000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-107",
+          "number": 107,
+          "set": "UBA2",
+          "name": "Apoorv Wankhade",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 3000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-108",
+          "number": 108,
+          "set": "UAL2",
+          "name": "Manoj Bhandage",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-109",
+          "number": 109,
+          "set": "UAL2",
+          "name": "Gerald Coetzee",
+          "country": "South Africa",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-110",
+          "number": 110,
+          "set": "UAL2",
+          "name": "Mayank Dagar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-111",
+          "number": 111,
+          "set": "UAL2",
+          "name": "Duan Jansen",
+          "country": "South Africa",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-112",
+          "number": 112,
+          "set": "UAL2",
+          "name": "Evan Jones",
+          "country": "South Africa",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-113",
+          "number": 113,
+          "set": "UAL2",
+          "name": "Prerak Mankad",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-114",
+          "number": 114,
+          "set": "UAL2",
+          "name": "Abid Mushtaq",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-115",
+          "number": 115,
+          "set": "UAL2",
+          "name": "Suryansh Shedge",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-116",
+          "number": 116,
+          "set": "UAL2",
+          "name": "Jagadeesha Suchith",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-117",
+          "number": 117,
+          "set": "UAL2",
+          "name": "Akash Vashisht",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-118",
+          "number": 118,
+          "set": "UWK2",
+          "name": "Ricky Bhui",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-119",
+          "number": 119,
+          "set": "UWK2",
+          "name": "Donovan Ferreira",
+          "country": "South Africa",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-120",
+          "number": 120,
+          "set": "UWK2",
+          "name": "Baba Indrajith",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-121",
+          "number": 121,
+          "set": "UWK2",
+          "name": "Sheldon Jackson",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-122",
+          "number": 122,
+          "set": "UWK2",
+          "name": "Aryan Juyal",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-123",
+          "number": 123,
+          "set": "UWK2",
+          "name": "Urvil Patel",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-124",
+          "number": 124,
+          "set": "UWK2",
+          "name": "Kirant Shinde",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-125",
+          "number": 125,
+          "set": "UWK2",
+          "name": "Luvnith Sisodia",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-126",
+          "number": 126,
+          "set": "UWK2",
+          "name": "Vishnu Solanki",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-127",
+          "number": 127,
+          "set": "UWK2",
+          "name": "Vishnu Vinod",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-128",
+          "number": 128,
+          "set": "UFA2",
+          "name": "Aniket Choudhary",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 3000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-129",
+          "number": 129,
+          "set": "UFA2",
+          "name": "Vidwath Kaverappa",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-130",
+          "number": 130,
+          "set": "UFA2",
+          "name": "Rajan Kumar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-131",
+          "number": 131,
+          "set": "UFA2",
+          "name": "Ravi Kumar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-132",
+          "number": 132,
+          "set": "UFA2",
+          "name": "Sushant Mishra",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-133",
+          "number": 133,
+          "set": "UFA2",
+          "name": "Arzan Nagwaswalla",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-134",
+          "number": 134,
+          "set": "UFA2",
+          "name": "Ishan Porel",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-135",
+          "number": 135,
+          "set": "UFA2",
+          "name": "Akash Singh",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-136",
+          "number": 136,
+          "set": "UFA2",
+          "name": "Basil Thampi",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-137",
+          "number": 137,
+          "set": "UFA2",
+          "name": "Paul Van Meekeren",
+          "country": "Netherlands",
+          "role": "BOWLER",
+          "category": "Associate",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-138",
+          "number": 138,
+          "set": "UFA2",
+          "name": "Vyshak Vijay Kumar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-139",
+          "number": 139,
+          "set": "USP2",
+          "name": "S.Ajith Ram",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-140",
+          "number": 140,
+          "set": "USP2",
+          "name": "Satyajeet Bachhav",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-141",
+          "number": 141,
+          "set": "USP2",
+          "name": "Tejas Baroka",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-142",
+          "number": 142,
+          "set": "USP2",
+          "name": "Yuvraj Chudasama",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-143",
+          "number": 143,
+          "set": "USP2",
+          "name": "Peter Hatzoglou",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-144",
+          "number": 144,
+          "set": "USP2",
+          "name": "Karthik Meiyappan",
+          "country": "UAE",
+          "role": "BOWLER",
+          "category": "Associate",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-145",
+          "number": 145,
+          "set": "USP2",
+          "name": "Suyash Sharma",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-146",
+          "number": 146,
+          "set": "USP2",
+          "name": "Shivam Sharma",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-147",
+          "number": 147,
+          "set": "BA3",
+          "name": "Reeza Hendricks",
+          "country": "South Africa",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-148",
+          "number": 148,
+          "set": "BA3",
+          "name": "Christiaan Jonker",
+          "country": "South Africa",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-149",
+          "number": 149,
+          "set": "BA3",
+          "name": "Brandon King",
+          "country": "West Indies",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-150",
+          "number": 150,
+          "set": "BA3",
+          "name": "Chris Lynn",
+          "country": "Australia",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-151",
+          "number": 151,
+          "set": "BA3",
+          "name": "Karun Nair",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-152",
+          "number": 152,
+          "set": "BA3",
+          "name": "Pathum Nissaanka",
+          "country": "Sri Lanka",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-153",
+          "number": 153,
+          "set": "BA3",
+          "name": "Jason Roy",
+          "country": "England",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-154",
+          "number": 154,
+          "set": "BA3",
+          "name": "Gurkeerat Singh",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-155",
+          "number": 155,
+          "set": "BA3",
+          "name": "Harry Tector",
+          "country": "Ireland",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-156",
+          "number": 156,
+          "set": "BA3",
+          "name": "Najibullah Zadran",
+          "country": "Afghanistan",
+          "role": "BATSMAN",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-157",
+          "number": 157,
+          "set": "AL3",
+          "name": "Sean Abbott",
+          "country": "Australia",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-158",
+          "number": 158,
+          "set": "AL3",
+          "name": "Qais Ahmad",
+          "country": "Afghanistan",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-159",
+          "number": 159,
+          "set": "AL3",
+          "name": "Charith Asalanka",
+          "country": "Sri Lanka",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-160",
+          "number": 160,
+          "set": "AL3",
+          "name": "Michael Bracewell",
+          "country": "New Zealand",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-161",
+          "number": 161,
+          "set": "AL3",
+          "name": "Dominic Drakes",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-162",
+          "number": 162,
+          "set": "AL3",
+          "name": "George Garton",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-163",
+          "number": 163,
+          "set": "AL3",
+          "name": "Chamika Karunaratne",
+          "country": "Sri Lanka",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-164",
+          "number": 164,
+          "set": "AL3",
+          "name": "Jamie Overton",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-165",
+          "number": 165,
+          "set": "AL3",
+          "name": "Sandeep Warrier",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-166",
+          "number": 166,
+          "set": "FA3",
+          "name": "Ben Dwarshuis",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-167",
+          "number": 167,
+          "set": "FA3",
+          "name": "Richard Gleeson",
+          "country": "England",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-168",
+          "number": 168,
+          "set": "FA3",
+          "name": "Naveen Ul Haq",
+          "country": "Afghanistan",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-169",
+          "number": 169,
+          "set": "FA3",
+          "name": "Lahiru Kumara",
+          "country": "Sri Lanka",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-170",
+          "number": 170,
+          "set": "FA3",
+          "name": "Joshua Little",
+          "country": "Ireland",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-171",
+          "number": 171,
+          "set": "FA3",
+          "name": "Dilshan Madushanka",
+          "country": "Sri Lanka",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-172",
+          "number": 172,
+          "set": "FA3",
+          "name": "Mohit Sharma",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-173",
+          "number": 173,
+          "set": "FA3",
+          "name": "Billy Stanlake",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-174",
+          "number": 174,
+          "set": "FA3",
+          "name": "Andrew Tye",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-175",
+          "number": 175,
+          "set": "FA3",
+          "name": "Luke Wood",
+          "country": "England",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-176",
+          "number": 176,
+          "set": "UBA3",
+          "name": "Priyansh Arya",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-177",
+          "number": 177,
+          "set": "UBA3",
+          "name": "Matthew Breetzke",
+          "country": "South Africa",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-178",
+          "number": 178,
+          "set": "UBA3",
+          "name": "Shivam Chauhan",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-179",
+          "number": 179,
+          "set": "UBA3",
+          "name": "Rahul Gahlaut",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-180",
+          "number": 180,
+          "set": "UBA3",
+          "name": "Sudip Gharami",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-181",
+          "number": 181,
+          "set": "UBA3",
+          "name": "C. Hari Nishaanth",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-182",
+          "number": 182,
+          "set": "UBA3",
+          "name": "Amandeep Khare",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-183",
+          "number": 183,
+          "set": "UBA3",
+          "name": "Bhanu Pania",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-184",
+          "number": 184,
+          "set": "UBA3",
+          "name": "Ekant Sen",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-185",
+          "number": 185,
+          "set": "UBA3",
+          "name": "Akash Singh",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-186",
+          "number": 186,
+          "set": "UAL3",
+          "name": "Himanshu Bisht",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-187",
+          "number": 187,
+          "set": "UAL3",
+          "name": "Yudhvir Charak",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-188",
+          "number": 188,
+          "set": "UAL3",
+          "name": "Mickil Jaiswal",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-189",
+          "number": 189,
+          "set": "UAL3",
+          "name": "Shams Mulani",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-190",
+          "number": 190,
+          "set": "UAL3",
+          "name": "G.Aniketh Reddy",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-191",
+          "number": 191,
+          "set": "UAL3",
+          "name": "Atit Sheth",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-192",
+          "number": 192,
+          "set": "UAL3",
+          "name": "M. Siddharth",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-193",
+          "number": 193,
+          "set": "UAL3",
+          "name": "Swapnil Singh",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-194",
+          "number": 194,
+          "set": "UAL3",
+          "name": "Tanay Thyagarajann",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-195",
+          "number": 195,
+          "set": "UAL3",
+          "name": "Sumeet Verma",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-196",
+          "number": 196,
+          "set": "UAL3",
+          "name": "David Wiese",
+          "country": "Namibia",
+          "role": "ALL-ROUNDER",
+          "category": "Associate",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-197",
+          "number": 197,
+          "set": "UAL3",
+          "name": "Sanjay Yadav",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-198",
+          "number": 198,
+          "set": "UWK3",
+          "name": "Ajitesh Guruswamy",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-199",
+          "number": 199,
+          "set": "UWK3",
+          "name": "Yash Kothari",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-200",
+          "number": 200,
+          "set": "UWK3",
+          "name": "Suresh Kumar",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-201",
+          "number": 201,
+          "set": "UWK3",
+          "name": "Kumar Kushagra",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-202",
+          "number": 202,
+          "set": "UWK3",
+          "name": "Anmol Malhotra",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-203",
+          "number": 203,
+          "set": "UWK3",
+          "name": "Robin Minz",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-204",
+          "number": 204,
+          "set": "UWK3",
+          "name": "Agniv Pan",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-205",
+          "number": 205,
+          "set": "UWK3",
+          "name": "Priyesh Patel",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-206",
+          "number": 206,
+          "set": "UWK3",
+          "name": "Mitesh Patel",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-207",
+          "number": 207,
+          "set": "UWK3",
+          "name": "Abishek Porel",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-208",
+          "number": 208,
+          "set": "UWK3",
+          "name": "Nitish Kumar Reddy",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-209",
+          "number": 209,
+          "set": "UWK3",
+          "name": "Bharat Sharma",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-210",
+          "number": 210,
+          "set": "UWK3",
+          "name": "Vivek Singh",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-211",
+          "number": 211,
+          "set": "UWK3",
+          "name": "Abhijeet Tomar",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-212",
+          "number": 212,
+          "set": "UFA3",
+          "name": "Basit Bashir",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-213",
+          "number": 213,
+          "set": "UFA3",
+          "name": "Nandre Burger",
+          "country": "South Africa",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-214",
+          "number": 214,
+          "set": "UFA3",
+          "name": "Rasikh Dar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-215",
+          "number": 215,
+          "set": "UFA3",
+          "name": "Sakib Hussain",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-216",
+          "number": 216,
+          "set": "UFA3",
+          "name": "Waseem Khanday",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-217",
+          "number": 217,
+          "set": "UFA3",
+          "name": "Ravi Kiran Majeti",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-218",
+          "number": 218,
+          "set": "UFA3 Lukman Hussain",
+          "name": "Meriwala",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-219",
+          "number": 219,
+          "set": "UFA3",
+          "name": "Anuj Raj",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-220",
+          "number": 220,
+          "set": "UFA3",
+          "name": "Ankit Singh Rajpoot",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-221",
+          "number": 221,
+          "set": "UFA3",
+          "name": "Avinash Singh",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-222",
+          "number": 222,
+          "set": "UFA3",
+          "name": "Prince Yadav",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-223",
+          "number": 223,
+          "set": "UFA3",
+          "name": "Prithviraj Yarra",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-224",
+          "number": 224,
+          "set": "USP3",
+          "name": "Mushtaq Beg",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-225",
+          "number": 225,
+          "set": "USP3",
+          "name": "Rocky Bhasker",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-226",
+          "number": 226,
+          "set": "USP3",
+          "name": "Sanjith Devaraj",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-227",
+          "number": 227,
+          "set": "USP3",
+          "name": "Raghav Goyal",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-228",
+          "number": 228,
+          "set": "USP3",
+          "name": "Allah Mohammad",
+          "country": "Afghanistan",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-229",
+          "number": 229,
+          "set": "USP3",
+          "name": "Lalit Mohan",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-230",
+          "number": 230,
+          "set": "USP3",
+          "name": "Bhuwan Rohilla",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-231",
+          "number": 231,
+          "set": "USP3",
+          "name": "Aman Sharma",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-232",
+          "number": 232,
+          "set": "USP3",
+          "name": "Manav Suthar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-233",
+          "number": 233,
+          "set": "AL4",
+          "name": "Tom Curran",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 7500000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-234",
+          "number": 234,
+          "set": "AL4",
+          "name": "Moises Henriques",
+          "country": "Australia",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-235",
+          "number": 235,
+          "set": "AL4",
+          "name": "Afif Hossain",
+          "country": "Bangladesh",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-236",
+          "number": 236,
+          "set": "AL4",
+          "name": "Scott Kuggeleijn",
+          "country": "New Zealand",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-237",
+          "number": 237,
+          "set": "AL4",
+          "name": "Sisanda Magala",
+          "country": "South Africa",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-238",
+          "number": 238,
+          "set": "AL4",
+          "name": "Craig Overton",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-239",
+          "number": 239,
+          "set": "AL4",
+          "name": "Darcy Short",
+          "country": "Australia",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 7500000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-240",
+          "number": 240,
+          "set": "AL4",
+          "name": "Dhananjaya Silva",
+          "country": "Sri Lanka",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-241",
+          "number": 241,
+          "set": "AL4",
+          "name": "Dunith Wellalage",
+          "country": "Sri Lanka",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-242",
+          "number": 242,
+          "set": "FA4",
+          "name": "Varun Aaron",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-243",
+          "number": 243,
+          "set": "FA4",
+          "name": "Sheldon Cottrel",
+          "country": "West Indies",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-244",
+          "number": 244,
+          "set": "FA4",
+          "name": "Nathan Coulter-Nile",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 15000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-245",
+          "number": 245,
+          "set": "FA4",
+          "name": "Daryn Dupavillon",
+          "country": "South Africa",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-246",
+          "number": 246,
+          "set": "FA4",
+          "name": "Matt Henry",
+          "country": "New Zealand",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-247",
+          "number": 247,
+          "set": "FA4",
+          "name": "Dhawal Kulkarni",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-248",
+          "number": 248,
+          "set": "FA4",
+          "name": "Tymal Mills",
+          "country": "England",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 20000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-249",
+          "number": 249,
+          "set": "FA4",
+          "name": "David Payne",
+          "country": "England",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 7500000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-250",
+          "number": 250,
+          "set": "FA4",
+          "name": "Barinder Sran",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-251",
+          "number": 251,
+          "set": "FA4",
+          "name": "Glenton Stuurman",
+          "country": "South Africa",
+          "role": "BOWLER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-252",
+          "number": 252,
+          "set": "UBA4",
+          "name": "Anirudh Balachander",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-253",
+          "number": 253,
+          "set": "UBA4",
+          "name": "Gourav Choudhary",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-254",
+          "number": 254,
+          "set": "UBA4",
+          "name": "Saurav Chuahan",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-255",
+          "number": 255,
+          "set": "UBA4",
+          "name": "Kumar Deobrat",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-256",
+          "number": 256,
+          "set": "UBA4",
+          "name": "Chirag Gandhi",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-257",
+          "number": 257,
+          "set": "UBA4",
+          "name": "Arman Jaffer",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-258",
+          "number": 258,
+          "set": "UBA4",
+          "name": "Madhav Kaushik",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-259",
+          "number": 259,
+          "set": "UBA4",
+          "name": "Priyank Panchal",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-260",
+          "number": 260,
+          "set": "UBA4",
+          "name": "Ayush Pandey",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-261",
+          "number": 261,
+          "set": "UBA4",
+          "name": "Rohan Patil",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-262",
+          "number": 262,
+          "set": "UBA4",
+          "name": "Sanjay Ramaswamy",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-263",
+          "number": 263,
+          "set": "UBA4",
+          "name": "Siddharth Yadav",
+          "country": "India",
+          "role": "BATSMAN",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-264",
+          "number": 264,
+          "set": "UAL4",
+          "name": "Rehan Ahmed",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 4000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-265",
+          "number": 265,
+          "set": "UAL4",
+          "name": "Prayas Barman",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-266",
+          "number": 266,
+          "set": "UAL4",
+          "name": "Rahul Buddhi",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-267",
+          "number": 267,
+          "set": "UAL4",
+          "name": "Vaisakh Chandran",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-268",
+          "number": 268,
+          "set": "UAL4",
+          "name": "Writtick Chatterjee",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-269",
+          "number": 269,
+          "set": "UAL4",
+          "name": "Prashant Chopra",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-270",
+          "number": 270,
+          "set": "UAL4",
+          "name": "Harsh Dubey",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-271",
+          "number": 271,
+          "set": "UAL4",
+          "name": "Tanush Kotian",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-272",
+          "number": 272,
+          "set": "UAL4",
+          "name": "Ninad Rathva",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-273",
+          "number": 273,
+          "set": "UAL4",
+          "name": "B. Surya",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-274",
+          "number": 274,
+          "set": "UAL4",
+          "name": "Jordan Thompson",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 4000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-275",
+          "number": 275,
+          "set": "UAL4",
+          "name": "Shivank Vashisth",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-276",
+          "number": 276,
+          "set": "UWK4",
+          "name": "Ankush Bains",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-277",
+          "number": 277,
+          "set": "UWK4",
+          "name": "Christopher Benjamin",
+          "country": "England",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-278",
+          "number": 278,
+          "set": "UWK4",
+          "name": "Connor Esterhuizen",
+          "country": "South Africa",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-279",
+          "number": 279,
+          "set": "UWK4",
+          "name": "Mohd Arslan Khan",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-280",
+          "number": 280,
+          "set": "UWK4",
+          "name": "Mamidi Krishna",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-281",
+          "number": 281,
+          "set": "UWK4",
+          "name": "Fazil Makaya",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-282",
+          "number": 282,
+          "set": "UWK4",
+          "name": "Akshdeep Nath",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-283",
+          "number": 283,
+          "set": "UWK4",
+          "name": "Deepak Punia",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-284",
+          "number": 284,
+          "set": "UWK4",
+          "name": "Kunal Rathore",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-285",
+          "number": 285,
+          "set": "UWK4",
+          "name": "Ateev Saini",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-286",
+          "number": 286,
+          "set": "UWK4",
+          "name": "Bipin Saurabh",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-287",
+          "number": 287,
+          "set": "UWK4",
+          "name": "B.R. Sharath",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-288",
+          "number": 288,
+          "set": "UWK4",
+          "name": "Yashovardhan Singh",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-289",
+          "number": 289,
+          "set": "UWK4",
+          "name": "Lakshay Thareja",
+          "country": "India",
+          "role": "WICKETKEEPER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-290",
+          "number": 290,
+          "set": "UFA4",
+          "name": "Mohit Avasthi",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-291",
+          "number": 291,
+          "set": "UFA4",
+          "name": "Ottneil Baartman",
+          "country": "South Africa",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-292",
+          "number": 292,
+          "set": "UFA4",
+          "name": "Gurnoor Singh Brar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-293",
+          "number": 293,
+          "set": "UFA4",
+          "name": "Shahrukh Dar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-294",
+          "number": 294,
+          "set": "UFA4",
+          "name": "Thomas Helm",
+          "country": "England",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 4000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-295",
+          "number": 295,
+          "set": "UFA4",
+          "name": "Pankaj Jaswal",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-296",
+          "number": 296,
+          "set": "UFA4",
+          "name": "Venkatesh Muralidhara",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-297",
+          "number": 297,
+          "set": "UFA4",
+          "name": "Geet Puri",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-298",
+          "number": 298,
+          "set": "UFA4",
+          "name": "E. Sanketh",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-299",
+          "number": 299,
+          "set": "UFA4",
+          "name": "Ajay Sarkar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-300",
+          "number": 300,
+          "set": "UFA4",
+          "name": "Ashok Sharma",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-301",
+          "number": 301,
+          "set": "UFA4",
+          "name": "Kanwar Singh",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-302",
+          "number": 302,
+          "set": "AL5",
+          "name": "Fabian Allen",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-303",
+          "number": 303,
+          "set": "AL5",
+          "name": "Carlos Brathwaite",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 7500000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-304",
+          "number": 304,
+          "set": "AL5",
+          "name": "Roston Chase",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-305",
+          "number": 305,
+          "set": "AL5",
+          "name": "Rahkeem Cornwall",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 10000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-306",
+          "number": 306,
+          "set": "AL5",
+          "name": "Karim Janat",
+          "country": "Afghanistan",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-307",
+          "number": 307,
+          "set": "AL5",
+          "name": "Keshav Maharaj",
+          "country": "South Africa",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-308",
+          "number": 308,
+          "set": "AL5",
+          "name": "Pawan Negi",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-309",
+          "number": 309,
+          "set": "AL5",
+          "name": "Keemo Paul",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Capped",
+          "reserve": 5000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-310",
+          "number": 310,
+          "set": "UAL5",
+          "name": "Shivam Chaudhary",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-311",
+          "number": 311,
+          "set": "UAL5",
+          "name": "Ashwin Das",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-312",
+          "number": 312,
+          "set": "UAL5",
+          "name": "James Fuller",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 4000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-313",
+          "number": 313,
+          "set": "UAL5",
+          "name": "Chirag Jani",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-314",
+          "number": 314,
+          "set": "UAL5",
+          "name": "Akshay Karnewar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-315",
+          "number": 315,
+          "set": "UAL5",
+          "name": "Bhagmender Lather",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-316",
+          "number": 316,
+          "set": "UAL5",
+          "name": "Lone Muzaffar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-317",
+          "number": 317,
+          "set": "UAL5",
+          "name": "Pulkit Narang",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-318",
+          "number": 318,
+          "set": "UAL5",
+          "name": "Rohit Rayudu",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-319",
+          "number": 319,
+          "set": "UAL5",
+          "name": "Sameer Rizvi",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-320",
+          "number": 320,
+          "set": "UAL5",
+          "name": "Tunish Sawkar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-321",
+          "number": 321,
+          "set": "UAL5",
+          "name": "Sonu Yadav",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-322",
+          "number": 322,
+          "set": "UFA5",
+          "name": "Auqib Dar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-323",
+          "number": 323,
+          "set": "UFA5",
+          "name": "Mukhtar Hussain",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-324",
+          "number": 324,
+          "set": "UFA5",
+          "name": "Kulwant Khejroliya",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-325",
+          "number": 325,
+          "set": "UFA5",
+          "name": "Ashwani Kumar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-326",
+          "number": 326,
+          "set": "UFA5",
+          "name": "Hemant Kumar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-327",
+          "number": 327,
+          "set": "UFA5",
+          "name": "Nathan McAndrew",
+          "country": "Australia",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-328",
+          "number": 328,
+          "set": "UFA5",
+          "name": "Rajesh Mohanty",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-329",
+          "number": 329,
+          "set": "UFA5",
+          "name": "Ravi Sharma",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-330",
+          "number": 330,
+          "set": "UFA5",
+          "name": "Vikash Singh",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-331",
+          "number": 331,
+          "set": "UFA5",
+          "name": "Ruben Trumpelmann",
+          "country": "Namibia",
+          "role": "BOWLER",
+          "category": "Associate",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-332",
+          "number": 332,
+          "set": "UFA5",
+          "name": "Koushik Vasuki",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-333",
+          "number": 333,
+          "set": "UFA5",
+          "name": "Vasu Vats",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-334",
+          "number": 334,
+          "set": "UAL6",
+          "name": "Shubham Agrawal",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-335",
+          "number": 335,
+          "set": "UAL6",
+          "name": "Baba Aparajith",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-336",
+          "number": 336,
+          "set": "UAL6",
+          "name": "Anshul Kamboj",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-337",
+          "number": 337,
+          "set": "UAL6",
+          "name": "Azim Kazi",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-338",
+          "number": 338,
+          "set": "UAL6",
+          "name": "Dev Lakra",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-339",
+          "number": 339,
+          "set": "UAL6",
+          "name": "Ajay Mandal",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-340",
+          "number": 340,
+          "set": "UAL6",
+          "name": "Abdul PA",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-341",
+          "number": 341,
+          "set": "UAL6",
+          "name": "Jitender Pal",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-342",
+          "number": 342,
+          "set": "UAL6",
+          "name": "Ritwik Roy Chowdhury",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-343",
+          "number": 343,
+          "set": "UAL6",
+          "name": "Utkarsh Singh",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-344",
+          "number": 344,
+          "set": "UAL6",
+          "name": "Shubham Singh",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-345",
+          "number": 345,
+          "set": "UAL6",
+          "name": "Avneesh Sudha",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-346",
+          "number": 346,
+          "set": "UFA6",
+          "name": "Asad Jamil Ahmed",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-347",
+          "number": 347,
+          "set": "UFA6",
+          "name": "Bandaru Ayyappa",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-348",
+          "number": 348,
+          "set": "UFA6",
+          "name": "Aashish Bhatt",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-349",
+          "number": 349,
+          "set": "UFA6",
+          "name": "McKenny Clarke",
+          "country": "West Indies",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-350",
+          "number": 350,
+          "set": "UFA6",
+          "name": "Shubham Kapse",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-351",
+          "number": 351,
+          "set": "UFA6",
+          "name": "Gourav Koul",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-352",
+          "number": 352,
+          "set": "UFA6",
+          "name": "Raunak Kumar",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-353",
+          "number": 353,
+          "set": "UFA6",
+          "name": "Trilok Nag",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-354",
+          "number": 354,
+          "set": "UFA6",
+          "name": "Atal Bihari Rai",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-355",
+          "number": 355,
+          "set": "UFA6",
+          "name": "Ramon Simmonds",
+          "country": "West Indies",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-356",
+          "number": 356,
+          "set": "UFA6",
+          "name": "Rajeev Singh",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-357",
+          "number": 357,
+          "set": "UFA6",
+          "name": "Mohd. Wasim",
+          "country": "India",
+          "role": "BOWLER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-358",
+          "number": 358,
+          "set": "UAL7",
+          "name": "Atharva Ankolekar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-359",
+          "number": 359,
+          "set": "UAL7",
+          "name": "Khizar Dafedar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-360",
+          "number": 360,
+          "set": "UAL7",
+          "name": "Naman Dhir",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-361",
+          "number": 361,
+          "set": "UAL7",
+          "name": "Sahil Dhiwan",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-362",
+          "number": 362,
+          "set": "UAL7",
+          "name": "Sampark Gupta",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-363",
+          "number": 363,
+          "set": "UAL7",
+          "name": "Jordan Hermann",
+          "country": "South Africa",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-364",
+          "number": 364,
+          "set": "UAL7",
+          "name": "Hayden Kerr",
+          "country": "Australia",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-365",
+          "number": 365,
+          "set": "UAL7",
+          "name": "Salman Khan",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-366",
+          "number": 366,
+          "set": "UAL7",
+          "name": "Sairaj Patil",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-367",
+          "number": 367,
+          "set": "UAL7",
+          "name": "Divyaansh Saxena",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-368",
+          "number": 368,
+          "set": "UAL7",
+          "name": "Purnank Tyagi",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-369",
+          "number": 369,
+          "set": "UAL7",
+          "name": "Prince Yadav",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-370",
+          "number": 370,
+          "set": "UAL8",
+          "name": "Deepraj Gaonkar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-371",
+          "number": 371,
+          "set": "UAL8",
+          "name": "Shubham Garhwal",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-372",
+          "number": 372,
+          "set": "UAL8",
+          "name": "Benny Howell",
+          "country": "England",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 4000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-373",
+          "number": 373,
+          "set": "UAL8",
+          "name": "Deepesh Nailwal",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-374",
+          "number": 374,
+          "set": "UAL8",
+          "name": "Arjun Rapria",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-375",
+          "number": 375,
+          "set": "UAL8",
+          "name": "Shashwat Rawat",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-376",
+          "number": 376,
+          "set": "UAL8",
+          "name": "Sumit Ruikar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-377",
+          "number": 377,
+          "set": "UAL8",
+          "name": "Shivam Sharma",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-378",
+          "number": 378,
+          "set": "UAL8",
+          "name": "Rajandeep Singh",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-379",
+          "number": 379,
+          "set": "UAL8",
+          "name": "Anunay Singh",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-380",
+          "number": 380,
+          "set": "UAL8",
+          "name": "Digvesh Singh",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-381",
+          "number": 381,
+          "set": "UAL8",
+          "name": "Pranshu Vijayran",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-382",
+          "number": 382,
+          "set": "UAL9",
+          "name": "Prerit Dutta",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-383",
+          "number": 383,
+          "set": "UAL9",
+          "name": "Ramakrishna Ghosh",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-384",
+          "number": 384,
+          "set": "UAL9",
+          "name": "Shubhang Hegde",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-385",
+          "number": 385,
+          "set": "UAL9",
+          "name": "Shamshuzama Kazi",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-386",
+          "number": 386,
+          "set": "UAL9",
+          "name": "Ayaz Khan",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-387",
+          "number": 387,
+          "set": "UAL9",
+          "name": "Amit Pachhara",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-388",
+          "number": 388,
+          "set": "UAL9",
+          "name": "Akul Pandove",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-389",
+          "number": 389,
+          "set": "UAL9",
+          "name": "Mohit Rathee",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-390",
+          "number": 390,
+          "set": "UAL9",
+          "name": "Garv Sangwan",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-391",
+          "number": 391,
+          "set": "UAL9",
+          "name": "Shubham Sharma",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-392",
+          "number": 392,
+          "set": "UAL9",
+          "name": "Nehal Wadhera",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-393",
+          "number": 393,
+          "set": "UAL9",
+          "name": "Amit Yadav",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-394",
+          "number": 394,
+          "set": "UAL10",
+          "name": "Amit Ali",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-395",
+          "number": 395,
+          "set": "UAL10",
+          "name": "Rishabh Chauhan",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-396",
+          "number": 396,
+          "set": "UAL10",
+          "name": "Matthew Forde",
+          "country": "West Indies",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-397",
+          "number": 397,
+          "set": "UAL10",
+          "name": "Sammar Gajjar",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-398",
+          "number": 398,
+          "set": "UAL10",
+          "name": "Rajneesh Gurbani",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-399",
+          "number": 399,
+          "set": "UAL10",
+          "name": "Divyansh Joshi",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-400",
+          "number": 400,
+          "set": "UAL10",
+          "name": "Dhruv Patel",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-401",
+          "number": 401,
+          "set": "UAL10",
+          "name": "Jack Prestwidge",
+          "country": "Australia",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-402",
+          "number": 402,
+          "set": "UAL10",
+          "name": "Aditya Sarvate",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-403",
+          "number": 403,
+          "set": "UAL10",
+          "name": "Sagar Solanki",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-404",
+          "number": 404,
+          "set": "UAL10",
+          "name": "Prenelan Subrayen",
+          "country": "South Africa",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        },
+        {
+          "id": "list-405",
+          "number": 405,
+          "set": "UAL10",
+          "name": "Bhagath Varma",
+          "country": "India",
+          "role": "ALL-ROUNDER",
+          "category": "Uncapped",
+          "reserve": 2000000,
+          "source": "2023-poolpdf"
+        }
+      ],
+      "poolSize": 405
     },
     {
       "id": "ipl-2024",
@@ -63994,11 +69843,27 @@
       "observed": "2026-12-02"
     },
     {
+      "id": "2015-retain",
+      "title": "123 players retained, 5 traded across teams for Pepsi IPL 2015 season",
+      "url": "https://www.iplt20.com/news/article/123-players-retained-5-traded-across-teams-for-pepsi-ipl-2015-season",
+      "observed": "2026-12-02",
+      "sha256": "8464f7a95bd129219b7483996f758a795ada830c40985ef91f6466cf7fda4855",
+      "published": "2014-12-15"
+    },
+    {
       "id": "2016-notice",
       "title": "A total of 94 players sold at the VIVO IPL Player Auction",
       "url": "https://www.iplt20.com/news/article/a-total-of-94-players-sold-at-the-vivo-ipl-player-auction",
       "observed": "2026-12-02",
       "sha256": "b2f478c119efaaddd8edcd21f9d6cf99fcad130e5ee795ee7bbc4619dbdaad46"
+    },
+    {
+      "id": "2016-retain",
+      "title": "VIVO IPL 2016 Player retention list",
+      "url": "https://www.iplt20.com/news/article/vivo-ipl-2016-player-retention-list",
+      "observed": "2026-12-02",
+      "sha256": "70e850b89f771c52935b9b77b94c4f81f9ab8457b15c98471ee211bbb94648ce",
+      "published": "2015-12-31"
     },
     {
       "id": "2017-notice",
@@ -64176,6 +70041,21 @@
       "observed": "2026-12-02",
       "sha256": "dc56ff457d180a558080edaad291db8e9f881df0ecf0dd7c699d63595a1b37b6",
       "published": "2021-11-30"
+    },
+    {
+      "id": "2023-list",
+      "title": "TATA IPL 2023 Player Auction list announced",
+      "url": "https://www.iplt20.com/news/article/tata-ipl-2023-player-auction-list-announced",
+      "observed": "2026-12-02",
+      "sha256": "0dd0ae6642dfb49218ead76005ab69013d5e8680b64052709215f1d161c3caad",
+      "published": "2022-12-13"
+    },
+    {
+      "id": "2023-poolpdf",
+      "title": "TATA IPL 2023 player auction shortlist and sets",
+      "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/i84JgHWTXB1sBKJnnYTJQ/ae2c10e65b6b601f4f065e0aed45deec/TATA_IPL_2023_Player_Auction_List.pdf",
+      "observed": "2026-12-02",
+      "sha256": "81e6458f6758da3e34b203418a56864e1bd3d5b276755a0fa6071af38e0c1d05"
     },
     {
       "id": "2023-retain",
