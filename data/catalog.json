@@ -2725,67 +2725,67 @@
       "auction_type": "mega",
       "is_mega_auction": true,
       "classification": "Published league mega designation or a documented retention and squad rebuild cycle.",
-      "status": "unverified",
+      "status": "blocked",
       "revision": "2026-12-02-r1",
-      "identityVerified": false,
+      "identityVerified": true,
       "teams": [
         {
           "id": "chennai",
           "name": "Chennai Super Kings",
           "code": "CSK",
-          "source": ""
+          "source": "2018-results"
         },
         {
           "id": "delhi",
           "name": "Delhi Daredevils",
           "code": "DD",
-          "source": ""
+          "source": "2018-results"
         },
         {
           "id": "kolkata",
           "name": "Kolkata Knight Riders",
           "code": "KKR",
-          "source": ""
+          "source": "2018-results"
         },
         {
           "id": "punjab",
           "name": "Kings XI Punjab",
           "code": "KXIP",
-          "source": ""
+          "source": "2018-results"
         },
         {
           "id": "mumbai",
           "name": "Mumbai Indians",
           "code": "MI",
-          "source": ""
+          "source": "2018-results"
         },
         {
           "id": "bengaluru",
           "name": "Royal Challengers Bangalore",
           "code": "RCB",
-          "source": ""
+          "source": "2018-results"
         },
         {
           "id": "rajasthan",
           "name": "Rajasthan Royals",
           "code": "RR",
-          "source": ""
+          "source": "2018-results"
         },
         {
           "id": "sunrisers",
           "name": "Sunrisers Hyderabad",
           "code": "SRH",
-          "source": ""
+          "source": "2018-results"
         }
       ],
       "expectedSeats": 8,
       "sourceIds": [
         "2018-rules",
-        "2018-notice"
+        "2018-notice",
+        "2018-results"
       ],
       "gaps": [
         "The governing bid increments and complete auctioneer procedures have not been verified.",
-        "Some event-time franchise names and codes still require primary-source cross-checks.",
         "The complete immutable pre-auction contract ledger has not been independently reconciled."
       ],
       "shortlist": [
@@ -10901,10 +10901,11 @@
           "id": "gujarat-titans",
           "name": "Gujarat Titans",
           "code": "GT",
-          "source": "archive-2022",
+          "source": "gujarat-brand",
           "aliases": [
             "Team Ahmedabad"
           ],
+          "effective": "2022-02-09",
           "purse": 520000000,
           "ledger": [
             {
@@ -10977,6 +10978,7 @@
         "2022-retain",
         "2022-entrants",
         "2022-register",
+        "gujarat-brand",
         "delhi-rename",
         "archive-2022",
         "results-2022"
@@ -12232,7 +12234,114 @@
           "id": "chennai",
           "name": "Chennai Super Kings",
           "code": "CSK",
-          "source": "archive-2023"
+          "source": "archive-2023",
+          "purse": 204500000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -745500000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 7,
+          "overseasSlots": 2,
+          "contracts": [
+            {
+              "name": "Ambati Rayudu",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Deepak Chahar",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Devon Conway",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Dwaine Pretorius",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Maheesh Theekshana",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Matheesha Pathirana",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Mitchell Santner",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Moeen Ali",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "MS Dhoni",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Mukesh Choudhary",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Prashant Solanki",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rajvardhan Hangargekar",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Ravindra Jadeja",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Ruturaj Gaikwad",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Shivam Dube",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Simarjeet Singh",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Subhranshu Senapati",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Tushar Deshpande",
+              "source": "2023-retain",
+              "overseas": false
+            }
+          ]
         },
         {
           "id": "delhi",
@@ -12243,13 +12352,221 @@
             "Delhi Daredevils",
             "DD"
           ],
-          "effective": "2018-12-04"
+          "effective": "2018-12-04",
+          "purse": 194500000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -755500000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 5,
+          "overseasSlots": 2,
+          "contracts": [
+            {
+              "name": "Aman Khan",
+              "source": "2023-retain",
+              "overseas": false,
+              "traded": true
+            },
+            {
+              "name": "Anrich Nortje",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Axar Patel",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Chetan Sakariya",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "David Warner",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Kamlesh Nagarkoti",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Kuldeep Yadav",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Lalit Yadav",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Lungisani Ngidi",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Mitchell Marsh",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Mustafizur Rahman",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Pravin Dubey",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Prithvi Shaw",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Ripal Patel",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rishabh Pant",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rovman Powell",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Sarfaraz Khan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Syed Khaleel Ahmed",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Vicky Ostwal",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Yash Dhull",
+              "source": "2023-retain",
+              "overseas": false
+            }
+          ]
         },
         {
           "id": "kolkata",
           "name": "Kolkata Knight Riders",
           "code": "KKR",
-          "source": "archive-2023"
+          "source": "archive-2023",
+          "purse": 70500000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -879500000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 11,
+          "overseasSlots": 3,
+          "contracts": [
+            {
+              "name": "Andre Russell",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Anukul Roy",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Harshit Rana",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Lockie Ferguson",
+              "source": "2023-retain",
+              "overseas": true,
+              "traded": true
+            },
+            {
+              "name": "Nitish Rana",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rahmanullah Gurbaz",
+              "source": "2023-retain",
+              "overseas": true,
+              "traded": true
+            },
+            {
+              "name": "Rinku Singh",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Shardul Thakur",
+              "source": "2023-retain",
+              "overseas": false,
+              "traded": true
+            },
+            {
+              "name": "Shreyas Iyer",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Sunil Narine",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Tim Southee",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Umesh Yadav",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Varun Chakaravarthy",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Venkatesh Iyer",
+              "source": "2023-retain",
+              "overseas": false
+            }
+          ]
         },
         {
           "id": "punjab",
@@ -12260,47 +12577,723 @@
             "Kings XI Punjab",
             "KXIP"
           ],
-          "effective": "2021-02-17"
+          "effective": "2021-02-17",
+          "purse": 322000000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -628000000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 9,
+          "overseasSlots": 3,
+          "contracts": [
+            {
+              "name": "Shikhar Dhawan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Shahrukh Khan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rahul Chahar",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Arshdeep Singh",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Harpreet Brar",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Raj Angad Bawa",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Prabhsimran Singh",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rishi Dhawan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Jitesh Sharma",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Baltej Singh Dhanda",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Atharva Taide",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Liam Livingstone",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Kagiso Rabada",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Jonny Bairstow",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Nathan Ellis",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Bhanuka Rajapakse",
+              "source": "2023-retain",
+              "overseas": true
+            }
+          ]
         },
         {
           "id": "mumbai",
           "name": "Mumbai Indians",
           "code": "MI",
-          "source": "archive-2023"
+          "source": "archive-2023",
+          "purse": 205500000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -744500000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 9,
+          "overseasSlots": 3,
+          "contracts": [
+            {
+              "name": "Akash Madhwal",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Arjun Tendulkar",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Dewald Brevis",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Hrithik Shokeen",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Ishan Kishan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Jason Behrendorff",
+              "source": "2023-retain",
+              "overseas": true,
+              "traded": true
+            },
+            {
+              "name": "Jasprit Bumrah",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Jofra Archer",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Kumar Kartikeya Singh",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Mohd. Arshad Khan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "N. Tilak Varma",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Ramandeep Singh",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rohit Sharma",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Suryakumar Yadav",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Tim David",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Tristan Stubbs",
+              "source": "2023-retain",
+              "overseas": true
+            }
+          ]
         },
         {
           "id": "bengaluru",
           "name": "Royal Challengers Bangalore",
           "code": "RCB",
-          "source": "archive-2023"
+          "source": "archive-2023",
+          "purse": 87500000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -862500000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 7,
+          "overseasSlots": 2,
+          "contracts": [
+            {
+              "name": "Akash Deep",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Anuj Rawat",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "David Willey",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Dinesh Karthik",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Faf Du Plessis",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Finn Allen",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Glenn Maxwell",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Harshal Patel",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Josh Hazlewood",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Karn Sharma",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Mahipal Lomror",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Mohammed Siraj",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rajat Patidar",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Shahbaz Ahamad",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Siddharth Kaul",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Suyash Prabhudessai",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Virat Kohli",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Wanindu Hasaranga",
+              "source": "2023-retain",
+              "overseas": true
+            }
+          ]
         },
         {
           "id": "rajasthan",
           "name": "Rajasthan Royals",
           "code": "RR",
-          "source": "archive-2023"
+          "source": "archive-2023",
+          "purse": 132000000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -818000000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 9,
+          "overseasSlots": 4,
+          "contracts": [
+            {
+              "name": "Devdutt Padikkal",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Dhruv Jurel",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Jos Buttler",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "K.C Cariappa",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Kuldeep Sen",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Kuldip Yadav",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Navdeep Saini",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Obed Mccoy",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Prasidh Krishna",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "R. Ashwin",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Riyan Parag",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Sanju Samson",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Shimron Hetmyer",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Trent Boult",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Yashasvi Jaiswal",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Yuzvendra Chahal",
+              "source": "2023-retain",
+              "overseas": false
+            }
+          ]
         },
         {
           "id": "sunrisers",
           "name": "Sunrisers Hyderabad",
           "code": "SRH",
-          "source": "archive-2023"
+          "source": "archive-2023",
+          "purse": 422500000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -527500000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 13,
+          "overseasSlots": 4,
+          "contracts": [
+            {
+              "name": "Abdul Samad",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Abhishek Sharma",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Aiden Markram",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Bhuvneshwar Kumar",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Fazalhaq Farooqi",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Glenn Phillips",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Kartik Tyagi",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Marco Jansen",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Rahul Tripathi",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "T. Natarajan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Umran Malik",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Washington Sundar",
+              "source": "2023-retain",
+              "overseas": false
+            }
+          ]
         },
         {
           "id": "gujarat-titans",
           "name": "Gujarat Titans",
           "code": "GT",
-          "source": "archive-2023"
+          "source": "archive-2023",
+          "purse": 192500000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -757500000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 7,
+          "overseasSlots": 3,
+          "contracts": [
+            {
+              "name": "Abhinav Sadarangani",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Alzarri Joseph",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "B. Sai Sudharsan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Darshan Nalkande",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "David Miller",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Hardik Pandya",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Jayant Yadav",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Matthew Wade",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Mohammad Shami",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Noor Ahmad",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Pradeep Sangwan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "R. Sai Kishore",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rahul Tewatia",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Rashid Khan",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Shubman Gill",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Vijay Shankar",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Wriddhiman Saha",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Yash Dayal",
+              "source": "2023-retain",
+              "overseas": false
+            }
+          ]
         },
         {
           "id": "lucknow",
           "name": "Lucknow Super Giants",
           "code": "LSG",
-          "source": "archive-2023"
+          "source": "archive-2023",
+          "purse": 233500000,
+          "ledger": [
+            {
+              "amount": 950000000,
+              "source": "2023-retain",
+              "reason": "Applicable auction allocation"
+            },
+            {
+              "amount": -716500000,
+              "source": "2023-retain",
+              "reason": "Published aggregate commitments"
+            }
+          ],
+          "rosterSlots": 10,
+          "overseasSlots": 4,
+          "contracts": [
+            {
+              "name": "Avesh Khan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Ayush Badoni",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Deepak Hooda",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "K. Gowtham",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Karan Sharma",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "KL Rahul",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Krunal Pandya",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Kyle Mayers",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Manan Vohra",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Marcus Stoinis",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Mark Wood",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Mayank Yadav",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Mohsin Khan",
+              "source": "2023-retain",
+              "overseas": false
+            },
+            {
+              "name": "Quinton De Kock",
+              "source": "2023-retain",
+              "overseas": true
+            },
+            {
+              "name": "Ravi Bishnoi",
+              "source": "2023-retain",
+              "overseas": false
+            }
+          ]
         }
       ],
       "expectedSeats": 10,
       "sourceIds": [
+        "2023-retain",
         "delhi-rename",
         "archive-2023",
         "results-2023"
@@ -12826,7 +13819,85 @@
             }
           ],
           "rosterSlots": 6,
-          "overseasSlots": 3
+          "overseasSlots": 3,
+          "contracts": [
+            {
+              "name": "Ajay Mandal",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Ajinkya Rahane",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Deepak Chahar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Devon Conway",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Maheesh Theekshana",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Matheesha Pathirana",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mitchell Santner",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Moeen Ali",
+              "source": "2024-retain"
+            },
+            {
+              "name": "MS Dhoni",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mukesh Choudhary",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Nishant Sindhu",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Prashant Solanki",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rajvardhan Hangargekar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Ravindra Jadeja",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Ruturaj Gaikwad",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Shaik Rasheed",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Shivam Dube",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Simarjeet Singh",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Tushar Deshpande",
+              "source": "2024-retain"
+            }
+          ]
         },
         {
           "id": "delhi",
@@ -12852,7 +13923,73 @@
             }
           ],
           "rosterSlots": 9,
-          "overseasSlots": 4
+          "overseasSlots": 4,
+          "contracts": [
+            {
+              "name": "Abhishek Porel",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Anrich Nortje",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Axar Patel",
+              "source": "2024-retain"
+            },
+            {
+              "name": "David Warner",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Ishant Sharma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Kuldeep Yadav",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Lalit Yadav",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Lungisani Ngidi",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mitchell Marsh",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mukesh Kumar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Pravin Dubey",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Prithvi Shaw",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rishabh Pant",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Syed Khaleel Ahmed",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Vicky Ostwal",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Yash Dhull",
+              "source": "2024-retain"
+            }
+          ]
         },
         {
           "id": "kolkata",
@@ -12873,7 +14010,61 @@
             }
           ],
           "rosterSlots": 12,
-          "overseasSlots": 4
+          "overseasSlots": 4,
+          "contracts": [
+            {
+              "name": "Andre Russell",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Anukul Roy",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Harshit Rana",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Jason Roy",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Nitish Rana",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rahmanullah Gurbaz",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rinku Singh",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Shreyas Iyer",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Sunil Narine",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Suyash Sharma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Vaibhav Arora",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Varun Chakaravarthy",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Venkatesh Iyer",
+              "source": "2024-retain"
+            }
+          ]
         },
         {
           "id": "punjab",
@@ -12899,7 +14090,77 @@
             }
           ],
           "rosterSlots": 8,
-          "overseasSlots": 2
+          "overseasSlots": 2,
+          "contracts": [
+            {
+              "name": "Arshdeep Singh",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Atharva Taide",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Harpreet Brar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Harpreet Bhatia",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Jitesh Sharma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Jonny Bairstow",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Kagiso Rabada",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Liam Livingstone",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Nathan Ellis",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Prabhsimran Singh",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rahul Chahar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rishi Dhawan",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Sam Curran",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Shikhar Dhawan",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Shivam Singh",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Sikandar Raza",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Vidwath Kaverappa",
+              "source": "2024-retain"
+            }
+          ]
         },
         {
           "id": "mumbai",
@@ -12920,7 +14181,79 @@
             }
           ],
           "rosterSlots": 8,
-          "overseasSlots": 4
+          "overseasSlots": 4,
+          "contracts": [
+            {
+              "name": "Akash Madhwal",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Arjun Tendulkar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Dewald Brevis",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Ishan Kishan",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Jason Behrendorff",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Jasprit Bumrah",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Kumar Kartikeya Singh",
+              "source": "2024-retain"
+            },
+            {
+              "name": "N. Tilak Varma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Nehal Wadhera",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Piyush Chawla",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rohit Sharma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Romario Shepherd",
+              "source": "2024-retain",
+              "traded": true
+            },
+            {
+              "name": "Shams Mulani",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Surya Kumar Yadav",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Tim David",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Vishnu Vinod",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Hardik Pandya",
+              "source": "2024-retain",
+              "traded": true
+            }
+          ]
         },
         {
           "id": "bengaluru",
@@ -12941,7 +14274,87 @@
             }
           ],
           "rosterSlots": 6,
-          "overseasSlots": 3
+          "overseasSlots": 3,
+          "contracts": [
+            {
+              "name": "Akash Deep",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Anuj Rawat",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Dinesh Karthik",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Faf Du Plessis",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Glenn Maxwell",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Himanshu Sharma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Karn Sharma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mahipal Lomror",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Manoj Bhandage",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mayank Dagar",
+              "source": "2024-retain",
+              "traded": true
+            },
+            {
+              "name": "Mohammed Siraj",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rajan Kumar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rajat Patidar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Reece Topley",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Suyash Prabhudessai",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Virat Kohli",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Vyshak Vijay Kumar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Will Jacks",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Cameron Green",
+              "source": "2024-retain",
+              "traded": true
+            }
+          ]
         },
         {
           "id": "rajasthan",
@@ -12962,7 +14375,78 @@
             }
           ],
           "rosterSlots": 8,
-          "overseasSlots": 3
+          "overseasSlots": 3,
+          "contracts": [
+            {
+              "name": "Adam Zampa",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Avesh Khan",
+              "source": "2024-retain",
+              "traded": true
+            },
+            {
+              "name": "Dhruv Jurel",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Donovan Ferreira",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Jos Buttler",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Kuldeep Sen",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Kunal Rathore",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Navdeep Saini",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Prasidh Krishna",
+              "source": "2024-retain"
+            },
+            {
+              "name": "R. Ashwin",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Riyan Parag",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Sandeep Sharma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Sanju Samson",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Shimron Hetmyer",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Trent Boult",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Yashaswi Jaiswal",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Yuzvendra Chahal",
+              "source": "2024-retain"
+            }
+          ]
         },
         {
           "id": "sunrisers",
@@ -12983,7 +14467,86 @@
             }
           ],
           "rosterSlots": 6,
-          "overseasSlots": 3
+          "overseasSlots": 3,
+          "contracts": [
+            {
+              "name": "Abdul Samad",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Abhishek Sharma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Aiden Markram",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Anmolpreet Singh",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Bhuvneshwar Kumar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Fazalhaq Farooqi",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Glenn Phillips",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Heinrich Klaasen",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Marco Jansen",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mayank Agarwal",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mayank Markande",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Nitish Kumar Reddy",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rahul Tripathi",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Sanvir Singh",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Shahbaz Ahamad",
+              "source": "2024-retain",
+              "traded": true
+            },
+            {
+              "name": "T. Natarajan",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Umran Malik",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Upendra Singh Yadav",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Washington Sundar",
+              "source": "2024-retain"
+            }
+          ]
         },
         {
           "id": "gujarat-titans",
@@ -13004,7 +14567,77 @@
             }
           ],
           "rosterSlots": 8,
-          "overseasSlots": 2
+          "overseasSlots": 2,
+          "contracts": [
+            {
+              "name": "Abhinav Sadarangani",
+              "source": "2024-retain"
+            },
+            {
+              "name": "B. Sai Sudharsan",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Darshan Nalkande",
+              "source": "2024-retain"
+            },
+            {
+              "name": "David Miller",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Jayant Yadav",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Joshua Little",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Kane Williamson",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Matthew Wade",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mohammad Shami",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mohit Sharma",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Noor Ahmad",
+              "source": "2024-retain"
+            },
+            {
+              "name": "R. Sai Kishore",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rahul Tewatia",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Rashid Khan",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Shubman Gill",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Vijay Shankar",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Wriddhiman Saha",
+              "source": "2024-retain"
+            }
+          ]
         },
         {
           "id": "lucknow",
@@ -13025,7 +14658,86 @@
             }
           ],
           "rosterSlots": 6,
-          "overseasSlots": 2
+          "overseasSlots": 2,
+          "contracts": [
+            {
+              "name": "Amit Mishra",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Ayush Badoni",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Deepak Hooda",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Devdutt Padikkal",
+              "source": "2024-retain",
+              "traded": true
+            },
+            {
+              "name": "K. Gowtham",
+              "source": "2024-retain"
+            },
+            {
+              "name": "KL Rahul",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Krunal Pandya",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Kyle Mayers",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Marcus Stoinis",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mark Wood",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mayank Yadav",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Mohsin Khan",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Naveen Ul Haq",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Nicholas Pooran",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Prerak Mankad",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Quinton De Kock",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Ravi Bishnoi",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Yash Thakur",
+              "source": "2024-retain"
+            },
+            {
+              "name": "Yudhvir Charak",
+              "source": "2024-retain"
+            }
+          ]
         }
       ],
       "expectedSeats": 10,
@@ -17979,6 +19691,13 @@
       "sha256": "928e4f172ca9582e55dd88dd4b945fb7be5860527672cff6dac8b8f52fe4321c"
     },
     {
+      "id": "2018-results",
+      "title": "Eight franchises buy 169 players at VIVO IPL 2018 Player Auction",
+      "url": "https://www.iplt20.com/news/article/eight-franchises-buy-169-players-at-vivo-ipl-2018-player-auction",
+      "observed": "2026-12-02",
+      "sha256": "7ce37db462bc39748cfe27ea69b6bfc95bd0c0291d632e13b99cb299e7f985c4"
+    },
+    {
       "id": "2018-rules",
       "title": "IPL player policies declared for 2018 season",
       "url": "https://www.iplt20.com/news/article/ipl-player-policies-declared-for-2018-season",
@@ -18063,11 +19782,20 @@
       "published": "2021-11-30"
     },
     {
+      "id": "2023-retain",
+      "title": "TATA IPL 2023 Player Retentions List",
+      "url": "https://www.iplt20.com/news/article/tata-ipl-2023-player-retentions-list",
+      "observed": "2026-12-02",
+      "sha256": "ce36f6325d840661d2219031e74341721c6b82efd750c22f2bfa86a916eadc4e",
+      "published": "2022-11-15"
+    },
+    {
       "id": "2024-retain",
       "title": "Hardik Pandya and Cameron Green traded to MI and RCB",
       "url": "https://www.iplt20.com/news/article/hardik-pandya-and-cameron-green-traded-to-mi-and-rcb",
       "observed": "2026-12-02",
-      "sha256": "33dd4d0150c19586955b03e0225e62855c9587df934524e4fd5d885cc27b97b3"
+      "sha256": "33dd4d0150c19586955b03e0225e62855c9587df934524e4fd5d885cc27b97b3",
+      "published": "2023-11-27"
     },
     {
       "id": "2025-dates",
@@ -18197,6 +19925,14 @@
       "url": "https://www.delhicapitals.in/news/an-awe-inspiring-journey-for-delhi-capitals-in-vivo-ipl-2019",
       "observed": "2026-12-02",
       "sha256": "52358d87aaebcf38857264dc4787771f8266be68fabb59702ba75239be286be5"
+    },
+    {
+      "id": "gujarat-brand",
+      "title": "Ahmedabad IPL franchise named Gujarat Titans",
+      "url": "https://www.gujarattitansipl.com/news/ahmedabad-ipl-franchise-named-the-gujarat-titans",
+      "observed": "2026-12-02",
+      "sha256": "559ee29709c60acf30fb5e20d9315132df5e61c4e97d8b9754be5b756116505f",
+      "published": "2022-02-09"
     },
     {
       "id": "inaugural-report",
