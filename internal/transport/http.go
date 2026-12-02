@@ -130,6 +130,7 @@ func (a API) create(w http.ResponseWriter, r *http.Request) {
 	}
 	var event *catalog.Event
 	var pack *auction.Pack
+	var sources []catalog.Source
 	if input.Diagnostic {
 		if input.Event != "" || a.Diagnostic == nil {
 			fail(w, room.ErrIncomplete)
@@ -147,8 +148,17 @@ func (a API) create(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		event = &found
+		sources = make([]catalog.Source, 0, len(found.SourceIDs))
+		for _, id := range found.SourceIDs {
+			for _, source := range a.Catalog.Sources {
+				if source.ID == id {
+					sources = append(sources, source)
+					break
+				}
+			}
+		}
 	}
-	view, key, invite, err := a.Rooms.Create(event, pack)
+	view, key, invite, err := a.Rooms.Create(event, pack, sources)
 	if err != nil {
 		a.storageError(w, err)
 		return
