@@ -214,6 +214,9 @@ func restore(d diskRoom) (*liveRoom, error) {
 			return nil, errors.New("invalid journal ordering or actor")
 		}
 		if err := r.apply(entry); err != nil {
+			if i == len(d.Entries)-1 {
+				return nil, err
+			}
 			return nil, fmt.Errorf("journal entry %d: %w", entry.Number, err)
 		}
 		applied[key] = true
@@ -318,7 +321,11 @@ func (r *liveRoom) seats() []Seat {
 	var out []Seat
 	if r.disk.Event != nil {
 		for _, t := range r.disk.Event.Teams {
-			out = append(out, Seat{ID: t.ID, Name: t.Name, Code: t.Code})
+			role := ""
+			if t.AuctionParticipation == "withdrawn" {
+				role = "Withdrawn"
+			}
+			out = append(out, Seat{ID: t.ID, Name: t.Name, Code: t.Code, Role: role})
 		}
 	} else {
 		for _, t := range r.disk.Pack.Teams {
@@ -326,6 +333,9 @@ func (r *liveRoom) seats() []Seat {
 		}
 	}
 	for i, seat := range out {
+		if seat.Role != "" {
+			continue
+		}
 		out[i].Role = "Bot"
 		if r.owners[seat.ID] != "" {
 			out[i].Role = "Human"
@@ -372,6 +382,9 @@ func (r *liveRoom) apply(e Entry) error {
 		for _, seat := range r.seats() {
 			if seat.ID != e.Claim {
 				continue
+			}
+			if seat.Role == "Withdrawn" {
+				return errors.New("franchise withdrew from this auction")
 			}
 			if r.owners[e.Claim] != "" {
 				return ErrClaimed
