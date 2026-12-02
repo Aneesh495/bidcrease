@@ -87,17 +87,19 @@ STANDARD = "CSK DD KKR KXIP MI RCB RR SRH"
 MODERN = "CSK DC-modern KKR PBKS MI RCB RR SRH"
 IDENTITY_SOURCES = {
     2011: "2011-record", 2012: "2012-rules", 2013: "2013-retain",
-    2014: "2014-retain", 2015: "2015-report", 2016: "2016-notice", 2017: "2017-notice",
+    2014: "2014-retain", 2015: "2015-retain", 2016: "2016-notice", 2017: "2017-notice",
     2018: "2018-results", 2019: "2019-retain", 2020: "2020-retain",
     2021: "2021-list", 2022: "archive-2022",
 }
-VERIFIED = {2012, 2013, 2014, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027}
+VERIFIED = {2012, 2013, 2014, 2015, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027}
 CLASSIFICATION = {
     2008: ("inaugural", "2017-notice"),
     2011: ("mega", "2011-retain"),
     2012: ("mini", "2012-rules"),
     2013: ("mini", "2013-retain"),
     2014: ("mega", "2014-rules"),
+    2015: ("mini", "2015-retain"),
+    2016: ("mini", "2016-retain"),
     2017: ("mini", "2017-notice"),
     2018: ("mega", "2018-rules"),
     2019: ("mini", "2019-retain"),
@@ -118,26 +120,27 @@ DETAIL = {
     2012: ("2012-02-04", "", "Bengaluru", "USD", ["2012-rules","2012-list","2012-results","2012-sahara","2012-agreement","2012-report"]),
     2013: ("2013-02-03", "", "Chennai", "USD", ["2013-record","2013-report","2013-retain"]),
     2014: ("2014-02-12", "2014-02-13", "Bengaluru", "INR", ["2014-rules","2014-retain","2014-results","2014-pool"]),
-    2015: ("2015-02-16", "", "Bengaluru", "INR", ["2015-notice","2015-report"]),
-    2016: ("2016-02-06", "", "Bengaluru", "INR", ["2016-notice"]),
+    2015: ("2015-02-16", "", "Bengaluru", "INR", ["2015-notice","2015-report","2015-retain"]),
+    2016: ("2016-02-06", "", "Bengaluru", "INR", ["2016-notice","2016-retain"]),
     2017: ("2017-02-20", "", "Bengaluru", "INR", ["2017-notice","2017-pool"]),
     2018: ("2018-01-27", "2018-01-28", "Bengaluru", "INR", ["2018-rules","2018-notice","2018-results","2018-retain"]),
     2019: ("2018-12-18", "", "Jaipur", "INR", ["2019-notice","2019-retain","2019-pool"]),
     2020: ("2019-12-19", "", "Kolkata", "INR", ["2020-notice","2020-retain","2020-list","2020-squadpdf"]),
     2021: ("2021-02-18", "", "Chennai", "INR", ["2021-list","2021-rename","2021-retain","2021-squadpdf"]),
     2022: ("2022-02-12", "2022-02-13", "Bengaluru", "INR", ["2022-list","2022-retain","2022-entrants","2022-register","gujarat-brand"]),
-    2023: ("2022-12-23", "", "Kochi", "INR", ["2023-retain"]),
+    2023: ("2022-12-23", "", "Kochi", "INR", ["2023-retain","2023-list"]),
     2024: ("2023-12-19", "", "Dubai", "INR", ["2024-retain"]),
     2025: ("2024-11-24", "2024-11-25", "Jeddah", "INR", ["2025-retain","2025-rules","2025-dates","2025-pool"]),
     2026: ("2025-12-16", "", "Abu Dhabi", "INR", ["2026-retain","2026-list","2026-pool"]),
     2027: ("2026-12-16", "", "Goa", "INR", ["2027-retain","2027-register"]),
 }
 PUBLICATION_DATES = {
+    "2015-retain":"2014-12-15", "2016-retain":"2015-12-31",
     "2018-retain":"2018-01-04", "2019-retain":"2018-11-15",
     "2012-rules":"2011-12-11", "2012-list":"2012-01-30", "2012-results":"2012-02-29",
     "2021-retain":"2021-01-20", "2021-list":"2021-02-11", "2021-rename":"2021-02-17", "2022-list":"2022-02-01",
     "2022-entrants":"2021-10-25", "2022-retain":"2021-11-30", "2022-register":"2022-01-22",
-    "2023-retain":"2022-11-15", "2024-retain":"2023-11-27", "gujarat-brand":"2022-02-09",
+    "2023-retain":"2022-11-15", "2023-list":"2022-12-13", "2024-retain":"2023-11-27", "gujarat-brand":"2022-02-09",
     "2025-retain":"2024-11-01", "2025-dates":"2024-11-15", "2026-retain":"2025-11-15",
     "2027-retain":"2026-11-18", "2027-register":"2026-11-25",
 }
@@ -391,14 +394,62 @@ def html_shortlist(year, raw, source):
     return players
 
 
+def retain_2015(evt, raw):
+    teams={t["code"]:t for t in evt["teams"]}
+    content=raw.split("<script>self.__next_f")[0]
+    article=next(text for text in re.findall(r"<p(?:\s[^>]*)?>.*?</p>",content,re.S) if "(Retained Players)" in text)
+    words=unescape(" ".join(re.sub(r"<[^>]+>"," ",article).split()))
+    marker=re.compile(r"\b([A-Z]+) \((Retained|Released) Players\):")
+    spans=list(marker.finditer(words))
+    for i,start in enumerate(spans):
+        code,state=start.groups()
+        end=spans[i+1].start() if i+1<len(spans) else words.index("Sanjay Patel",start.end())
+        values=words[start.end():end].strip(" .")
+        people=[dict(name=name.strip(),source="2015-retain") for name in values.split(",") if name.strip()]
+        teams[code]["contracts" if state=="Retained" else "released"]=people
+    if len(spans)!=16 or sum(len(t["contracts"]) for t in teams.values())!=128:
+        raise ValueError("2015 retained and released sections differ from the BCCI notice")
+
+
+def retain_2016(evt, raw):
+    by_code={t["code"]:t for t in evt["teams"]}
+    by_code.update({"TEAM PUNE":by_code["RPS"],"TEAM RAJKOT":by_code["GL"]})
+    by_name={t["name"]:t for t in evt["teams"]}
+    by_name.update({"Team Pune":by_code["RPS"],"Team Rajkot":by_code["GL"]})
+    published={}
+    columns=[]
+    for row in table(raw):
+        if len(row)==7 and row[0] in by_code:
+            code,spent,purse,_,_,size,overseas=row
+            team=by_code[code]
+            ledger(team,"2016-retain",660_000_000,int(spent.replace(",","")),int(purse.replace(",","")))
+            published[team["id"]]=(int(size),int(overseas))
+        elif len(row)==2 and all(name in by_name for name in row):
+            columns=[by_name[name] for name in row]
+            for team in columns:
+                team["contracts"]=[]
+        elif len(row)==4:
+            for i,team in enumerate(columns):
+                name,classification=row[2*i:2*i+2]
+                if classification in ("Indian","Overseas"):
+                    team["contracts"].append(dict(name=name,overseas=classification=="Overseas",source="2016-retain"))
+    for team in evt["teams"]:
+        players=team["contracts"]
+        if (len(players),sum(p["overseas"] for p in players))!=published[team["id"]]:
+            raise ValueError(f"2016 {team['code']} published squad totals differ")
+    by_code["RPS"]["aliases"]=["Team Pune"]
+    by_code["GL"]["aliases"]=["Team Rajkot"]
+
+
 PDF_SHORTLISTS = {
     2020:("2020-poolpdf",332), 2021:("2021-poolpdf",292), 2022:("2022-pool-cdn",590),
-    2024:("2024-poolpdf",333), 2025:("2025-pool-cdn",577), 2026:("2026-pool-cdn",369),
+    2023:("2023-poolpdf",405), 2024:("2024-poolpdf",333), 2025:("2025-pool-cdn",577), 2026:("2026-pool-cdn",369),
 }
 PDF_TITLES = {
     "2020-poolpdf":"VIVO IPL 2020 player auction shortlist and sets",
     "2021-poolpdf":"VIVO IPL 2021 player auction shortlist and sets",
     "2022-pool-cdn":"TATA IPL 2022 player auction shortlist and sets",
+    "2023-poolpdf":"TATA IPL 2023 player auction shortlist and sets",
     "2024-poolpdf":"TATA IPL 2024 player auction shortlist and sets",
     "2025-pool-cdn":"TATA IPL 2025 player auction shortlist and RTM",
     "2026-pool-cdn":"TATA IPL 2026 player auction shortlist and sets",
@@ -407,7 +458,7 @@ PDF_TITLES = {
 }
 
 POOL_COUNTRIES = {
-    "Afghanistan","Australia","Bangladesh","England","India","Ireland","Malaysia","Namibia","Nepal","Netherland",
+    "Afghanistan","Australia","Bangladesh","England","India","Ireland","Malaysia","Namibia","Nepal","Netherland","Netherlands",
     "New Zealand","Scotland","South Africa","Sri Lanka","UAE","United States of America","USA","West Indies","Zimbabwe",
 }
 
@@ -545,6 +596,10 @@ def normalize(folder, observed):
             gaps.append("The franchise retrospective and independent auction accounts give different February dates. No exact date is displayed.")
         if year == 2013:
             gaps.append("The October initial squads precede the transfer window. The archive shows that dated snapshot.")
+        if year == 2015:
+            gaps.append("The December club lists include 128 names. The notice reports 123 retentions and five trades.")
+        if year == 2016:
+            gaps.append("The December roster names the new entrants Team Pune and Team Rajkot. Those aliases are attached to the auction franchise records.")
         if year == 2019:
             gaps.append("The detailed published list contains 351 rows. The summary announcement gives 346; the archive displays the detailed list.")
         if year==2012:
@@ -561,7 +616,7 @@ def normalize(folder, observed):
         event=dict(id=f"ipl-{year}",season=year,date=date,endDate=end,venue=venue,currency=currency,
                    auction_type=kind,is_mega_auction=None if kind=="unverified" else kind=="mega",
                    classification=classification,status="scheduled" if year==2027 else "blocked" if year in VERIFIED else "unverified",
-                   revision="2026-12-02-r2" if year in {2011,2012,2013,2014,2017,2018,2019,2020,2021,2022,2024,2025,2026,2027} else "2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
+                   revision="2026-12-02-r2" if year in {2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027} else "2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
                    sourceIds=list(dict.fromkeys(source_ids)),gaps=gaps)
         if year in (2020,2021,2023,2024,2025,2026,2027):
             key={2021:"2021-list",2027:"2027-register"}.get(year,f"{year}-retain")
@@ -572,6 +627,10 @@ def normalize(folder, observed):
         if year in (2020,2021):
             key=f"{year}-squadpdf"
             pdf_squads(event,pdf(key),key)
+        if year==2015:
+            retain_2015(event,page("2015-retain"))
+        if year==2016:
+            retain_2016(event,page("2016-retain"))
         if year==2014:
             retain_2014(event,page("2014-retain"))
         if year==2018:

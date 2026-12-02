@@ -104,6 +104,25 @@ def audit(path):
             require({t["code"]:t["name"] for t in e["teams"]} == TEAMS_2012, "2012 franchise identities differ")
             require(teams["PWI"]["purse"] == 1_600_000 and teams["PWI"]["auctionParticipation"] == "withdrawn", "2012 Pune withdrawal or allocation missing")
             require(all(t["purse"]==2_000_000 for code,t in teams.items() if code!="PWI"), "2012 general purse differs")
+        if year in (2011,2013,2016,2017,2018):
+            club_sets={
+                2011:{"chennai","deccan","delhi","kolkata","kochi","mumbai","pune-warriors","punjab","rajasthan","bengaluru"},
+                2013:{"chennai","delhi","kolkata","mumbai","pune-warriors","punjab","rajasthan","bengaluru","sunrisers"},
+                2016:{"delhi","gujarat-lions","kolkata","mumbai","punjab","rising-pune","bengaluru","sunrisers"},
+                2017:{"delhi","gujarat-lions","kolkata","mumbai","punjab","rising-pune","bengaluru","sunrisers"},
+                2018:{"chennai","delhi","kolkata","mumbai","punjab","rajasthan","bengaluru","sunrisers"},
+            }
+            require(ids==club_sets[year],f"{year} franchise membership differs from the published roster")
+        if year==2015:
+            require(sum(len(t["contracts"]) for t in teams.values())==128 and
+                    sum(len(t["released"]) for t in teams.values())==54,
+                    "2015 retained and released lists differ from published rows")
+        if year==2016:
+            require(sum(len(t["contracts"]) for t in teams.values())==100 and
+                    sum(p["overseas"] for t in teams.values() for p in t["contracts"])==36,
+                    "2016 snapshot squad totals differ")
+            require(teams["RPS"]["purse"]==teams["GL"]["purse"]==270_000_000,
+                    "2016 Pune or Rajkot balance differs")
         if year in (2020,2021,2022):
             require(codes == ({"CSK","DC","KKR","MI","RR","RCB","SRH"} |
                 ({"KXIP"} if year==2020 else {"PBKS"}) | ({"GT","LSG"} if year==2022 else set())), f"{year} franchise universe differs")
@@ -135,6 +154,7 @@ def audit(path):
             2017:(351,"Faiz Fazal",3_000_000),2018:(578,"Ravichandran Ashwin",20_000_000),
             2019:(351,"Martin Guptill",10_000_000),2020:(332,"Aaron Finch",10_000_000),
             2021:(292,"Aaron Finch",10_000_000),2022:(590,"R. Ashwin",20_000_000),
+            2023:(405,"Mayank Agarwal",10_000_000),
             2024:(333,"Harry Brook",20_000_000),2025:(577,"Jos Buttler",20_000_000),
             2026:(369,"Devon Conway",20_000_000),
         }
@@ -474,8 +494,9 @@ def main():
         else:
             print(f"Audited {len(events)} editions and {sum(len(e.get('results',[])) for e in events)} published sales")
     elif args.mode=="study":
-        audit(args.catalog)
-        print(json.dumps(study_journal(read(args.file),read(args.catalog)),ensure_ascii=False))
+        trusted=read(args.catalog)
+        require(trusted["schema"]==1,"unsupported trusted catalog")
+        print(json.dumps(study_journal(read(args.file),trusted),ensure_ascii=False))
     elif args.mode=="replay":
         print(json.dumps(replay(args.file),ensure_ascii=False))
     elif args.mode=="controls":

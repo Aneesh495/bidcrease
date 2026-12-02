@@ -61,6 +61,7 @@ type Team struct {
 	RTMExcludesCappedIndian bool       `json:"rtmExcludesCappedIndian,omitempty"`
 	Ledger                  []Ledger   `json:"ledger,omitempty"`
 	Contracts               []Contract `json:"contracts,omitempty"`
+	Released                []Contract `json:"released,omitempty"`
 }
 
 type Result struct {
@@ -237,9 +238,11 @@ func (e Event) validate(sources map[string]bool) error {
 		if (t.RTMSlots != nil && (*t.RTMSlots < 0 || *t.RTMSlots > 6 || !attached[t.RTMSource])) || (t.RTMExcludesCappedIndian && t.RTMSlots == nil) {
 			return fmt.Errorf("invalid sourced RTM allowance in %q", t.ID)
 		}
-		for _, contract := range t.Contracts {
-			if contract.Name == "" || !attached[contract.Source] || (contract.Fee != nil && (*contract.Fee < 0 || *contract.Fee > MaxMoney)) {
-				return fmt.Errorf("invalid sourced contract in %q", t.ID)
+		for _, records := range [][]Contract{t.Contracts, t.Released} {
+			for _, contract := range records {
+				if contract.Name == "" || !attached[contract.Source] || (contract.Fee != nil && (*contract.Fee < 0 || *contract.Fee > MaxMoney)) {
+					return fmt.Errorf("invalid sourced contract in %q", t.ID)
+				}
 			}
 		}
 		teams[t.ID], codes[t.Code] = true, true
