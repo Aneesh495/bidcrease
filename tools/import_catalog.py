@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import subprocess
 
 
 class Rows(HTMLParser):
@@ -122,8 +123,8 @@ DETAIL = {
     2017: ("2017-02-20", "", "Bengaluru", "INR", ["2017-notice","2017-pool"]),
     2018: ("2018-01-27", "2018-01-28", "Bengaluru", "INR", ["2018-rules","2018-notice","2018-results","2018-retain"]),
     2019: ("2018-12-18", "", "Jaipur", "INR", ["2019-notice","2019-retain","2019-pool"]),
-    2020: ("2019-12-19", "", "Kolkata", "INR", ["2020-notice","2020-retain"]),
-    2021: ("2021-02-18", "", "Chennai", "INR", ["2021-list","2021-rename","2021-retain"]),
+    2020: ("2019-12-19", "", "Kolkata", "INR", ["2020-notice","2020-retain","2020-list","2020-squadpdf"]),
+    2021: ("2021-02-18", "", "Chennai", "INR", ["2021-list","2021-rename","2021-retain","2021-squadpdf"]),
     2022: ("2022-02-12", "2022-02-13", "Bengaluru", "INR", ["2022-list","2022-retain","2022-entrants","2022-register","gujarat-brand"]),
     2023: ("2022-12-23", "", "Kochi", "INR", ["2023-retain"]),
     2024: ("2023-12-19", "", "Dubai", "INR", ["2024-retain"]),
@@ -390,20 +391,117 @@ def html_shortlist(year, raw, source):
     return players
 
 
+PDF_SHORTLISTS = {
+    2020:("2020-poolpdf",332), 2021:("2021-poolpdf",292), 2022:("2022-pool-cdn",590),
+    2024:("2024-poolpdf",333), 2025:("2025-pool-cdn",577), 2026:("2026-pool-cdn",369),
+}
+PDF_TITLES = {
+    "2020-poolpdf":"VIVO IPL 2020 player auction shortlist and sets",
+    "2021-poolpdf":"VIVO IPL 2021 player auction shortlist and sets",
+    "2022-pool-cdn":"TATA IPL 2022 player auction shortlist and sets",
+    "2024-poolpdf":"TATA IPL 2024 player auction shortlist and sets",
+    "2025-pool-cdn":"TATA IPL 2025 player auction shortlist and RTM",
+    "2026-pool-cdn":"TATA IPL 2026 player auction shortlist and sets",
+    "2020-squadpdf":"VIVO IPL 2020 pre-season squad composition",
+    "2021-squadpdf":"VIVO IPL 2021 pre-season squad composition",
+}
+
+POOL_COUNTRIES = {
+    "Afghanistan","Australia","Bangladesh","England","India","Ireland","Malaysia","Namibia","Nepal","Netherland",
+    "New Zealand","Scotland","South Africa","Sri Lanka","UAE","United States of America","USA","West Indies","Zimbabwe",
+}
+
+
+def pdf_shortlist(year, layout, source, count):
+    players = []
+    for line in layout.splitlines():
+        if not re.match(r"^\s*\d+\s+\d+\s+\w+\b",line):
+            continue
+        fields = re.split(r"\s{2,}",line.strip())
+        number, _, set_ = fields[:3]
+        country_field = next(((i,country) for i in (4,5) for country in POOL_COUNTRIES
+                              if fields[i]==country or fields[i].endswith(" "+country)),None)
+        role = re.search(r"\d{2}/\d{2}/(?:\d{4}|\d{2})\s+\d{1,2}\s+(.*?)(?=\s{2,}|\s+(?:LHB|RHB)\b)",line)
+        category = re.search(r"\b(Capped|Uncapped|Associate)\s+(\d+)\b",line,re.I)
+        if country_field is None or role is None or category is None:
+            raise ValueError(f"unreadable {year} shortlist row {number}")
+        country_index,country = country_field
+        name = " ".join(fields[3:country_index]+[fields[country_index][:-len(country)].strip()]).strip()
+        player = dict(id="list-"+number,number=int(number),set=set_,name=name,
+                      country="Netherlands" if country=="Netherland" else country,role=role[1].replace("‐","-"),category=category[1].title(),
+                      reserve=int(category[2])*100_000,source=source)
+        if year == 2025:
+            rtm = line[category.end():].strip()
+            if rtm:
+                player["rtmCode"] = rtm
+        players.append(player)
+    if len(players) != count or {p["number"] for p in players} != set(range(1,count+1)):
+        raise ValueError(f"{year} PDF does not contain every published serial number exactly once")
+    return players
+
+
+def pdf_squads(evt, layout, source):
+    year = evt["season"]
+    lines = layout.splitlines()
+    start = next(i for i,line in enumerate(lines) if line.count("Salary")==8)+1
+    stop = next(i for i,line in enumerate(lines) if line.count("No of Players")==8)
+    if year == 2020:
+        cuts = [0,33,64,96,129,162,194,226,None]
+    else:
+        cuts = [0,34,70,104,141,177,213,249,None]
+    team_by_id = {t["id"]:t for t in evt["teams"]}
+    columns = ["chennai","delhi","punjab","kolkata","mumbai","rajasthan","bengaluru","sunrisers"]
+    fields = ("No of Players","No of Overseas Players","Total money spent","Salary cap available")
+    summary = [re.findall(r"\d+(?:\.\d+)?",next(line for line in lines if line.count(field)==8))
+               for field in fields]
+    for i, (left,right) in enumerate(zip(cuts,cuts[1:])):
+        team = team_by_id[columns[i]]
+        players = []
+        for line in lines[start:stop]:
+            cell = line[left:right].strip()
+            if not cell:
+                continue
+            match = re.fullmatch(r"(.+?)\s+(\d+(?:\.\d+)?)",cell)
+            if match is None:
+                raise ValueError(f"unreadable {year} {team['code']} squad cell")
+            name,fee = match.groups()
+            overseas = name.startswith("*")
+            traded = name.endswith("(T)")
+            player = dict(name=name.lstrip("* ").removesuffix("(T)").strip(),overseas=overseas,
+                          fee=int(Decimal(fee)*100_000),source=source)
+            if traded:
+                player["traded"] = True
+            players.append(player)
+        count,overseas = (int(row[i]) for row in summary[:2])
+        spent,purse = (int(Decimal(row[i])*100_000) for row in summary[2:])
+        if len(players)!=count or sum(p["overseas"] for p in players)!=overseas or sum(p["fee"] for p in players)!=spent:
+            raise ValueError(f"{year} {team['code']} squad totals differ")
+        if spent+purse != crore(85) or (year==2020 and team["purse"]!=purse):
+            raise ValueError(f"{year} {team['code']} PDF purse differs")
+        team["contracts"] = players
+
+
 def normalize(folder, observed):
     manifest=json.loads((folder/"manifest.json").read_text())
-    def page(key):
-        body=(folder/(key+".html")).read_bytes()
+    def source_bytes(key, extension):
+        body=(folder/(key+extension)).read_bytes()
         receipt=manifest[key]
         if len(body)!=receipt.get("bytes") or sha256(body).hexdigest()!=receipt.get("sha256"):
             raise ValueError(f"frozen source bytes differ from receipt: {key}")
-        return body.decode()
+        return body
+
+    def page(key):
+        return source_bytes(key,".html").decode()
+
+    def pdf(key):
+        return subprocess.run(["pdftotext","-layout","-nopgbrk","-","-"],input=source_bytes(key,".pdf"),
+                              capture_output=True,check=True).stdout.decode()
 
     sources={}
     for key,row in manifest.items():
         if key.startswith(("archive-","results-")) and "sha256" not in row:
             continue
-        source=dict(id=key,title=key.replace("-"," ").title(),url=row["url"],observed=observed)
+        source=dict(id=key,title=PDF_TITLES.get(key,key.replace("-"," ").title()),url=row["url"],observed=observed)
         if "sha256" in row:
             source["sha256"]=row["sha256"]
         if key in PUBLICATION_DATES:
@@ -416,6 +514,8 @@ def normalize(folder, observed):
 
     events=[]
     for year,(date,end,venue,currency,source_ids) in DETAIL.items():
+        if year in PDF_SHORTLISTS:
+            source_ids = source_ids + [PDF_SHORTLISTS[year][0]]
         identity = IDENTITY_SOURCES.get(year, f"archive-{year}" if year>=2023 else "")
         kind, reference = CLASSIFICATION.get(year,("unverified",""))
         classification = {
@@ -452,20 +552,26 @@ def normalize(folder, observed):
         if year==2021:
             gaps.append("Listed contracts come from the January 20 retention snapshot. The February 11 shortlist has later aggregate amounts and slots.")
         if year==2025:
+            gaps.append("The November 19 shortlist PDF contains 577 rows; the November 15 announcement reported 574.")
             gaps.append("The archive page's machine-readable date conflicts with the contemporaneous November 2024 notice; the catalog uses the notice.")
+        if year==2026:
+            gaps.append("The linked IPL shortlist PDF contains 369 rows; the announcement reported 350.")
         if year==2027:
             gaps.append("The shortlist was scheduled for December 4. The November 25 registration notice updates Mumbai’s available purse to INR 30.25 crore from the November 18 retention snapshot.")
         event=dict(id=f"ipl-{year}",season=year,date=date,endDate=end,venue=venue,currency=currency,
                    auction_type=kind,is_mega_auction=None if kind=="unverified" else kind=="mega",
                    classification=classification,status="scheduled" if year==2027 else "blocked" if year in VERIFIED else "unverified",
-                   revision="2026-12-02-r2" if year in {2011,2012,2013,2014,2017,2018,2019,2025,2027} else "2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
+                   revision="2026-12-02-r2" if year in {2011,2012,2013,2014,2017,2018,2019,2020,2021,2022,2024,2025,2026,2027} else "2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
                    sourceIds=list(dict.fromkeys(source_ids)),gaps=gaps)
         if year in (2020,2021,2023,2024,2025,2026,2027):
             key={2021:"2021-list",2027:"2027-register"}.get(year,f"{year}-retain")
             apply_table(event,page(key),key)
-        if year in (2020,2021,2023,2024,2025,2026,2027):
+        if year in (2023,2024,2025,2026,2027):
             key=f"{year}-retain"
             retained(event,page(key),key)
+        if year in (2020,2021):
+            key=f"{year}-squadpdf"
+            pdf_squads(event,pdf(key),key)
         if year==2014:
             retain_2014(event,page("2014-retain"))
         if year==2018:
@@ -540,8 +646,10 @@ def normalize(folder, observed):
             event.update(results=[dict(player=r["displayName"],team=teams_by_code[r["soldTeam"]["shortName"]],
                                        amount=crore(r["winningBid"]),source=key) for r in sold],
                          resultCoverage="Published sold-player list")
-        if year in (2021,2022,2025,2026):
-            event["poolSize"]={2021:292,2022:590,2025:574,2026:350}[year]
+        if year in PDF_SHORTLISTS:
+            key,count = PDF_SHORTLISTS[year]
+            event["shortlist"] = pdf_shortlist(year,pdf(key),key,count)
+            event["poolSize"] = count
         events.append(event)
     used={key for e in events for key in e["sourceIds"]}
     return dict(schema=1,asOf=observed,events=events,sources=[sources[key] for key in sorted(used)])
