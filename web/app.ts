@@ -173,12 +173,12 @@ function teamFacts(e: Edition, t: Team): HTMLElement {
   return result;
 }
 
-function franchises(e: Edition): HTMLElement {
+function franchises(e: Edition, rerender = renderArchive): HTMLElement {
   const {frame,body} = table(["Franchise","Starting purse","Slots","Overseas slots"],[1,2,3]);
   for (const t of e.teams) {
     const toggle = button("", () => {
       expanded = expanded===t.id ? "" : t.id;
-      renderArchive();
+      rerender();
       document.querySelector<HTMLButtonElement>('[data-team="'+t.id+'"]')?.focus();
     }, "team-toggle");
     toggle.append(el("span","team-code",t.code),el("span","",t.name));
@@ -204,7 +204,7 @@ function results(e: Edition): HTMLElement {
   input.id="result-filter";
   function refresh() {
     const q = input.value.trim().toLocaleLowerCase();
-    const rows = (e.results ?? []).toSorted((a,b)=>b.amount-a.amount).filter(r => {
+    const rows = [...(e.results ?? [])].sort((a,b)=>b.amount-a.amount).filter(r => {
       const t = e.teams.find(t => t.id===r.team);
       return (r.player+" "+t?.name+" "+t?.code).toLocaleLowerCase().includes(q);
     });
@@ -254,7 +254,7 @@ function details(e: Edition): HTMLElement {
 
 function renderArchive(): void {
   if (!catalog) return;
-  const sorted=catalog.events.toSorted((a,b)=>b.season-a.season);
+  const sorted=[...catalog.events].sort((a,b)=>b.season-a.season);
   const latest=sorted.find(e=>e.status!=="scheduled");
   const current=sorted.find(e=>e.season===selected) ?? latest;
   if (!current) return;
@@ -262,7 +262,12 @@ function renderArchive(): void {
   const hero=el("section","hero",el("div","hero-copy",el("span","eyebrow","Player auctions since 2008"),
     el("h1","","IPL auction",el("br"),"archive."),
     el("p","","Explore the franchises, starting purses and published results behind each edition.")));
+  const previous = main.querySelector<HTMLElement>(".editions");
+  const scrollTop = previous?.scrollTop ?? 0;
+  const scrollLeft = previous?.scrollLeft ?? 0;
   main.replaceChildren(el("div","shell",hero,el("div","workspace",editionList(sorted),details(current))));
+  const editions = main.querySelector<HTMLElement>(".editions");
+  editions?.scrollTo(scrollLeft,scrollTop);
   archiveNav();
 }
 
@@ -386,7 +391,7 @@ function renderRoom(): void {
   if (r.event) {
     const text=el("section","panel",el("h3","","Edition records"));
     text.append(el("p","note room-help","Strict bidding is unavailable for this edition. Select a franchise to inspect this pinned snapshot."),
-      franchises(r.event),el("p","note","Snapshot "+r.pin.slice(0,16)));
+      franchises(r.event,renderRoom),el("p","note","Snapshot "+r.pin.slice(0,16)));
     left.append(text);
   } else left.append(engineState(r));
   section.append(el("div","room-grid",left,seatsPanel(r)));
