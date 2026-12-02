@@ -1,0 +1,9 @@
+.agent-local/
+.cache/
+.build/
+runtime/
+evidence/runs/
+web/app.js
+__pycache__/
+*.pyc
+.DS_Store
