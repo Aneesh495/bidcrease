@@ -28,12 +28,12 @@ jobs:
       - run: make test stress release
       - run: make playtest
       - run: make arena && python3 tools/verify_arena.py .build/diagnostics
+      - name: Stage the public preview artifacts
+        run: |
+          python3 tools/capture_preview.py .build/playtest .build/diagnostics hosted-artifacts/checks
+          cp .build/bidcrease-preview-*.zip hosted-artifacts/
       - uses: actions/upload-artifact@v4
         with:
           name: preview-checks
-          path: |
-            .build/bidcrease-preview-*.zip
-            .build/playtest/*.png
-            .build/playtest/browser-observations.json
-            .build/diagnostics/*.json
+          path: hosted-artifacts/
           if-no-files-found: error
