@@ -106,7 +106,7 @@ CLASSIFICATION = {
 }
 DETAIL = {
     2008: ("2008-02-20", "", "Mumbai", "USD", ["2017-notice","opening-auctions"]),
-    2009: ("2009-02-06", "", "Goa", "USD", ["inaugural-report","opening-auctions"]),
+    2009: ("", "", "Goa", "USD", ["inaugural-report","opening-auctions"]),
     2010: ("2010-01-19", "", "Mumbai", "USD", ["inaugural-report","opening-auctions"]),
     2011: ("2011-01-08", "2011-01-09", "Bengaluru", "USD", ["2011-record","2011-retain"]),
     2012: ("2012-02-04", "", "Bengaluru", "USD", ["2012-rules","2012-list","2012-results","2012-sahara","2012-agreement","2012-report"]),
@@ -145,7 +145,7 @@ def franchise_codes(year):
     if year == 2013:
         return STANDARD + " PWI"
     if year in (2016, 2017):
-        return "DD GL KKR KXIP MI RCB SRH " + ("RPS-2016" if year == 2016 else "RPS")
+        return "DD GL KKR KXIP MI RCB SRH RPS-2016"
     if year < 2019:
         return STANDARD
     if year < 2021:
@@ -326,6 +326,8 @@ def normalize(folder, observed):
             source_ids=source_ids+[reference]
         if identity:
             source_ids=source_ids+[identity]
+        if year==2009:
+            gaps.append("The franchise retrospective and independent auction accounts give different February dates. No exact date is displayed.")
         if year==2012:
             gaps.append("Pune is a documented season franchise, but withdrew before bidding; its season seat does not prove nine active bidders. Pune's separate published allocation was USD 1.6 million.")
         if year==2021:
@@ -393,6 +395,15 @@ def normalize(folder, observed):
                 if len(r)==7 and r[0].isdigit():
                     sales.append(dict(player=r[1],team=code_map[r[6]]["id"],amount=int(r[5].replace(",","")),source="2012-results"))
             event.update(results=sales,resultCoverage="Published round-up table")
+            event["shortlist"]=[dict(id="list-"+r[0],number=int(r[0]),name=" ".join(r[1:3]).strip(),
+                country=r[3],role=r[4],reserve=int(r[6].replace(",",""))*1_000,source="2012-list")
+                for r in table(page("2012-list")) if len(r)==7 and r[0].isdigit()]
+            event["poolSize"]=len(event["shortlist"])
+        if year==2018:
+            event["shortlist"]=[dict(id="list-"+r[0],number=int(r[0]),set=r[2],name=" ".join(r[3:5]).strip(),
+                country=r[5],role=r[6],category=r[8],reserve=int(r[9].replace(",",""))*100_000,source="2018-notice")
+                for r in table(page("2018-notice")) if len(r)==10 and r[0].isdigit()]
+            event["poolSize"]=len(event["shortlist"])
         if 2021<=year<=2026:
             key=f"results-{year}"
             teams_by_code={t["code"]:t["id"] for t in teams}
