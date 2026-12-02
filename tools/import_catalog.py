@@ -1,0 +1,418 @@
+"""Normalize reviewed factual fields from frozen IPL pages into the public archive."""
+import argparse
+from decimal import Decimal
+from html import unescape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+
+
+class Rows(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self.row = None
+        self.cell = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.row = []
+        if tag in ("th", "td") and self.row is not None:
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("th", "td") and self.cell is not None:
+            self.row.append(" ".join(" ".join(self.cell).split()))
+            self.cell = None
+        if tag == "tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row = None
+
+
+def table(page):
+    parser = Rows()
+    parser.feed(page)
+    return parser.rows
+
+
+def hydration(page, key):
+    marker = json.dumps(key) + ":"
+    decoder = json.JSONDecoder(parse_float=Decimal)
+    for match in re.finditer(r"self\.__next_f\.push\((\[.*?\])\)</script>", page):
+        packet = json.loads(match[1])
+        if len(packet) < 2 or not isinstance(packet[1], str) or marker not in packet[1]:
+            continue
+        offset = packet[1].index(marker) + len(marker)
+        return decoder.raw_decode(packet[1][offset:])[0]
+    raise ValueError(f"missing field {key}")
+
+
+def crore(value):
+    money = Decimal(str(value).replace(",", "").replace(" cr", "")) * 10_000_000
+    if money != money.to_integral_value():
+        raise ValueError("fractional rupee")
+    return int(money)
+
+
+TEAMS = {
+    "CSK": ("chennai", "Chennai Super Kings"),
+    "DD": ("delhi", "Delhi Daredevils"),
+    "DC": ("deccan", "Deccan Chargers"),
+    "DC-modern": ("delhi", "Delhi Capitals"),
+    "GL": ("gujarat-lions", "Gujarat Lions"),
+    "GT": ("gujarat-titans", "Gujarat Titans"),
+    "KKR": ("kolkata", "Kolkata Knight Riders"),
+    "KTK": ("kochi", "Kochi Tuskers Kerala"),
+    "KXIP": ("punjab", "Kings XI Punjab"),
+    "LSG": ("lucknow", "Lucknow Super Giants"),
+    "MI": ("mumbai", "Mumbai Indians"),
+    "PBKS": ("punjab", "Punjab Kings"),
+    "PWI": ("pune-warriors", "Pune Warriors India"),
+    "RCB": ("bengaluru", "Royal Challengers Bangalore"),
+    "RCB-modern": ("bengaluru", "Royal Challengers Bengaluru"),
+    "RPS-2016": ("rising-pune", "Rising Pune Supergiants"),
+    "RPS": ("rising-pune", "Rising Pune Supergiant"),
+    "RR": ("rajasthan", "Rajasthan Royals"),
+    "SRH": ("sunrisers", "Sunrisers Hyderabad"),
+}
+EARLY = "CSK DD DC KKR KXIP MI RCB RR"
+STANDARD = "CSK DD KKR KXIP MI RCB RR SRH"
+MODERN = "CSK DC-modern KKR PBKS MI RCB RR SRH"
+IDENTITY_SOURCES = {
+    2011: "2011-record", 2012: "2012-rules", 2013: "2013-record",
+    2014: "2014-retain", 2015: "2015-report", 2016: "2016-notice", 2017: "2017-notice",
+    2019: "2019-notice", 2020: "2020-retain",
+    2021: "2021-list", 2022: "archive-2022",
+}
+VERIFIED = {2012, 2014, 2017, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027}
+CLASSIFICATION = {
+    2008: ("inaugural", "2017-notice"),
+    2011: ("mega", "2011-retain"),
+    2014: ("mega", "2014-rules"),
+    2018: ("mega", "2018-rules"),
+    2020: ("mini", "2020-retain"),
+    2021: ("mini", "2021-list"),
+    2022: ("mega", "2022-list"),
+    2023: ("mini", "archive-2023"),
+    2024: ("mini", "2024-retain"),
+    2025: ("mega", "2025-dates"),
+    2026: ("mini", "2026-retain"),
+    2027: ("mini", "2027-retain"),
+}
+DETAIL = {
+    2008: ("2008-02-20", "", "Mumbai", "USD", ["2017-notice","opening-auctions"]),
+    2009: ("2009-02-06", "", "Goa", "USD", ["inaugural-report","opening-auctions"]),
+    2010: ("2010-01-19", "", "Mumbai", "USD", ["inaugural-report","opening-auctions"]),
+    2011: ("2011-01-08", "2011-01-09", "Bengaluru", "USD", ["2011-record","2011-retain"]),
+    2012: ("2012-02-04", "", "Bengaluru", "USD", ["2012-rules","2012-list","2012-results","2012-sahara","2012-agreement","2012-report"]),
+    2013: ("2013-02-03", "", "Chennai", "USD", ["2013-record","2013-report"]),
+    2014: ("2014-02-12", "2014-02-13", "Bengaluru", "INR", ["2014-rules","2014-retain","2014-results"]),
+    2015: ("2015-02-16", "", "Bengaluru", "INR", ["2015-notice","2015-report"]),
+    2016: ("2016-02-06", "", "Bengaluru", "INR", ["2016-notice"]),
+    2017: ("2017-02-20", "", "Bengaluru", "INR", ["2017-notice"]),
+    2018: ("2018-01-27", "2018-01-28", "Bengaluru", "INR", ["2018-rules","2018-notice"]),
+    2019: ("2018-12-18", "", "Jaipur", "INR", ["2019-notice"]),
+    2020: ("2019-12-19", "", "Kolkata", "INR", ["2020-notice","2020-retain"]),
+    2021: ("2021-02-18", "", "Chennai", "INR", ["2021-list","2021-rename","2021-retain"]),
+    2022: ("2022-02-12", "2022-02-13", "Bengaluru", "INR", ["2022-list","2022-retain","2022-entrants","2022-register"]),
+    2023: ("2022-12-23", "", "Kochi", "INR", []),
+    2024: ("2023-12-19", "", "Dubai", "INR", ["2024-retain"]),
+    2025: ("2024-11-24", "2024-11-25", "Jeddah", "INR", ["2025-retain","2025-rules","2025-dates","2025-pool"]),
+    2026: ("2025-12-16", "", "Abu Dhabi", "INR", ["2026-retain","2026-list","2026-pool"]),
+    2027: ("2026-12-16", "", "Goa", "INR", ["2027-retain","2027-register"]),
+}
+PUBLICATION_DATES = {
+    "2012-rules":"2011-12-11", "2012-list":"2012-01-30", "2012-results":"2012-02-29",
+    "2021-retain":"2021-01-20", "2021-list":"2021-02-11", "2021-rename":"2021-02-17", "2022-list":"2022-02-01",
+    "2022-entrants":"2021-10-25", "2022-retain":"2021-11-30", "2022-register":"2022-01-22",
+    "2025-retain":"2024-11-01", "2025-dates":"2024-11-15", "2026-retain":"2025-11-15",
+    "2027-retain":"2026-11-18", "2027-register":"2026-11-25",
+}
+
+
+def franchise_codes(year):
+    if year <= 2010:
+        return EARLY
+    if year == 2011:
+        return EARLY + " KTK PWI"
+    if year == 2012:
+        return EARLY + " PWI"
+    if year == 2013:
+        return STANDARD + " PWI"
+    if year in (2016, 2017):
+        return "DD GL KKR KXIP MI RCB SRH " + ("RPS-2016" if year == 2016 else "RPS")
+    if year < 2019:
+        return STANDARD
+    if year < 2021:
+        return MODERN.replace("PBKS", "KXIP")
+    if year == 2021:
+        return MODERN
+    codes = MODERN + " GT LSG"
+    return codes if year <= 2024 else codes.replace("RCB", "RCB-modern")
+
+
+def team_records(year, source):
+    teams = []
+    for code in franchise_codes(year).split():
+        id_, name = TEAMS[code]
+        record = dict(id=id_, name=name, code=code.split("-")[0], source=source)
+        if code == "PBKS":
+            record.update(aliases=["Kings XI Punjab", "KXIP"], effective="2021-02-17")
+            if year == 2021:
+                record["source"] = "2021-rename"
+        if code == "DC-modern":
+            record.update(aliases=["Delhi Daredevils", "DD"], effective="2018-12-04")
+        if code == "RCB-modern":
+            record.update(aliases=["Royal Challengers Bangalore"], effective="2024-03-19")
+        if code == "GT" and year == 2022:
+            record["aliases"] = ["Team Ahmedabad"]
+        teams.append(record)
+    return teams
+
+
+def ledger(team, source, cap, debit, purse, slots=None, overseas=None, reason="Published aggregate commitments"):
+    if purse != cap - debit:
+        raise ValueError(f"purse disagreement for {team['name']}")
+    team["purse"] = purse
+    team["ledger"] = [
+        dict(amount=cap, source=source, reason="Applicable auction allocation"),
+        dict(amount=-debit, source=source, reason=reason),
+    ]
+    if slots is not None:
+        team["rosterSlots"], team["overseasSlots"] = int(slots), int(overseas)
+
+
+def apply_table(evt, raw, source):
+    teams = {t["code"]:t for t in evt["teams"]}
+    year = evt["season"]
+    if year == 2021:
+        teams["KXIP"] = teams["PBKS"]
+    caps = {2020:85, 2021:85, 2024:100, 2025:120, 2026:125, 2027:130}
+    seen = set()
+    for row in table(raw):
+        if not row or row[0] not in teams or len(row) not in (7, 9):
+            continue
+        code, size, foreign = row[:3]
+        debit, purse, slots, overseas = row[-4:]
+        team = teams[code]
+        if int(size)+int(slots)!=25 or int(foreign)+int(overseas)!=8:
+            raise ValueError(f"slot disagreement {year} {code}")
+        ledger(team,source,crore(caps[year]),crore(debit),crore(purse),slots,overseas)
+        seen.add(team["id"])
+    if len(seen) != len(evt["teams"]):
+        raise ValueError(f"incomplete table {year}: {seen}")
+
+
+def retained(evt, raw, source):
+    names = {t["name"]:t for t in evt["teams"]}
+    if evt["season"] == 2021:
+        names["Kings XI Punjab"] = names["Punjab Kings"]
+    paragraphs = re.findall(r"<p(?:\s[^>]*)?>.*?</p>",raw.split("<script>self.__next_f")[0],re.S)
+    current=None
+    for paragraph in paragraphs:
+        text = unescape(" ".join(re.sub(r"<[^>]+>"," ",paragraph).split()))
+        header, _, value = text.partition(":")
+        if header.strip() in names and "," in value:
+            current=names[header.strip()]
+            roster=value
+        elif text in names or re.sub(r" \(\w+\)$","",text) in names:
+            current=names[re.sub(r" \(\w+\)$","",text)]
+            continue
+        elif current and text.startswith("Retained Players:"):
+            roster=value
+        elif current and "Cap remaining:" in text and " players retained " in text:
+            tail=re.split(r"Cap remaining:\s*₹\s*[\d,.]+\s",text,maxsplit=1)
+            if len(tail)<2:
+                continue
+            roster=tail[-1]
+        else:
+            continue
+        values = []
+        for candidate in roster.split(","):
+            name = candidate.strip(" .")
+            traded = "(T)" in name
+            overseas = "*" in name
+            name = name.replace("(T)","").replace("*","").strip(" .")
+            if name:
+                row = dict(name=name,source=source)
+                if evt["season"] in (2026, 2027):
+                    row["overseas"] = overseas
+                if traded:
+                    row["traded"] = True
+                values.append(row)
+        current["contracts"]=values
+        current=None
+
+
+def retain_2014(evt, raw):
+    teams={t["name"]:t for t in evt["teams"]}
+    rows=table(raw)
+    current=None
+    for row in rows:
+        if len(row)!=3 or not row[2] or row[1].isdigit():
+            continue
+        if row[0] in teams:
+            current=teams[row[0]]
+        if not current or not row[1]:
+            continue
+        player=row[1]
+        country=row[2]
+        current.setdefault("contracts",[]).append(dict(name=player,
+            overseas=not country.startswith("India"),capped="uncapped" not in country.lower(),source="2014-retain"))
+    ladder=[125_000_000,95_000_000,75_000_000,55_000_000,40_000_000]
+    for row in rows:
+        if len(row)!=4 or row[0] not in teams or not row[1].isdigit(): continue
+        team=teams[row[0]]
+        players=team.get("contracts",[])
+        if len(players)!=int(row[1]):
+            raise ValueError("2014 retention count mismatch")
+        capped=sum(p["capped"] for p in players)
+        overseas=sum(p["overseas"] for p in players)
+        total=sum(ladder[:capped])+(len(players)-capped)*40_000_000
+        ledger(team,"2014-rules",600_000_000,total,crore(row[2]),27-len(players),9-overseas,
+               reason="Capped ladder and uncapped retention debits")
+        team["ledger"].append(dict(amount=0,source="2014-retain",reason="Independently published balance cross-check"))
+
+
+def normalize(folder, observed):
+    manifest=json.loads((folder/"manifest.json").read_text())
+    def page(key):
+        return (folder/(key+".html")).read_text()
+
+    sources={}
+    for key,row in manifest.items():
+        if key.startswith(("archive-","results-")) and "sha256" not in row:
+            continue
+        source=dict(id=key,title=key.replace("-"," ").title(),url=row["url"],observed=observed)
+        if "sha256" in row:
+            source["sha256"]=row["sha256"]
+        if key in PUBLICATION_DATES:
+            source["published"]=PUBLICATION_DATES[key]
+        if (folder/(key+".html")).exists():
+            title=re.search(r"<title>([^<]+)</title>",page(key))
+            if title:
+                source["title"]=unescape(title[1])
+        sources[key]=source
+
+    events=[]
+    for year,(date,end,venue,currency,source_ids) in DETAIL.items():
+        identity = IDENTITY_SOURCES.get(year, f"archive-{year}" if year>=2023 else "")
+        kind, reference = CLASSIFICATION.get(year,("unverified",""))
+        classification = {
+            "inaugural":"The first IPL player auction, identified by the league's retrospective.",
+            "mega":"Published league mega designation or a documented retention and squad rebuild cycle.",
+            "mini":"Classification based on continuation of existing squad contracts and the published auction structure.",
+        }.get(kind,"")
+        teams = team_records(year,identity)
+        gaps=["The governing bid increments and complete auctioneer procedures have not been verified."]
+        if year not in VERIFIED:
+            gaps.append("Some event-time franchise names and codes still require primary-source cross-checks.")
+        if year not in (2014,2025,2026,2027):
+            gaps.append("The complete immutable pre-auction contract ledger has not been independently reconciled.")
+        if year >= 2019:
+            source_ids=source_ids+["delhi-rename"]
+        if year >= 2025:
+            source_ids=source_ids+["bengaluru-rename"]
+        if year >= 2021:
+            source_ids=source_ids+[f"archive-{year}"]
+        if year<=2026 and year>=2021:
+            source_ids=source_ids+[f"results-{year}"]
+        if reference:
+            source_ids=source_ids+[reference]
+        if identity:
+            source_ids=source_ids+[identity]
+        if year==2012:
+            gaps.append("Pune is a documented season franchise, but withdrew before bidding; its season seat does not prove nine active bidders. Pune's separate published allocation was USD 1.6 million.")
+        if year==2021:
+            gaps.append("Listed contracts come from the January 20 retention snapshot. The February 11 shortlist has later aggregate amounts and slots.")
+        if year==2025:
+            gaps.append("The archive page's machine-readable date conflicts with the contemporaneous November 2024 notice; the catalog uses the notice.")
+        if year==2027:
+            gaps.append("The final shortlist was scheduled for December 4. The November retention notice and current archive display disagree on Mumbai's available purse.")
+        event=dict(id=f"ipl-{year}",season=year,date=date,endDate=end,venue=venue,currency=currency,
+                   auction_type=kind,is_mega_auction=None if kind=="unverified" else kind=="mega",
+                   classification=classification,status="scheduled" if year==2027 else "blocked" if year in VERIFIED else "unverified",
+                   revision="2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
+                   sourceIds=list(dict.fromkeys(source_ids)),gaps=gaps)
+        if year in (2020,2021,2024,2025,2026,2027):
+            key=f"{year}-retain" if year!=2021 else "2021-list"
+            apply_table(event,page(key),key)
+        if year in (2021,2025,2026,2027):
+            key=f"{year}-retain"
+            retained(event,page(key),key)
+        if year==2014:
+            retain_2014(event,page("2014-retain"))
+        if year==2017:
+            by_code={t["code"]:t for t in teams}
+            for row in table(page("2017-notice")):
+                if len(row)==7 and row[0] in by_code:
+                    code,spent,available,*_ = row
+                    ledger(by_code[code],"2017-notice",660_000_000,int(spent.replace(",","")),int(available.replace(",","")))
+
+        if year==2022:
+            by_name={t["name"]:t for t in teams}
+            by_name["Team Ahmedabad"]=by_name["Gujarat Titans"]
+            primary={r[0]:r for r in table(page("2022-retain")) if len(r)==4 and r[0] and not r[1] and r[2]}
+            rows=table(page("2022-list"))
+            for r in rows:
+                if len(r)!=4 or r[0] not in by_name: continue
+                name,purse,slots,overseas=r
+                cap=crore(90)
+                debit=crore(primary[name][2]) if name in primary else cap-crore(purse)
+                ledger(by_name[name],"2022-retain" if name in primary else "2022-list",
+                       cap,debit,crore(purse),slots,overseas,
+                       "Published retention debit" if name in primary else "Implied by published entrant balance")
+            current=None
+            for row in table(page("2022-retain")):
+                if not row:
+                    continue
+                if row[0] in by_name:
+                    current=by_name[row[0]]
+                    current["contracts"]=[]
+                elif not row[0] or row[0]=="Total":
+                    current=None
+                elif current is not None and len(row)==4 and row[1]:
+                    current["contracts"].append(dict(name=row[0], source="2022-retain", fee=crore(row[1])))
+            by_name["Gujarat Titans"]["contracts"]=[dict(name=n,source="2022-register") for n in ("Hardik Pandya","Rashid Khan","Shubman Gill")]
+            by_name["Lucknow Super Giants"]["contracts"]=[dict(name=n,source="2022-register") for n in ("KL Rahul","Marcus Stoinis","Ravi Bishnoi")]
+        if year==2012:
+            code_map={t["code"]:t for t in teams}
+            for code,team in code_map.items():
+                amount=1_600_000 if code=="PWI" else 2_000_000
+                source="2012-sahara" if code=="PWI" else "2012-rules"
+                if code=="PWI":
+                    team.update(auctionParticipation="withdrawn", participationSource=source)
+                team.update(purse=amount,ledger=[dict(amount=amount,reason="Published allocation before bidding",source=source)])
+            sales=[]
+            for r in table(page("2012-results")):
+                if len(r)==7 and r[0].isdigit():
+                    sales.append(dict(player=r[1],team=code_map[r[6]]["id"],amount=int(r[5].replace(",","")),source="2012-results"))
+            event.update(results=sales,resultCoverage="Published round-up table")
+        if 2021<=year<=2026:
+            key=f"results-{year}"
+            teams_by_code={t["code"]:t["id"] for t in teams}
+            teams_by_code["KXIP"]="punjab"
+            sold=hydration(page(key),"soldPlayers")
+            event.update(results=[dict(player=r["displayName"],team=teams_by_code[r["soldTeam"]["shortName"]],
+                                       amount=crore(r["winningBid"]),source=key) for r in sold],
+                         resultCoverage="Published sold-player list")
+        if year in (2021,2022,2025,2026):
+            event["poolSize"]={2021:292,2022:590,2025:574,2026:350}[year]
+        events.append(event)
+    used={key for e in events for key in e["sourceIds"]}
+    return dict(schema=1,asOf=observed,events=events,sources=[sources[key] for key in sorted(used)])
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("records",type=Path)
+    parser.add_argument("output",type=Path)
+    parser.add_argument("--observed",required=True)
+    args=parser.parse_args()
+    catalog=normalize(args.records,args.observed)
+    args.output.write_text(json.dumps(catalog,ensure_ascii=False,indent=2)+"\n")
