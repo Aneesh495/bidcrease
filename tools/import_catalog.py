@@ -85,17 +85,21 @@ EARLY = "CSK DD DC KKR KXIP MI RCB RR"
 STANDARD = "CSK DD KKR KXIP MI RCB RR SRH"
 MODERN = "CSK DC-modern KKR PBKS MI RCB RR SRH"
 IDENTITY_SOURCES = {
-    2011: "2011-record", 2012: "2012-rules", 2013: "2013-record",
+    2011: "2011-record", 2012: "2012-rules", 2013: "2013-retain",
     2014: "2014-retain", 2015: "2015-report", 2016: "2016-notice", 2017: "2017-notice",
-    2018: "2018-results", 2019: "2019-notice", 2020: "2020-retain",
+    2018: "2018-results", 2019: "2019-retain", 2020: "2020-retain",
     2021: "2021-list", 2022: "archive-2022",
 }
-VERIFIED = {2012, 2014, 2017, 2018, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027}
+VERIFIED = {2012, 2013, 2014, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027}
 CLASSIFICATION = {
     2008: ("inaugural", "2017-notice"),
     2011: ("mega", "2011-retain"),
+    2012: ("mini", "2012-rules"),
+    2013: ("mini", "2013-retain"),
     2014: ("mega", "2014-rules"),
+    2017: ("mini", "2017-notice"),
     2018: ("mega", "2018-rules"),
+    2019: ("mini", "2019-retain"),
     2020: ("mini", "2020-retain"),
     2021: ("mini", "2021-list"),
     2022: ("mega", "2022-list"),
@@ -109,15 +113,15 @@ DETAIL = {
     2008: ("2008-02-20", "", "Mumbai", "USD", ["2017-notice","opening-auctions"]),
     2009: ("", "", "Goa", "USD", ["inaugural-report","opening-auctions"]),
     2010: ("2010-01-19", "", "Mumbai", "USD", ["inaugural-report","opening-auctions"]),
-    2011: ("2011-01-08", "2011-01-09", "Bengaluru", "USD", ["2011-record","2011-retain"]),
+    2011: ("2011-01-08", "2011-01-09", "Bengaluru", "USD", ["2011-record","2011-retain","2011-totals","2011-startcap"]),
     2012: ("2012-02-04", "", "Bengaluru", "USD", ["2012-rules","2012-list","2012-results","2012-sahara","2012-agreement","2012-report"]),
-    2013: ("2013-02-03", "", "Chennai", "USD", ["2013-record","2013-report"]),
-    2014: ("2014-02-12", "2014-02-13", "Bengaluru", "INR", ["2014-rules","2014-retain","2014-results"]),
+    2013: ("2013-02-03", "", "Chennai", "USD", ["2013-record","2013-report","2013-retain"]),
+    2014: ("2014-02-12", "2014-02-13", "Bengaluru", "INR", ["2014-rules","2014-retain","2014-results","2014-pool"]),
     2015: ("2015-02-16", "", "Bengaluru", "INR", ["2015-notice","2015-report"]),
     2016: ("2016-02-06", "", "Bengaluru", "INR", ["2016-notice"]),
-    2017: ("2017-02-20", "", "Bengaluru", "INR", ["2017-notice"]),
-    2018: ("2018-01-27", "2018-01-28", "Bengaluru", "INR", ["2018-rules","2018-notice","2018-results"]),
-    2019: ("2018-12-18", "", "Jaipur", "INR", ["2019-notice"]),
+    2017: ("2017-02-20", "", "Bengaluru", "INR", ["2017-notice","2017-pool"]),
+    2018: ("2018-01-27", "2018-01-28", "Bengaluru", "INR", ["2018-rules","2018-notice","2018-results","2018-retain"]),
+    2019: ("2018-12-18", "", "Jaipur", "INR", ["2019-notice","2019-retain","2019-pool"]),
     2020: ("2019-12-19", "", "Kolkata", "INR", ["2020-notice","2020-retain"]),
     2021: ("2021-02-18", "", "Chennai", "INR", ["2021-list","2021-rename","2021-retain"]),
     2022: ("2022-02-12", "2022-02-13", "Bengaluru", "INR", ["2022-list","2022-retain","2022-entrants","2022-register","gujarat-brand"]),
@@ -128,6 +132,7 @@ DETAIL = {
     2027: ("2026-12-16", "", "Goa", "INR", ["2027-retain","2027-register"]),
 }
 PUBLICATION_DATES = {
+    "2018-retain":"2018-01-04", "2019-retain":"2018-11-15",
     "2012-rules":"2011-12-11", "2012-list":"2012-01-30", "2012-results":"2012-02-29",
     "2021-retain":"2021-01-20", "2021-list":"2021-02-11", "2021-rename":"2021-02-17", "2022-list":"2022-02-01",
     "2022-entrants":"2021-10-25", "2022-retain":"2021-11-30", "2022-register":"2022-01-22",
@@ -186,7 +191,9 @@ def ledger(team, source, cap, debit, purse, slots=None, overseas=None, reason="P
         dict(amount=-debit, source=source, reason=reason),
     ]
     if slots is not None:
-        team["rosterSlots"], team["overseasSlots"] = int(slots), int(overseas)
+        team["rosterSlots"] = int(slots)
+    if overseas is not None:
+        team["overseasSlots"] = int(overseas)
 
 
 def apply_table(evt, raw, source):
@@ -205,6 +212,9 @@ def apply_table(evt, raw, source):
         if int(size)+int(slots)!=25 or int(foreign)+int(overseas)!=8:
             raise ValueError(f"slot disagreement {year} {code}")
         ledger(team,source,crore(caps[year]),crore(debit),crore(purse),slots,overseas)
+        if len(row) == 9:
+            team["rtmSlots"] = int(row[4])
+            team["rtmSource"] = source
         seen.add(team["id"])
     if len(seen) != len(evt["teams"]):
         raise ValueError(f"incomplete table {year}: {seen}")
@@ -279,6 +289,105 @@ def retain_2014(evt, raw):
         ledger(team,"2014-rules",600_000_000,total,crore(row[2]),27-len(players),9-overseas,
                reason="Capped ladder and uncapped retention debits")
         team["ledger"].append(dict(amount=0,source="2014-retain",reason="Independently published balance cross-check"))
+        team.update(rtmSlots=int(row[3].rstrip("*")),rtmSource="2014-retain")
+        if row[3].endswith("*"):
+            team["rtmExcludesCappedIndian"] = True
+
+
+def retain_2018(evt, raw):
+    teams = {t["name"]:t for t in evt["teams"]}
+    current = None
+    for row in table(raw):
+        if row[0] in teams:
+            current = teams[row[0]]
+            current["contracts"] = []
+            current["ledger"] = [dict(amount=crore(80),source="2018-rules",reason="Applicable salary cap")]
+        elif current and len(row) in (3,5) and row[1].endswith(" Crs"):
+            player,fee,debit,*summary = row
+            current["contracts"].append(dict(name=player,fee=crore(fee.removesuffix(" Crs")),source="2018-retain"))
+            current["ledger"].append(dict(reason=player+" retention debit",
+                                          amount=-crore(debit.removesuffix(" Crs")),source="2018-retain"))
+            if summary:
+                current.update(purse=crore(summary[0].removesuffix(" Crs")),rtmSlots=int(summary[1]),rtmSource="2018-retain")
+    for team in teams.values():
+        if sum(line["amount"] for line in team["ledger"]) != team["purse"]:
+            raise ValueError(f"2018 retention balance differs for {team['name']}")
+        team["rosterSlots"] = 25 - len(team["contracts"])
+
+
+def paired_retention(evt, raw, source):
+    year = evt["season"]
+    teams = {t["name"]:t for t in evt["teams"]}
+    if year == 2019:
+        teams.update({"Chennai Superkings":teams["Chennai Super Kings"], "Delhi Daredevils":teams["Delhi Capitals"]})
+    columns = []
+    summaries = {}
+    labels = (("Salary Cap Spent","Balance of Salary Cap") if year == 2013
+              else ("Total money spent","Salary cap available"))
+    fields = {*labels,"No of Players","No of Overseas Players","Available Slots","Overseas Slots"}
+    for row in table(raw):
+        if row[0] in teams:
+            names = [part for part in row if part in teams]
+            columns = [teams[name] for name in names]
+            for team in columns:
+                team["contracts"] = []
+                summaries[team["id"]] = {}
+            continue
+        width = 7 if year == 2013 else 6
+        if len(row) != width:
+            continue
+        for index,team in enumerate(columns):
+            start = index * (4 if year == 2013 else 3)
+            overseas,name,value = row[start:start+3]
+            if year == 2019 and index == 1 and not name and value.isdigit() and row[1] in {"Available Slots","Overseas Slots"}:
+                name = row[1]
+            if name in fields:
+                summaries[team["id"]][name] = int(value.replace(",",""))
+            elif name and not name.startswith("* =") and name != "Player":
+                contract = dict(name=name,source=source)
+                if year == 2019 or overseas == "*":
+                    contract["overseas"] = overseas == "*"
+                if year == 2019:
+                    contract["fee"] = int(value)*100_000
+                team["contracts"].append(contract)
+    for team in evt["teams"]:
+        t = summaries[team["id"]]
+        squad = team["contracts"]
+        count,foreign = t["No of Players"],t["No of Overseas Players"]
+        marked = sum(p.get("overseas",False) for p in squad)
+        if len(squad) != count or (year == 2019 and marked != foreign) or marked > foreign:
+            raise ValueError(f"{year} roster totals disagree for {team['name']}")
+        if year == 2013:
+            if marked != foreign:
+                evt["gaps"].append(f"{team['name']} has {marked} starred overseas rows and {foreign} overseas players in the published summary. Slots use the summary.")
+            ledger(team,source,12_500_000,t[labels[0]],t[labels[1]],33-count,11-foreign)
+        else:
+            if sum(p["fee"] for p in squad) != t[labels[0]]*100_000 or count+t["Available Slots"] != 25 or foreign+t["Overseas Slots"] != 8:
+                raise ValueError(f"2019 fee or slot totals disagree for {team['name']}")
+            ledger(team,source,820_000_000,t[labels[0]]*100_000,t[labels[1]]*100_000,t["Available Slots"],t["Overseas Slots"])
+
+
+def html_shortlist(year, raw, source):
+    players = []
+    for row in table(raw):
+        if year == 2014 and len(row)==11 and row[0].isdigit():
+            number,_,set_,name,country,_,role,_,_,category,reserve = row
+            price = int(reserve.replace(",",""))
+        elif year == 2017 and len(row)==9 and row[0].isdigit():
+            number,first,last,country,role,_,_,_,reserve = row
+            name,set_,category = " ".join((first,last)).strip(),"",""
+            price = int(reserve)*100_000
+        elif year == 2019 and len(row)==7 and row[5].isdigit():
+            first,last,country,_,role,reserve,category = row
+            name,number,set_ = " ".join((first,last)).strip(),str(len(players)+1),""
+            price = int(reserve)*100_000
+        else:
+            continue
+        players.append(dict(id="list-"+number,number=int(number),set=set_,name=name,country=country,
+                            role=role,category=category,reserve=price,source=source))
+    if len(players)!={2014:517,2017:351,2019:351}[year]:
+        raise ValueError(f"incomplete {year} shortlist")
+    return players
 
 
 def normalize(folder, observed):
@@ -334,6 +443,10 @@ def normalize(folder, observed):
             source_ids=source_ids+[identity]
         if year==2009:
             gaps.append("The franchise retrospective and independent auction accounts give different February dates. No exact date is displayed.")
+        if year == 2013:
+            gaps.append("The October initial squads precede the transfer window. The archive shows that dated snapshot.")
+        if year == 2019:
+            gaps.append("The detailed published list contains 351 rows. The summary announcement gives 346; the archive displays the detailed list.")
         if year==2012:
             gaps.append("Pune is a documented season franchise, but withdrew before bidding; its season seat does not prove nine active bidders. Pune's separate published allocation was USD 1.6 million.")
         if year==2021:
@@ -341,20 +454,29 @@ def normalize(folder, observed):
         if year==2025:
             gaps.append("The archive page's machine-readable date conflicts with the contemporaneous November 2024 notice; the catalog uses the notice.")
         if year==2027:
-            gaps.append("The final shortlist was scheduled for December 4. The November retention notice and current archive display disagree on Mumbai's available purse.")
+            gaps.append("The shortlist was scheduled for December 4. The November 25 registration notice updates Mumbai’s available purse to INR 30.25 crore from the November 18 retention snapshot.")
         event=dict(id=f"ipl-{year}",season=year,date=date,endDate=end,venue=venue,currency=currency,
                    auction_type=kind,is_mega_auction=None if kind=="unverified" else kind=="mega",
                    classification=classification,status="scheduled" if year==2027 else "blocked" if year in VERIFIED else "unverified",
-                   revision="2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
+                   revision="2026-12-02-r2" if year in {2011,2012,2013,2014,2017,2018,2019,2025,2027} else "2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
                    sourceIds=list(dict.fromkeys(source_ids)),gaps=gaps)
         if year in (2020,2021,2023,2024,2025,2026,2027):
-            key=f"{year}-retain" if year!=2021 else "2021-list"
+            key={2021:"2021-list",2027:"2027-register"}.get(year,f"{year}-retain")
             apply_table(event,page(key),key)
         if year in (2020,2021,2023,2024,2025,2026,2027):
             key=f"{year}-retain"
             retained(event,page(key),key)
         if year==2014:
             retain_2014(event,page("2014-retain"))
+        if year==2018:
+            retain_2018(event,page("2018-retain"))
+        if year in (2013,2019):
+            key=f"{year}-retain"
+            paired_retention(event,page(key),key)
+        if year in (2014,2017,2019):
+            key=f"{year}-pool"
+            event["shortlist"]=html_shortlist(year,page(key),key)
+            event["poolSize"]=len(event["shortlist"])
         if year==2017:
             by_code={t["code"]:t for t in teams}
             for row in table(page("2017-notice")):
