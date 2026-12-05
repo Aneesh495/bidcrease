@@ -14,7 +14,7 @@ The preview contains the source-linked archive, multiplayer study rooms and a pl
 | G08 | Blocked | Two browser sessions claimed CSK and KKR and rejoined. Pune withdrew, and strict bidding remains blocked. |
 | G09 | Blocked | Eight- and ten-franchise study rooms passed. Historical managers require admitted rule packs. |
 | G10 | Blocked | The synthetic price oracle passes opening and threshold cases. Official increment schedules remain unresolved. |
-| G11 | Partial | 4,839 rows across 12 published shortlists are searchable. Full edition calling procedures remain unresolved. |
+| G11 | Partial | 5,121 rows across 13 published shortlists are searchable. Full edition calling procedures remain unresolved. |
 | G12 | Partial | Published 2014, 2018 and 2025 RTM allowances are shown, including 2014 Chennai’s restriction and player-level 2025 franchise labels. Historical execution remains unavailable. |
 | G13 | Passed | Strict historical simulation is rejected while archive facts remain accessible. |
 | G14 | Partial | Durable ordering, competing bids and hammer, restart and rejoin pass in diagnostics. |
