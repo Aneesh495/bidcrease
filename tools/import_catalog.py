@@ -142,7 +142,7 @@ PUBLICATION_DATES = {
     "2022-entrants":"2021-10-25", "2022-retain":"2021-11-30", "2022-register":"2022-01-22",
     "2023-retain":"2022-11-15", "2023-list":"2022-12-13", "2024-retain":"2023-11-27", "gujarat-brand":"2022-02-09",
     "2025-retain":"2024-11-01", "2025-dates":"2024-11-15", "2026-retain":"2025-11-15",
-    "2027-retain":"2026-11-18", "2027-register":"2026-11-25",
+    "2027-retain":"2026-11-18", "2027-register":"2026-11-25", "2027-pool-cdn":"2026-12-03",
 }
 
 
@@ -444,6 +444,7 @@ def retain_2016(evt, raw):
 PDF_SHORTLISTS = {
     2020:("2020-poolpdf",332), 2021:("2021-poolpdf",292), 2022:("2022-pool-cdn",590),
     2023:("2023-poolpdf",405), 2024:("2024-poolpdf",333), 2025:("2025-pool-cdn",577), 2026:("2026-pool-cdn",369),
+    2027:("2027-pool-cdn",282),
 }
 PDF_TITLES = {
     "2020-poolpdf":"VIVO IPL 2020 player auction shortlist and sets",
@@ -453,6 +454,7 @@ PDF_TITLES = {
     "2024-poolpdf":"TATA IPL 2024 player auction shortlist and sets",
     "2025-pool-cdn":"TATA IPL 2025 player auction shortlist and RTM",
     "2026-pool-cdn":"TATA IPL 2026 player auction shortlist and sets",
+    "2027-pool-cdn":"TATA IPL 2027 player auction shortlist and sets",
     "2020-squadpdf":"VIVO IPL 2020 pre-season squad composition",
     "2021-squadpdf":"VIVO IPL 2021 pre-season squad composition",
 }
@@ -466,9 +468,14 @@ POOL_COUNTRIES = {
 def pdf_shortlist(year, layout, source, count):
     players = []
     for line in layout.splitlines():
-        if not re.match(r"^\s*\d+\s+\d+\s+\w+\b",line):
+        prefix = re.match(r"^\s*(\d+)\s+(\d+)\s+(\w+)\b",line)
+        if not prefix:
             continue
-        fields = re.split(r"\s{2,}",line.strip())
+        if year == 2027:
+            # Long first names can touch the set column with just one space.
+            fields = [*prefix.groups(), *re.split(r"\s{2,}",line[prefix.end():].strip())]
+        else:
+            fields = re.split(r"\s{2,}",line.strip())
         number, _, set_ = fields[:3]
         country_field = next(((i,country) for i in (4,5) for country in POOL_COUNTRIES
                               if fields[i]==country or fields[i].endswith(" "+country)),None)
@@ -552,7 +559,7 @@ def normalize(folder, observed):
     for key,row in manifest.items():
         if key.startswith(("archive-","results-")) and "sha256" not in row:
             continue
-        source=dict(id=key,title=PDF_TITLES.get(key,key.replace("-"," ").title()),url=row["url"],observed=observed)
+        source=dict(id=key,title=PDF_TITLES.get(key,key.replace("-"," ").title()),url=row["url"],observed=row.get("observed",observed))
         if "sha256" in row:
             source["sha256"]=row["sha256"]
         if key in PUBLICATION_DATES:
@@ -612,11 +619,11 @@ def normalize(folder, observed):
         if year==2026:
             gaps.append("The linked IPL shortlist PDF contains 369 rows; the announcement reported 350.")
         if year==2027:
-            gaps.append("The shortlist was scheduled for December 4. The November 25 registration notice updates Mumbai’s available purse to INR 30.25 crore from the November 18 retention snapshot.")
+            gaps.append("The December 3 shortlist gives published sets, not the verified auctioneer calling order. The November 25 registration notice updates Mumbai’s available purse to INR 30.25 crore from the November 18 retention snapshot.")
         event=dict(id=f"ipl-{year}",season=year,date=date,endDate=end,venue=venue,currency=currency,
                    auction_type=kind,is_mega_auction=None if kind=="unverified" else kind=="mega",
                    classification=classification,status="scheduled" if year==2027 else "blocked" if year in VERIFIED else "unverified",
-                   revision="2026-12-02-r2" if year in {2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027} else "2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
+                   revision="2026-12-03-r1" if year==2027 else "2026-12-02-r2" if year in {2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026} else "2026-12-02-r1",identityVerified=year in VERIFIED,teams=teams,expectedSeats=len(teams),
                    sourceIds=list(dict.fromkeys(source_ids)),gaps=gaps)
         if year in (2020,2021,2023,2024,2025,2026,2027):
             key={2021:"2021-list",2027:"2027-register"}.get(year,f"{year}-retain")
@@ -711,7 +718,8 @@ def normalize(folder, observed):
             event["poolSize"] = count
         events.append(event)
     used={key for e in events for key in e["sourceIds"]}
-    return dict(schema=1,asOf=observed,events=events,sources=[sources[key] for key in sorted(used)])
+    return dict(schema=1,asOf=max([observed]+[sources[key]["observed"] for key in used]),
+                events=events,sources=[sources[key] for key in sorted(used)])
 
 
 if __name__=="__main__":

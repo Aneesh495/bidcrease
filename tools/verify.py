@@ -156,7 +156,7 @@ def audit(path):
             2021:(292,"Aaron Finch",10_000_000),2022:(590,"R. Ashwin",20_000_000),
             2023:(405,"Mayank Agarwal",10_000_000),
             2024:(333,"Harry Brook",20_000_000),2025:(577,"Jos Buttler",20_000_000),
-            2026:(369,"Devon Conway",20_000_000),
+            2026:(369,"Devon Conway",20_000_000),2027:(282,"Bevon Jacobs",20_000_000),
         }
         if year in pool_anchors:
             count,name,reserve=pool_anchors[year]
@@ -166,6 +166,23 @@ def audit(path):
             require({r["number"] for r in rows}==set(range(1,count+1)) and
                     all(r["source"] in refs and r["reserve"]>0 for r in rows),
                     f"{year} invalid shortlist serial or provenance")
+        if year==2027:
+            sets = "BA1 AL1 WK1 FA1 SP1 UBA1 UAL1 UWK1 UFA1 USP1 AL2 FA2 UBA2 UAL2 UWK2 UFA2 USP2 AL3 FA3 UBA3 UAL3 UWK3 UFA3 USP3 AL4 FA4 UBA4 UAL4 UFA4 FA5 UBA5 UAL5 UFA5 UBA6 UAL6 UFA6 UAL7 UAL8 UAL9".split()
+            require(e.get("poolSize")==282 and [r["number"] for r in rows]==list(range(1,283)) and
+                    all(r["source"]=="2027-pool-cdn" for r in rows), "2027 published serial order or source differs")
+            require([r["set"] for i,r in enumerate(rows) if i==0 or rows[i-1]["set"]!=r["set"]]==sets,
+                    "2027 published set order differs")
+            require([(rows[i-1]["set"],rows[i-1]["name"]) for i in (28,92)]==
+                    [("SP1","Allah Mohammad Ghazanfar"),("UBA2","Balasubramaniam Sachin")],
+                    "2027 first names touching the set column were lost")
+            require(Counter(r["reserve"] for r in rows)=={
+                3_000_000:196, 4_000_000:4, 5_000_000:6, 7_500_000:26,
+                10_000_000:16, 12_500_000:2, 15_000_000:7, 20_000_000:25,
+            }, "2027 reserve-price distribution differs")
+            require(sum(r["country"]=="India" for r in rows)==208 and
+                    Counter(r["category"] for r in rows)=={"Capped":76,"Uncapped":204,"Associate":2} and
+                    [(r["number"],r["name"]) for r in rows if r["category"]=="Associate"]==
+                    [(104,"Andries Gous"),(267,"Amshi de Silva")], "2027 published player classifications differ")
         if year==2025:
             require([r["number"] for r in rows[32:36]]==[33,575,34,35],"2025 physical shortlist order was lost")
             require(rows[2]["name"]=="Rishabh Pant" and rows[2]["rtmCode"]=="DC","2025 published Pant RTM source differs")

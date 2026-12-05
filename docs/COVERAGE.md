@@ -23,6 +23,6 @@ Strict bidding is blocked for all editions. The archive status describes source 
 | 2024 | 2023-12-19 | mini | blocked | 10 | 10 | 333 | 72 |
 | 2025 | 2024-11-24 | mega | blocked | 10 | 10 | 577 | 182 |
 | 2026 | 2025-12-16 | mini | blocked | 10 | 10 | 369 | 77 |
-| 2027 | 2026-12-16 | mini | scheduled | 10 | 10 | 0 | 0 |
+| 2027 | 2026-12-16 | mini | scheduled | 10 | 10 | 282 | 0 |
 
 See [source notes](DATA.md) and [release gates](BUILD_STATUS.md).
