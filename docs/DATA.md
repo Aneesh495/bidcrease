@@ -8,6 +8,8 @@ python3 tools/import_catalog.py /path/to/frozen-records /tmp/bidcrease-catalog.j
 
 The parser uses exact decimal conversion of crore and lakh into rupees. The 2012 list gives reserves in thousands of USD. Its sale rows show exact dollars, excluding any confidential tie-break consideration. Shortlists from IPL articles and PDFs use published row order and preserve serial numbers. The source receipts are checked before parsing. PDF regeneration uses Poppler’s `pdftotext` with layout preserved. An auctioneer's actual calling order needs separate evidence. Archive sale objects contribute the player's name, franchise and final price. Player serial IDs identify entries within a particular revision.
 
+The [2027 shortlist advisory](https://www.iplt20.com/news/article/tata-ipl-2027-player-auction-list-announced) links to the December 3 PDF. The catalog preserves its 282 serials, 39 set codes and two explicit Associate labels. The event remains scheduled; published set order does not establish actual calling order.
+
 ## Source conflicts
 
 - The 2012 governing announcement gives a general USD 2 million allocation. The day-of notice records USD 1.6 million for Pune and its withdrawal. A later agreement reactivated it. The study view has nine named season franchises and identifies the withdrawn seat. [Initial rules](https://www.bcci.tv/news/article/ipl-returns-to-home-away-format) · [Withdrawal](https://www.bcci.tv/news/article/bcci-to-contact-sahara-on-withdrawal) · [Agreement](https://www.bcci.tv/news/article/bcci-sahara-reach-agreement)

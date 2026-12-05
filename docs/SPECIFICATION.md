@@ -1,6 +1,6 @@
 # Runtime contracts
 
-A season is an IPL season key. The event has its own key, host-city date or range and official-record revision. A room session has its own ID. New study rooms pin the serialized event and its source receipts together by SHA-256. Legacy study rooms retain their original event hash and display unavailable source links when the journal predates receipts. Diagnostic rooms pin the exact diagnostic pack. The 2027 record reflects the December 2 cutoff.
+A season is an IPL season key. The event has its own key, host-city date or range and official-record revision. A room session has its own ID. New study rooms pin the serialized event and its source receipts together by SHA-256. Legacy study rooms retain their original event hash and display unavailable source links when the journal predates receipts. Diagnostic rooms pin the exact diagnostic pack. The 2027 record includes the December 3 official shortlist and still reflects a pre-auction snapshot.
 
 Prices and purses are integral whole USD or INR. A first bid equals the reserve. Each subsequent step uses the greatest band threshold at or below the current price. A requested price and step count must agree. Capacity and purse checks run at bid and award. The analytical 2014 calculation uses rational shares for tied retention fees.
 
