@@ -612,5 +612,12 @@
     "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/i84JgHWTXB1sBKJnnYTJQ/ae2c10e65b6b601f4f065e0aed45deec/TATA_IPL_2023_Player_Auction_List.pdf",
     "bytes": 215128,
     "sha256": "81e6458f6758da3e34b203418a56864e1bd3d5b276755a0fa6071af38e0c1d05"
+  },
+  "2027-pool-cdn": {
+    "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/1C2rzkzPKzoAooxX6DUxJ2/98f575a1549feb25c4834476e1cfd4cb/TATA_IPL_2027_Auction_List_3rd_December.pdf",
+    "final": "https://www.iplt20.com/cms/files/jot2qw8s50z1/1C2rzkzPKzoAooxX6DUxJ2/98f575a1549feb25c4834476e1cfd4cb/TATA_IPL_2027_Auction_List_3rd_December.pdf",
+    "bytes": 178458,
+    "sha256": "50dfb5ba5a9d73b70c4766ef6e6b6dd163274e352d7bb4a6013b2cdf36e37fb8",
+    "observed": "2026-12-04"
   }
 }
