@@ -26,6 +26,12 @@ func run() error {
 	diagnostic := flag.String("diagnostic", "", "opt-in synthetic auction pack path")
 	bidder := flag.String("bidder", "", "trained model for the diagnostic pack")
 	flag.Parse()
+	if flag.NArg() != 0 {
+		return fmt.Errorf("unexpected positional argument %q", flag.Arg(0))
+	}
+	if *bidder != "" && *diagnostic == "" {
+		return errors.New("-bidder requires -diagnostic")
+	}
 	archive, err := catalog.Load(*data)
 	if err != nil {
 		return err
