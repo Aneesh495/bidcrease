@@ -343,6 +343,10 @@ func main() {
 	mode := flag.String("mode", "train", "train or arena")
 	out := flag.String("output", ".build/diagnostics", "artifact directory")
 	flag.Parse()
+	if flag.NArg() != 0 {
+		fmt.Fprintf(os.Stderr, "unexpected positional argument %q\n", flag.Arg(0))
+		os.Exit(2)
+	}
 	if *mode != "train" && *mode != "arena" {
 		fmt.Fprintln(os.Stderr, "unknown laboratory mode")
 		os.Exit(2)
