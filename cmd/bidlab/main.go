@@ -262,6 +262,21 @@ func run(mode, output string) error {
 	if err := os.MkdirAll(output, 0700); err != nil {
 		return err
 	}
+	var f, groups *os.File
+	if mode != "train" {
+		path := filepath.Join(output, "diagnostic-arena.jsonl")
+		var err error
+		f, err = os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+		groups, err = os.OpenFile(filepath.Join(output, "diagnostic-groups.jsonl"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+		if err != nil {
+			return errors.Join(err, f.Close(), os.Remove(path))
+		}
+		defer groups.Close()
+	}
 	samples, validation := examples(10000, 256), examples(20000, 64)
 	if len(samples) == 0 || len(validation) == 0 {
 		return errors.New("empty training or validation split")
@@ -282,17 +297,6 @@ func run(mode, output string) error {
 		fmt.Printf("trained %d diagnostic models on %d rows; %d validation rows\n", len(models), len(samples), len(validation))
 		return nil
 	}
-	path := filepath.Join(output, "diagnostic-arena.jsonl")
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	groups, err := os.OpenFile(filepath.Join(output, "diagnostic-groups.jsonl"), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
-	if err != nil {
-		return err
-	}
-	defer groups.Close()
 	groupWriter := json.NewEncoder(groups)
 	w := bufio.NewWriter(f)
 	enc := json.NewEncoder(w)
