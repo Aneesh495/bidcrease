@@ -28,6 +28,7 @@ build:
 test:
 	$(GO) test ./...
 	$(TSC) -p tsconfig.json --noEmit
+	$(PYTHON) tools/test_preview_package.py
 	$(PYTHON) tools/verify.py data data
 	$(PYTHON) tools/verify.py controls data/catalog.json > /dev/null
 

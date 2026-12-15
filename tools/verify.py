@@ -474,12 +474,15 @@ def package(output):
     files=[output/"bidcrease",Path("web/index.html"),Path("web/app.js"),Path("web/styles.css"),
            Path("web/ground.jpg"),Path("web/icon.svg"),Path("data/catalog.json"),Path("data/diagnostic.json"),Path("data/diagnostic-model.json"),Path("docs/PREVIEW_PACKAGE.md")]
     target=output/f"bidcrease-preview-{commit}-{platform.system().lower()}-{platform.machine()}.zip"
-    with zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED,compresslevel=7) as bundle:
-        for p in files:
-            bundle.write(p,p.name if p in (output/"bidcrease",Path("docs/PREVIEW_PACKAGE.md")) else p)
-    with zipfile.ZipFile(target) as bundle:
-        require(bundle.testzip() is None,"preview package failed checksum verification")
-        require("bidcrease" in bundle.namelist() and "data/diagnostic-model.json" in bundle.namelist(),"preview package omits runtime input")
+    with tempfile.TemporaryDirectory(prefix=".preview-", dir=output) as scratch:
+        staged=Path(scratch)/target.name
+        with zipfile.ZipFile(staged,"w",zipfile.ZIP_DEFLATED,compresslevel=7) as bundle:
+            for p in files:
+                bundle.write(p,p.name if p in (output/"bidcrease",Path("docs/PREVIEW_PACKAGE.md")) else p)
+        with zipfile.ZipFile(staged) as bundle:
+            require(bundle.testzip() is None,"preview package failed checksum verification")
+            require("bidcrease" in bundle.namelist() and "data/diagnostic-model.json" in bundle.namelist(),"preview package omits runtime input")
+        staged.replace(target)
     print(target,digest(target))
 
 
