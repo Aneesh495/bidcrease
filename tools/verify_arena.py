@@ -67,6 +67,9 @@ def tally(out):
 
 
 if __name__=="__main__":
+    if len(sys.argv)!=2 or sys.argv[1] in ("-h","--help"):
+        print("usage: verify_arena.py DIAGNOSTICS_DIR",file=sys.stderr)
+        sys.exit(0 if len(sys.argv)==2 else 2)
     try:
         print(json.dumps(tally(Path(sys.argv[1])),indent=2))
     except (ValueError,OSError,KeyError,IndexError,TypeError) as exc:
