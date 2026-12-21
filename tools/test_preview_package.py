@@ -6,6 +6,8 @@ import tempfile
 import unittest
 import zipfile
 
+from unittest.mock import patch
+
 from verify import package
 
 
@@ -27,6 +29,21 @@ class PreviewPackageTest(unittest.TestCase):
                 for path in files:
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text("fixture for " + path.name)
+                files[0].chmod(0o755)
+                with patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "1720000000"}):
+                    package(output)
+                    [first] = output.glob("*.zip")
+                    original = first.read_bytes()
+                    with zipfile.ZipFile(first) as z:
+                        self.assertEqual(z.getinfo("bidcrease").date_time, (2024, 7, 3, 9, 46, 40))
+                        self.assertEqual(
+                            (z.getinfo("bidcrease").external_attr >> 16) & 0o777,
+                            files[0].stat().st_mode & 0o777,
+                        )
+                    for path in files:
+                        os.utime(path, (1730000000, 1730000000))
+                    package(output)
+                    self.assertEqual(first.read_bytes(), original)
                 package(output)
                 [archive] = output.glob("*.zip")
                 previous = archive.read_bytes()

@@ -14,6 +14,8 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+import time
+import shutil
 
 
 def require(condition, message):
@@ -469,6 +471,17 @@ def acceptance(run_id,profile):
 
 
 def package(output):
+    epoch_string = os.environ.get("SOURCE_DATE_EPOCH")
+    fixed_time = None
+    if epoch_string is not None:
+        try:
+            epoch = int(epoch_string)
+            if not 0 <= epoch <= 4354819198:
+                raise ValueError
+            # ZIP's DOS timestamp cannot represent years before 1980.
+            fixed_time = time.gmtime(max(epoch, 315532800))[:6]
+        except ValueError as error:
+            raise ValueError("SOURCE_DATE_EPOCH is outside the supported ZIP timestamp range") from error
     commit=subprocess.check_output(["git","rev-parse","--short=12","HEAD"],text=True).strip()
     output.mkdir(parents=True,exist_ok=True)
     files=[output/"bidcrease",Path("web/index.html"),Path("web/app.js"),Path("web/styles.css"),
@@ -478,7 +491,15 @@ def package(output):
         staged=Path(scratch)/target.name
         with zipfile.ZipFile(staged,"w",zipfile.ZIP_DEFLATED,compresslevel=7) as bundle:
             for p in files:
-                bundle.write(p,p.name if p in (output/"bidcrease",Path("docs/PREVIEW_PACKAGE.md")) else p)
+                name = p.name if p in (output/"bidcrease", Path("docs/PREVIEW_PACKAGE.md")) else p
+                if fixed_time is None:
+                    bundle.write(p, name)
+                else:
+                    info = zipfile.ZipInfo.from_file(p, name, strict_timestamps=False)
+                    info.date_time = fixed_time
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    with p.open("rb") as source, bundle.open(info, "w") as dest:
+                        shutil.copyfileobj(source, dest)
         with zipfile.ZipFile(staged) as bundle:
             require(bundle.testzip() is None,"preview package failed checksum verification")
             require("bidcrease" in bundle.namelist() and "data/diagnostic-model.json" in bundle.namelist(),"preview package omits runtime input")
