@@ -55,7 +55,10 @@ def hydration(page, key):
 
 
 def crore(value):
-    money = Decimal(str(value).replace(",", "").replace(" cr", "")) * 10_000_000
+    number = Decimal(str(value).replace(",", "").replace(" cr", ""))
+    if not number.is_finite() or number < 0:
+        raise ValueError("expected finite nonnegative crore amount")
+    money = number * 10_000_000
     if money != money.to_integral_value():
         raise ValueError("fractional rupee")
     return int(money)
