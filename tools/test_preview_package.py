@@ -53,7 +53,30 @@ class PreviewPackageTest(unittest.TestCase):
                     package(output)
                 self.assertEqual(archive.read_bytes(), previous)
                 self.assertEqual(set(output.iterdir()), {archive, output / "bidcrease"})
+                # A successful ZIP CRC is not enough: empty assets and
+                # a non-executable binary would produce unusable previews.
+                missing.write_bytes(b"")
+                with self.assertRaisesRegex(ValueError, "nonempty regular"):
+                    package(output)
+                self.assertEqual(archive.read_bytes(), previous)
+                missing.unlink()
+                missing.mkdir()
+                with self.assertRaisesRegex(ValueError, "nonempty regular"):
+                    package(output)
+                self.assertEqual(archive.read_bytes(), previous)
+                missing.rmdir()
+                missing.symlink_to("index.html")
+                with self.assertRaisesRegex(ValueError, "nonempty regular"):
+                    package(output)
+                self.assertEqual(archive.read_bytes(), previous)
+                missing.unlink()
                 missing.write_text("new client")
+                if os.name != "nt":
+                    files[0].chmod(0o644)
+                    with self.assertRaisesRegex(ValueError, "executable"):
+                        package(output)
+                    self.assertEqual(archive.read_bytes(), previous)
+                    files[0].chmod(0o755)
                 package(output)
                 with zipfile.ZipFile(archive) as z:
                     self.assertIsNone(z.testzip())
