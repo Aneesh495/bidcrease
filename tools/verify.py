@@ -16,6 +16,7 @@ import tempfile
 import zipfile
 import time
 import shutil
+import stat
 
 
 def require(condition, message):
@@ -486,6 +487,12 @@ def package(output):
     output.mkdir(parents=True,exist_ok=True)
     files=[output/"bidcrease",Path("web/index.html"),Path("web/app.js"),Path("web/styles.css"),
            Path("web/ground.jpg"),Path("web/icon.svg"),Path("data/catalog.json"),Path("data/diagnostic.json"),Path("data/diagnostic-model.json"),Path("docs/PREVIEW_PACKAGE.md")]
+    for path in files:
+        metadata = path.lstat()
+        require(stat.S_ISREG(metadata.st_mode) and metadata.st_size > 0,
+                f"preview input must be a nonempty regular file: {path}")
+        if path == output / "bidcrease" and os.name != "nt":
+            require(metadata.st_mode & stat.S_IXUSR, "preview binary is not executable")
     target=output/f"bidcrease-preview-{commit}-{platform.system().lower()}-{platform.machine()}.zip"
     with tempfile.TemporaryDirectory(prefix=".preview-", dir=output) as scratch:
         staged=Path(scratch)/target.name
@@ -502,7 +509,15 @@ def package(output):
                         shutil.copyfileobj(source, dest)
         with zipfile.ZipFile(staged) as bundle:
             require(bundle.testzip() is None,"preview package failed checksum verification")
-            require("bidcrease" in bundle.namelist() and "data/diagnostic-model.json" in bundle.namelist(),"preview package omits runtime input")
+            expected = {p.name if p in (output / "bidcrease", Path("docs/PREVIEW_PACKAGE.md"))
+                        else p.as_posix() for p in files}
+            members = bundle.infolist()
+            require(len(members) == len(expected) and {m.filename for m in members} == expected
+                    and all(not m.is_dir() and m.file_size > 0 for m in members),
+                    "preview package omits or empties runtime input")
+            if os.name != "nt":
+                require((bundle.getinfo("bidcrease").external_attr >> 16) & stat.S_IXUSR,
+                        "preview archive binary is not executable")
         staged.replace(target)
     print(target,digest(target))
 
