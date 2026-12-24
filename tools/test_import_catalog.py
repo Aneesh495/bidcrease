@@ -1,6 +1,6 @@
 """Test the exact rupee conversion used by the frozen historical importer."""
 import unittest
-from decimal import Decimal
+from decimal import Decimal, localcontext
 
 from import_catalog import crore
 
@@ -16,6 +16,13 @@ class CroreTest(unittest.TestCase):
         for value in ("-1", "NaN", "sNaN", "Infinity", "-Infinity"):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "finite nonnegative"):
                 crore(value)
+
+    def test_conversion_does_not_depend_on_decimal_precision(self):
+        with localcontext() as context:
+            context.prec = 3
+            self.assertEqual(crore("123.4567891"), 1_234_567_891)
+            with self.assertRaisesRegex(ValueError, "fractional rupee"):
+                crore("123.45678901")
 
     def test_reject_fractional_rupee(self):
         with self.assertRaisesRegex(ValueError, "fractional rupee"):
