@@ -25,8 +25,29 @@ def require(condition, message):
 
 
 def read(path):
-    require(path.stat().st_size <= 8 << 20, f"oversized document {path}")
-    return json.loads(path.read_text())
+    limit = 8 << 20
+    initial = path.lstat()
+    require(stat.S_ISREG(initial.st_mode), f"nonregular document {path}")
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
+    with os.fdopen(os.open(path, flags), "rb") as stream:
+        opened = os.fstat(stream.fileno())
+        require(stat.S_ISREG(opened.st_mode) and (opened.st_dev, opened.st_ino) ==
+                (initial.st_dev, initial.st_ino), f"document changed {path}")
+        require(opened.st_size <= limit, f"oversized document {path}")
+        data = stream.read(limit + 1)
+    require(len(data) == opened.st_size and len(data) <= limit, f"document size changed {path}")
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, f"duplicate JSON key {key}")
+            result[key] = value
+        return result
+
+    def invalid(token):
+        raise ValueError(f"nonfinite JSON constant {token}")
+
+    return json.loads(data.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid)
 
 
 def write(path, value):
