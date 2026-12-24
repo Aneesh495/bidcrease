@@ -1,6 +1,6 @@
 """Normalize reviewed factual fields from frozen IPL pages into the public archive."""
 import argparse
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
@@ -58,10 +58,12 @@ def crore(value):
     number = Decimal(str(value).replace(",", "").replace(" cr", ""))
     if not number.is_finite() or number < 0:
         raise ValueError("expected finite nonnegative crore amount")
-    money = number * 10_000_000
-    if money != money.to_integral_value():
-        raise ValueError("fractional rupee")
-    return int(money)
+    with localcontext() as context:
+        context.prec = max(28, len(number.as_tuple().digits) + 7)
+        money = number * 10_000_000
+        if money != money.to_integral_value():
+            raise ValueError("fractional rupee")
+        return int(money)
 
 
 TEAMS = {
