@@ -31,6 +31,7 @@ test:
 	$(PYTHON) tools/test_preview_package.py
 	$(PYTHON) tools/test_import_catalog.py
 	$(PYTHON) tools/test_verify_arena_usage.py
+	$(PYTHON) tools/test_verify_json.py
 	$(PYTHON) tools/verify.py data data
 	$(PYTHON) tools/verify.py controls data/catalog.json > /dev/null
 
