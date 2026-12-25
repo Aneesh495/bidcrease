@@ -24,6 +24,12 @@ class CroreTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "fractional rupee"):
                 crore("123.45678901")
 
+    def test_reject_malformed_grouping_and_repeated_suffix(self):
+        for value in ("1,2", "1,,234", ",123", "123,", "1.2,3", "1 cr cr"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                crore(value)
+        self.assertEqual(crore("1,23,456.25"), 1_234_562_500_000)
+
     def test_reject_fractional_rupee(self):
         with self.assertRaisesRegex(ValueError, "fractional rupee"):
             crore("0.00000001")

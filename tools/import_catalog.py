@@ -1,6 +1,6 @@
 """Normalize reviewed factual fields from frozen IPL pages into the public archive."""
 import argparse
-from decimal import Decimal, localcontext
+from decimal import Decimal, InvalidOperation, localcontext
 from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
@@ -55,7 +55,18 @@ def hydration(page, key):
 
 
 def crore(value):
-    number = Decimal(str(value).replace(",", "").replace(" cr", ""))
+    text = str(value).strip().removesuffix(" cr")
+    # Accept conventional thousands grouping and Indian lakh/crore grouping,
+    # but never silently turn a malformed separator into a different amount.
+    if "," in text and not re.fullmatch(
+        r"[+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,2}(?:,[0-9]{2})*,[0-9]{3})(?:\.[0-9]+)?",
+        text,
+    ):
+        raise ValueError("invalid crore digit grouping")
+    try:
+        number = Decimal(text.replace(",", ""))
+    except InvalidOperation as exc:
+        raise ValueError("invalid crore amount") from exc
     if not number.is_finite() or number < 0:
         raise ValueError("expected finite nonnegative crore amount")
     with localcontext() as context:
