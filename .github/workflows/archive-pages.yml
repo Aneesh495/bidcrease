@@ -1,0 +1,64 @@
+name: Bidcrease read-only archive Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  archive-browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify original factual catalog
+        run: |
+          python3 tools/verify.py data data
+          python3 tools/verify.py controls data/catalog.json
+      - name: Build the original archive without private room code
+        run: |
+          npm ci
+          python3 pages-archive/build.py
+          ./node_modules/.bin/tsc --target ES2022 --module ES2022 --strict --noUncheckedIndexedAccess --noImplicitOverride --lib ES2022,DOM build-archive/app.ts
+          rm build-archive/app.ts
+      - name: Browser acceptance
+        run: |
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8039 --bind 127.0.0.1 --directory build-archive &
+          node pages-archive/check.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build-archive
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: archive-browser
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+  production-browser:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify exact live archive
+        run: |
+          npm ci
+          mkdir build-archive
+          cp data/catalog.json build-archive/
+          npx playwright install --with-deps chromium
+          node pages-archive/check.mjs https://aneesh495.github.io/bidcrease/
